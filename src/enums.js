@@ -39,6 +39,14 @@ export const EFFECT_SPRITE = {
     _COUNT: 3
 };
 
+export const LANGUAGE = {
+    _INVALID: -1,
+    ENGLISH: 0,
+    GERMAN: 1,
+    SPANISH: 2,
+    _COUNT: 3
+};
+
 export const SOUND_TYPE = {
     HEAL: 0,
     MOVE: 1,

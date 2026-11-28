@@ -1,5 +1,5 @@
 import { ClientGameContext } from "../engine/clientGameContext.js";
-import { LAYER_TYPE, TILE_ID, TILE_TYPE } from "./enums.js";
+import { LANGUAGE, LAYER_TYPE, TILE_ID, TILE_TYPE } from "./enums.js";
 import { MainMenuState } from "./states/mainMenu/mainMenu.js";
 import { MapEditorState } from "./states/mapEditor/mapEditorState.js";
 import { StoryState } from "./states/story/story.js";
@@ -71,7 +71,7 @@ BattalionContext.prototype.init = function(resources) {
     this.soundRegistry.registerUnitSounds(this, resources.entityTypes);
     this.spriteRegistry.registerEntitySprites(this, resources.entityTypes);
     this.spriteRegistry.registerBuildingSprites(this, resources.buildingTypes);
-    this.textRegistry.selectLanguage(TextRegistry.LANGUAGE.ENGLISH);
+    this.textRegistry.selectLanguage(LANGUAGE.ENGLISH);
 
     this.states.addState(BattalionContext.STATE.MAIN_MENU, new MainMenuState());
     this.states.addState(BattalionContext.STATE.MAP_EDITOR, new MapEditorState());

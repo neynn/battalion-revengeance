@@ -1,52 +1,39 @@
 import { EventEmitter } from "../../engine/events/eventEmitter.js";
 import { Language } from "../../engine/language/language.js";
 import { getPercent } from "../../engine/math/math.js";
+import { getLanguageID } from "../enumHelpers.js";
+import { LANGUAGE } from "../enums.js";
 
 const IS_STRICT = true;
 
 export const TextRegistry = function() {
     this.languages = [];
-    this.currentLanguage = TextRegistry.LANGUAGE._INVALID;
-    this.scenarioText = [];
+    this.currentLanguage = LANGUAGE._INVALID;
+    this.scenarioText = new Map();
     this.systemText = new Map();
 
     this.events = new EventEmitter();
     this.events.register(TextRegistry.EVENT.LANGUAGE_CHANGE);
 
-    for(let i = 0; i < TextRegistry.LANGUAGE._COUNT; i++) {
+    for(let i = 0; i < LANGUAGE._COUNT; i++) {
         this.languages[i] = new Language(i);
     }
 }
 
 TextRegistry.INVALID_ID = -1;
 
-TextRegistry.LANGUAGE = {
-    _INVALID: -1,
-    ENGLISH: 0,
-    GERMAN: 1,
-    SPANISH: 2,
-    _COUNT: 3
-};
-
 TextRegistry.EVENT = {
     LANGUAGE_CHANGE: "LANGUAGE_CHANGE"
 };
 
-TextRegistry.getLanguageID = function(name) {
-    switch(name) {
-        case "en-US": return TextRegistry.LANGUAGE.ENGLISH;
-        case "de-DE": return TextRegistry.LANGUAGE.GERMAN;
-        case "es-ES": return TextRegistry.LANGUAGE.SPANISH;
-        default: return TextRegistry.LANGUAGE._INVALID;
-    }
-}
+
 
 TextRegistry.prototype.load = function(languages) {
     for(const languageName in languages) {
         const { directory = "", sources = [] } = languages[languageName];
-        const languageID = TextRegistry.getLanguageID(languageName);
+        const languageID = getLanguageID(languageName);
 
-        if(languageID !== TextRegistry.LANGUAGE._INVALID) {
+        if(languageID !== LANGUAGE._INVALID) {
             const language = this.languages[languageID];
 
             for(const source of sources) {
@@ -57,40 +44,40 @@ TextRegistry.prototype.load = function(languages) {
 }
 
 TextRegistry.prototype.registerScenarioText = function(text) {
-    for(const translations of text) {
+    for(const { id, translations } of text) {
         const textTranslations = [];
 
-        for(let i = 0; i < TextRegistry.LANGUAGE._COUNT; i++) {
+        for(let i = 0; i < LANGUAGE._COUNT; i++) {
             textTranslations[i] = "";
         }
         
         for(const languageName in translations) {
-            const languageID = TextRegistry.getLanguageID(languageName);
+            const languageID = getLanguageID(languageName);
 
             if(languageID !== TextRegistry.INVALID_ID) {
                 textTranslations[languageID] = translations[languageName];
             }
         }
 
-        this.scenarioText.push(textTranslations); 
+        this.scenarioText.set(id, textTranslations);
     }
 }
 
 TextRegistry.prototype.clearScenarioText = function() {
-    this.scenarioText.length = 0;
+    this.scenarioText.clear();
 }
 
 TextRegistry.prototype.clear = function() {
-    this.currentLanguage = TextRegistry.LANGUAGE._INVALID;
+    this.currentLanguage = LANGUAGE._INVALID;
     this.systemText.clear();
 }
 
 TextRegistry.prototype.exit = function() {
-    this.scenarioText.length = 0;
+    this.clearScenarioText();
 }
 
 TextRegistry.prototype.selectLanguage = function(languageID) {
-    if(languageID < 0 || languageID >= TextRegistry.LANGUAGE._COUNT) {
+    if(languageID < 0 || languageID >= LANGUAGE._COUNT) {
         return;
     }
 
@@ -142,16 +129,18 @@ TextRegistry.prototype.getSystemTranslation = function(key) {
     return translation;
 }
 
-TextRegistry.prototype.getScenarioTranslation = function(index) {
-    if(index < 0 || index >= this.scenarioText.length) {
-        return "";
-    }
-    
-    if(this.currentLanguage < 0 || this.currentLanguage >= TextRegistry.LANGUAGE._COUNT) {
+TextRegistry.prototype.getScenarioTranslation = function(text_id) {
+    if(this.currentLanguage < 0 || this.currentLanguage >= LANGUAGE._COUNT) {
         return "";
     }
 
-    return this.scenarioText[index][this.currentLanguage];
+    const translations = this.scenarioText.get(text_id);
+
+    if(!translations) {
+        return "";
+    }
+
+    return translations[this.currentLanguage];
 }
 
 TextRegistry.prototype.getMissingTags = function(template) {

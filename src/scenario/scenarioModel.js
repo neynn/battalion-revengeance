@@ -7,6 +7,7 @@ export const ScenarioModel = function(id) {
     this.playlist = null;
     this.climate = CLIMATE_TYPE.TEMPERATE;
     this.teams = [];
+    this.order = [];
     this.entities = [];
     this.mines = [];
     this.buildings = [];

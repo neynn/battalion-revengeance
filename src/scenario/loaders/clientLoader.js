@@ -84,14 +84,6 @@ ClientScenarioLoader.prototype.loadMusic = function(gameContext) {
     }
 }
 
-ClientScenarioLoader.prototype.loadTurnFromSnapshot = function(gameContext, turn) {
-    const { teamManager } = gameContext;
-    const { team, rounds, turns } = turn;
-
-    teamManager.loadFromSave(team, turns, rounds);
-    teamManager.updateActor(gameContext);
-}
-
 ClientScenarioLoader.prototype.unpackTotalEntityBuffer = function(gameContext, entities) {
     const view = new DataView(entities);
     const count = view.getUint16(0, true);
@@ -107,9 +99,12 @@ ClientScenarioLoader.prototype.unpackTotalEntityBuffer = function(gameContext, e
     }
 }
 
+//This is LIKE a saved match but with some differences.
+//Team loading is similar.
 ClientScenarioLoader.prototype.createServerMatch = function(gameContext, snapshot, overrides) {
-    const { dialogueHandler } = gameContext;
-    const { turn, entities, teams } = snapshot; //TODO(neyn): Colors to team overrides!
+    const { dialogueHandler, teamManager } = gameContext;
+    const { turn, entities, teams } = snapshot;
+    //TODO(neyn): Colors to team overrides!
 
     this.rules |= LOADER_RULE.ALLOW_SPECTATOR;
     this.rules |= LOADER_RULE.CUSTOM_COLOR;
@@ -117,6 +112,11 @@ ClientScenarioLoader.prototype.createServerMatch = function(gameContext, snapsho
 
     this.createTeams(gameContext, overrides);
     this.createActors(gameContext);
+
+    for(const teamSnapshot of teams) {
+        teamManager.loadTeamSnapshot(teamSnapshot);
+    }
+
     this.unpackTotalEntityBuffer(gameContext, entities);
     this.createMines(gameContext);
     this.createBuildings(gameContext);
@@ -126,7 +126,12 @@ ClientScenarioLoader.prototype.createServerMatch = function(gameContext, snapsho
 
     dialogueHandler.loadMapDialogue(this.prelogue, this.postlogue, this.defeat);
 
-    this.loadTurnFromSnapshot(gameContext, turn);
+    //IMPORTANT! Remove the losers first before loading in the turn snapshot!
+    //We can do this because this is deterministic!
+    teamManager.removeLosers();
+    teamManager.loadTurnSnapshot(turn);
+    teamManager.updateActor(gameContext);
+
     this.loadScenarioText(gameContext);
 }
 
@@ -148,8 +153,8 @@ ClientScenarioLoader.prototype.createSavedMatch = function(gameContext, snapshot
     this.createTeams(gameContext, overrides);
     this.createActors(gameContext);
 
-    for(let i = 0; i < teams.length; i++) {
-        teamManager.teams[i].load(teams[i]);
+    for(const teamSnapshot of teams) {
+        teamManager.loadTeamSnapshot(teamSnapshot);
     }
 
     for(const snapshot of mines) {
@@ -181,7 +186,12 @@ ClientScenarioLoader.prototype.createSavedMatch = function(gameContext, snapshot
     eventHandler.loadTriggeredEvents(events);
     dialogueHandler.loadMapDialogue(this.prelogue, this.postlogue, this.defeat);
 
-    this.loadTurnFromSnapshot(gameContext, turn);
+    //IMPORTANT! Remove the losers first before loading in the turn snapshot!
+    //We can do this because this is deterministic!
+    teamManager.removeLosers();
+    teamManager.loadTurnSnapshot(turn);
+    teamManager.updateActor(gameContext);
+
     this.loadScenarioText(gameContext);
 }
 

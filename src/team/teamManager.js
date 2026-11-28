@@ -5,11 +5,12 @@ import { Team } from "./team.js";
 export const TeamManager = function() {
     this.teams = [];
     this.alliances = new Uint8Array(MAX_TEAMS * MAX_TEAMS);
+    this.losers = new Uint8Array(MAX_TEAMS);
     this.activeTeams = [];
     this.currentIndex = 0;
     this.currentTeam = TeamManager.INVALID_ID;
     this.clientTeam = TeamManager.INVALID_ID;
-    this.isConcluded = false;
+    this.conclusion = TeamManager.CONCLUSION.NONE;
     this.round = 0;
     this.turn = 0;
 
@@ -20,6 +21,15 @@ export const TeamManager = function() {
 
 TeamManager.INVALID_ID = -1;
 
+TeamManager.CONCLUSION = {
+    NONE: 0,
+    DRAW: 1,
+    LAST_MAN_STANDING_WIN: 2,
+    LAST_ALLIANCE_STANDING_WIN: 3,
+    OBJECTIVES_COMPLETED_WIN: 4,
+    _COUNT: 5
+};
+
 TeamManager.prototype.resetTeams = function() {
     for(let i = 0; i < MAX_TEAMS; i++) {
         this.teams[i].reset();
@@ -29,7 +39,7 @@ TeamManager.prototype.resetTeams = function() {
 TeamManager.prototype.exit = function() {
     this.resetTeams();
     this.activeTeams.length = 0;
-    this.isConcluded = false;
+    this.conclusion = TeamManager.CONCLUSION.NONE;
     this.turn = 0;
     this.round = 0;
     this.currentTeam = TeamManager.INVALID_ID;
@@ -115,6 +125,24 @@ TeamManager.prototype.allActiveAllied = function() {
     return true;
 }
 
+TeamManager.prototype.activateTeam = function(teamID) {
+    if(teamID < 0 || teamID >= MAX_TEAMS) {
+        return false;
+    }
+
+    if(this.activeTeams.includes(teamID)) {
+        return false;
+    }
+
+    if(!this.teams[teamID].isReserved) {
+        return false;
+    }
+
+    this.activeTeams.push(teamID);
+
+    return true;
+}
+
 TeamManager.prototype.reserveTeam = function(teamID) {
     if(teamID < 0 || teamID >= MAX_TEAMS) {
         return null;
@@ -127,8 +155,6 @@ TeamManager.prototype.reserveTeam = function(teamID) {
     }
 
     team.isReserved = true;
-
-    this.activeTeams.push(teamID);
 
     return team;
 }
@@ -228,60 +254,90 @@ TeamManager.prototype.initialize = function() {
 
 }
 
-TeamManager.prototype.loadFromSave = function(currentTeam, turn, round) {
-    this.turn = turn;
-    this.round = round;
-    this.currentTeam = currentTeam;
+TeamManager.prototype.loadTeamSnapshot = function(snapshot) {
+    const { id } = snapshot;
+
+    if(id < 0 || id >= MAX_TEAMS) {
+        return false;
+    }
+
+    this.teams[id].load(snapshot);
+
+    return true;
+}
+
+TeamManager.prototype.loadTurnSnapshot = function(snapshot) {
+    const { team, rounds, turns } = snapshot;
+
+    this.turn = turns;
+    this.round = rounds;
+    this.currentTeam = team;
 
     const index = this.activeTeams.indexOf(this.currentTeam);
 
     if(index !== -1) {
         this.currentIndex = index;
-    }  
+    } else {
+        this.currentTeam = TeamManager.INVALID_ID;
+        this.currentIndex = 0;
+    }
 }
 
-TeamManager.prototype.getFirstWinner = function() {
-    for(let i = 0; i < this.activeTeams.length; i++) {
-        const team = this.getTeam(this.activeTeams[i]);
-        const { status } = team;
+TeamManager.prototype.removeLosers = function() {
+    let loserCount = 0;
 
-        if(status === Team.STATUS.WINNER) {
-            return this.activeTeams[i];
+    for(const teamID of this.activeTeams) {
+        if(this.teams[teamID].isLoser()) {
+            this.losers[loserCount++] = teamID;
         }
     }
 
-    return null;
+    for(let i = 0; i < loserCount; i++) {
+        this.removeActiveTeam(this.losers[i]);
+    }
+
+    this.refreshOrder();
+
+    return loserCount;
 }
 
-TeamManager.prototype.checkWinner = function() {
+/**
+ * 
+ * @returns {number}
+ */
+TeamManager.prototype.getFirstWinner = function() {
+    for(const teamID of this.activeTeams) {
+        const team = this.teams[teamID];
+        
+        if(team.isWinner()) {
+            return teamID;
+        }
+    }
+
+    return TeamManager.INVALID_ID;
+}
+
+TeamManager.prototype.updateConclusion = function() {
     const NO_WINNER = 0;
     const ONE_WINNER = 1;
 
     switch(this.activeTeams.length) {
         case NO_WINNER: {
-            this.isConcluded = true;
-
-            console.log("DRAW!");
+            this.conclusion = TeamManager.CONCLUSION.DRAW;
             break;
         }
         case ONE_WINNER: {
-            this.isConcluded = true;
-
-            console.log("TEAM WON!", this.activeTeams[0]);
+            this.conclusion = TeamManager.CONCLUSION.LAST_MAN_STANDING_WIN;
             break;
         }
         default: {
             if(this.allActiveAllied()) {
-                this.isConcluded = true;
-
-                console.log("ALLIANCE_WON!", this.activeTeams);
+                this.conclusion = TeamManager.CONCLUSION.LAST_ALLIANCE_STANDING_WIN;
             } else {
-                const firstWinner = this.getFirstWinner();
+                const winnerID = this.getFirstWinner();
 
-                if(firstWinner !== null) {
-                    this.isConcluded = true;
-
-                    console.log("TEAM WON!", firstWinner);
+                if(winnerID !== TeamManager.INVALID_ID) {
+                    this.conclusion = TeamManager.CONCLUSION.OBJECTIVES_COMPLETED_WIN;
                 }
             }
 
@@ -290,33 +346,55 @@ TeamManager.prototype.checkWinner = function() {
     }
 }
 
-TeamManager.prototype.updateStatus = function(gameContext) {
-    if(this.isConcluded) {
-        return;
-    }
+TeamManager.prototype.refreshOrder = function() {
+    let foundAtIndex = -1;
 
-    const losers = [];
-
+    //Loop through all active teams and find where the current active one sits.
     for(let i = 0; i < this.activeTeams.length; i++) {
-        const team = this.teams[i];
-
-        team.updateStatus(gameContext);
-
-        if(team.isLoser()) {
-            losers.push(i);
+        if(this.currentTeam === this.activeTeams[i]) {
+            foundAtIndex = i;
+            break;
         }
     }
 
-    for(let i = 0; i < losers.length; i++) {
-        const loserID = losers[i];
+    //If it has been found, update the current index!
+    //If it has not been found, reset the current index and current team!
+    if(foundAtIndex !== -1) {
+        this.currentIndex = foundAtIndex;
+    } else {
+        this.currentIndex = 0;
+        this.currentTeam = TeamManager.INVALID_ID;
+    }
+}
 
-        this.removeActiveTeam(loserID);
+TeamManager.prototype.updateStatus = function(gameContext) {
+    if(this.conclusion !== TeamManager.CONCLUSION.NONE) {
+        return;
     }
 
-    if(losers.length !== 0) {
-        //this.updateOrder(gameContext);
-        //TODO: Emit LOSER event and update the turn order.
+    for(const teamID of this.activeTeams) {
+        this.teams[teamID].updateStatus(gameContext);
     }
 
-    this.checkWinner();
+    this.removeLosers();
+    this.updateConclusion();
+
+    switch(this.conclusion) {
+        case TeamManager.CONCLUSION.DRAW: {
+            console.log("DRAW!");
+            break;
+        }
+        case TeamManager.CONCLUSION.LAST_MAN_STANDING_WIN: {
+            console.log("LAST MAN STANDING!", this.activeTeams[0]);
+            break;
+        }
+        case TeamManager.CONCLUSION.LAST_ALLIANCE_STANDING_WIN: {
+            console.log("LAST ALLIANCE STANDING!", this.activeTeams);
+            break;
+        }
+        case TeamManager.CONCLUSION.OBJECTIVES_COMPLETED_WIN: {
+            console.log("TEAM COMPLETED ALL OBJECTIVES!", this.getFirstWinner());
+            break;
+        }
+    }
 }

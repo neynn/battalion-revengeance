@@ -55,9 +55,11 @@ Team.prototype.reset = function() {
 Team.prototype.save = function() {
     const snapshot = createTeamSnapshot();
 
+    snapshot.id = this.id;
     snapshot.stats = this.stats;
     snapshot.cash = this.cash;
     snapshot.turn = this.turn;
+    snapshot.status = this.status;
 
     for(let i = 0; i < TEAM_STAT._COUNT; i++) {
         snapshot.stats[i] = this.stats[i];
@@ -73,10 +75,10 @@ Team.prototype.save = function() {
 Team.prototype.load = function(data) {
     const objectives = data.objectives;
 
-    this.status = data.status;
-    this.cash = data.cash;
     this.stats = data.stats;
+    this.cash = data.cash;
     this.turn = data.turn;
+    this.status = data.status;
 
     if(objectives.length !== this.objectives.length) {
         console.error("Critical! Saved objectives do not align with all objectives!");

@@ -14,6 +14,7 @@ export const ScenarioModelParser = function() {
     this.idCache = new Map();
     this.textCache = new Map();
     this.teamCache = new Map();
+    this.reservedTeams = new Uint8Array(MAX_TEAMS);
 }
 
 ScenarioModelParser.prototype.getCustomID = function(name) {
@@ -50,27 +51,12 @@ ScenarioModelParser.prototype.getTextID = function(name) {
     return textID;
 }
 
-ScenarioModelParser.prototype.getAndSetCustomID = function(name) {
-    let customID = ScenarioModel.INVALID_CUSTOM_ID;
-    
-    if(name !== null) {
-        if(this.idCache.has(name)) {
-            customID = this.idCache.get(name);
-        } else {
-            customID = this.nextID++;
-            
-            this.idCache.set(name, customID);
-        }
-    }
-    
-    return customID;
-}
-
 ScenarioModelParser.prototype.reset = function() {
     this.nextID = 0;
     this.teamCache.clear();
     this.textCache.clear();
     this.idCache.clear();
+    this.reservedTeams.fill(0);
 }
 
 ScenarioModelParser.prototype.createDialogueEntry = function(config) {
@@ -110,7 +96,7 @@ ScenarioModelParser.prototype.createEntitySnapshotFromJSON = function(gameContex
     const typeID = ENTITY_TYPE[type] ?? ENTITY_TYPE._INVALID;
     const entityType = typeRegistry.getEntityType(typeID);
 
-    snapshot.id = this.getAndSetCustomID(id);
+    snapshot.id = this.getCustomID(id);
     snapshot.name = this.getTextID(name);
     snapshot.desc = this.getTextID(desc);
     snapshot.teamID = this.getTeamID(team);
@@ -154,27 +140,27 @@ ScenarioModelParser.prototype.createEntitySnapshotFromJSON = function(gameContex
  * @param {*} json 
  */
 ScenarioModelParser.prototype.parseModelFromJSON = function(gameContext, model, json) {
-    const {
-        client = null,
-        teams = [],
-        entities = [],
-        mines = [],
-        buildings = [],
-        prelogue = [],
-        postlogue = [],
-        defeat = [],
-        events = [],
-        localization = [],
-        alliances = [],
-        objectives = {},
-        text = [],
-        maxPlayers = 0,
-        width = 0,
-        height = 0,
-        data = [],
-        climate = null
-    } = json;
-
+    const client = json["client"] ?? null;
+    const teams = json["teams"] ?? {};
+    const entities = json["entities"] ?? [];
+    const mines = json["mines"] ?? [];
+    const buildings = json["buildings"] ?? [];
+    const prelogue = json["prelogue"] ?? [];
+    const postlogue = json["postlogue"] ?? [];
+    const defeat = json["defeat"] ?? [];
+    const events = json["events"] ?? [];
+    const localization = json["localization"] ?? [];
+    const alliances = json["alliances"] ?? [];
+    const objectives = json["objectives"] ?? {};
+    const text = json["text"] ?? {};
+    const maxPlayers = json["maxPlayers"] ?? 0;
+    const width = json["width"] ?? 0;
+    const height = json["height"] ?? 0;
+    const data = json["data"] ?? [];
+    const climate = json["climate"] ?? null;
+    const version = json["version"] ?? 0;
+    const scriptID = json["script_id"] ?? {};
+    const order = json["order"] ?? [];
     const resolvedEvents = new Map();
 
     model.mapWidth = width;
@@ -183,43 +169,70 @@ ScenarioModelParser.prototype.parseModelFromJSON = function(gameContext, model, 
     model.maxPlayers = maxPlayers;
     model.climate = CLIMATE_TYPE[climate] ?? CLIMATE_TYPE.TEMPERATE;
 
-    for(let i = 0; i < text.length; i++) {
-        const { id, translations } = text[i];
+    if(json["music"]) {
+        model.music = json["music"];
+    }
 
-        if(!this.textCache.has(id)) {
-            model.text.push(translations);
-            this.textCache.set(id, i);
+    if(json["playlist"]) {
+        model.playlist = json["playlist"];
+    }
+
+    for(const textName in text) {
+        const {
+            id = -1,
+            translations = {}
+        } = text[textName];
+
+        if(id < 0 || id > 0x7fff) {
+            console.error("TextID exceeds bounds!");
+            continue;
         }
+
+        this.textCache.set(textName, id);
+
+        model.text.push({
+            "id": id,
+            "translations": translations
+        });
     }
     
-    if(json.music) {
-        model.music = json.music;
+    //TODO: Find copies! Check bounds!
+    for(const scriptedName in scriptID) {
+        const scriptedID = scriptID[scriptedName];
+
+        if(scriptedID < 0 || scriptedID >= 0x7fff) {
+            console.error("ScriptedID exceeds bounds!");
+            continue;  
+        }
+
+        this.idCache.set(scriptedName, scriptedID);
     }
 
-    if(json.playlist) {
-        model.playlist = json.playlist;
-    }
-
-    for(let i = 0; i < teams.length && model.teams.length < MAX_TEAMS; i++) {
+    for(const teamName in teams) {
         const {
-            id = null,
+            id = -1,
             cash = 0,
             commander = null,
             faction = null,
             objectives = []
-        } = teams[i];
+        } = teams[teamName];
 
-        if(id === null || this.teamCache.has(id)) {
-            console.error(`Team ${id} does not exist or was mentioned twice!`);
+        if(id < 0 || id >= MAX_TEAMS) {
+            console.error("TeamID exceeds bounds!");
             continue;
         }
 
-        const teamID = model.teams.length;
+        if(this.reservedTeams[id] !== 0) {
+            console.error("TeamID was already reserved!");
+            continue;
+        }
 
-        this.teamCache.set(id, teamID);
-    
+        //Reserves teamID so it cannot accidentally be re-assigned.
+        this.reservedTeams[id] = 1;
+        this.teamCache.set(teamName, id);
+
         model.teams.push({
-            "id": teamID,
+            "id": id,
             "cash": cash,
             "commander": COMMANDER_TYPE[commander] ?? COMMANDER_TYPE.NONE,
             "faction": FACTION_TYPE[faction] ?? FACTION_TYPE.RED,
@@ -229,7 +242,27 @@ ScenarioModelParser.prototype.parseModelFromJSON = function(gameContext, model, 
 
     model.client = this.getTeamID(client);
 
-    const alliedTeams = new Uint8Array(MAX_TEAMS);
+    this.reservedTeams.fill(0);
+
+    for(const teamName of order) {
+        const teamID = this.getTeamID(teamName);
+
+        if(teamID === TeamManager.INVALID_ID) {
+            console.error("TeamID is invalid!");
+            continue;
+        }
+
+        if(this.reservedTeams[teamID] !== 0) {
+            console.error("TeamID was already put in order!");
+            continue;
+        }
+
+        this.reservedTeams[teamID] = 1;
+
+        model.order.push(teamID);
+    }
+
+    this.reservedTeams.fill(0);
 
     for(let i = 0; i < alliances.length; i++) {
         const alliance = alliances[i];
@@ -239,9 +272,9 @@ ScenarioModelParser.prototype.parseModelFromJSON = function(gameContext, model, 
             const teamName = alliance[j];
             const teamID = this.getTeamID(teamName);
 
-            if(teamID !== TeamManager.INVALID_ID && alliedTeams[teamID] !== 1) {
+            if(teamID !== TeamManager.INVALID_ID && this.reservedTeams[teamID] !== 1) {
                 mAlliance.push(teamID);
-                alliedTeams[teamID] = 1;
+                this.reservedTeams[teamID] = 1;
             }
         }
 
@@ -265,7 +298,7 @@ ScenarioModelParser.prototype.parseModelFromJSON = function(gameContext, model, 
 
         snapshot.tileX = x;
         snapshot.tileY = y;
-        snapshot.id = this.getAndSetCustomID(id);
+        snapshot.id = this.getCustomID(id);
         snapshot.name = this.getTextID(name);
         snapshot.desc = this.getTextID(desc);
         snapshot.shop = SHOP_TYPE[shop] ?? SHOP_TYPE.NONE;

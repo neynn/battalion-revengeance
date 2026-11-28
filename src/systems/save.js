@@ -74,11 +74,10 @@ export const saveStoryMap = function(gameContext) {
 
     file.open();
     file.writeLine("scenario", worldMap.scenario);
-    file.writeLine("flags", worldMap.flags);
     file.writeLine("climate", worldMap.climate);
     file.writeLine("turn", fillTurnSnapshot(gameContext));
     file.writeLine("events", events);
-    file.writeList("data", data);
+    file.writeLine("data", data);
     file.writeList("entities", entities, PrettyJSON.LIST_TYPE.ARRAY);
     file.writeList("teams", teams, PrettyJSON.LIST_TYPE.ARRAY);
     file.writeList("mines", mines, PrettyJSON.LIST_TYPE.ARRAY);

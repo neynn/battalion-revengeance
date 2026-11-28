@@ -258,6 +258,10 @@ ScenarioLoader.prototype.createTeams = function(gameContext, overrides) {
         }
     }
 
+    for(const teamID of this.scenario.order) {
+        teamManager.activateTeam(teamID);
+    }
+
     for(const override of overrides) {
         const { team, color, name, allies } = override;
         const teamObject = teamManager.getTeam(team);

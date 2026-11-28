@@ -1,22 +1,26 @@
 {
     "C1M1": {
+        "version": 1,
         "width": 10,
         "height": 10,
         "data": [3,32,98,52,1,18,2,1,1,9,3,1,1,2,211,1,1,2,208,2,1,1,210,1,1,16,207,1,211,1,1,30,210,1,1,13,0,2,23,1,114,1,0,5,176,1,0,2,23,1,0,6,177,1,0,2,23,1,0,6,177,1,0,2,22,1,29,1,0,5,177,1,0,3,55,1,30,4,79,1,177,1,0,3,23,1,0,5,177,1,0,3,86,1,0,5,177,1,0,3,23,1,0,5,177,1,154,1,162,1,146,1,82,1,0,5,177,1,127,1,132,1,124,1,89,1,0,1,172,1,174,3,171,1,0,6,8,1,0,9,5,1,0,3,6,3,11,1,0,2,5,1,0,9,5,1,0,9,5,1,0,9,16,1,6,1,11,1,0,7,5,1,0,3,10,1,6,5,15,1,0,11,20,1,0,11],
-        "text": [
-            { "id": "PRESUS_PRELOGUE_1", "translations": { "en-US": "This is Kanye West."} },
-            { "id": "PRESUS_PRELOGUE_2", "translations": { "en-US": "Ye." } },
-            { "id": "PRESUS_POSTLOGUE_1", "translations": { "en-US": "This is Kanye West." } },
-            { "id": "PRESUS_POSTLOGUE_2", "translations": { "en-US": "I won." } },
-            { "id": "PRESUS_DEFEAT_1", "translations": { "en-US": "This is Kanye West." } },
-            { "id": "PRESUS_DEFEAT_2", "translations": { "en-US": "I lost." } },
-            { "id": "PRESUS_EVENT_TEST", "translations": { "en-US": "They bombed a tile!" } },
-            { "id": "ENTITY_NAME_1", "translations": { "en-US": "A name!" } },
-            { "id": "ENTITY_DESC_1", "translations": { "en-US": "A description!" } },
-            { "id": "PRESUS_EVENT_TEXT", "translations": { "en-US": "This is a test custom dialogue event!" } },
-            { "id": "TILE_NAME_TEST", "translations": { "en-US": "This is a test name." } },
-            { "id": "TILE_DESC_TEST", "translations": { "en-US": "This is a test description." } }
-        ],
+        "text": {
+            "PRESUS_PRELOGUE_1": { "id": 0, "translations": { "en-US": "This is Kanye West."} },
+            "PRESUS_PRELOGUE_2": { "id": 1, "translations": { "en-US": "Ye." } },
+            "PRESUS_POSTLOGUE_1": { "id": 2, "translations": { "en-US": "This is Kanye West." } },
+            "PRESUS_POSTLOGUE_2": { "id": 3, "translations": { "en-US": "I won." } },
+            "PRESUS_DEFEAT_1": { "id": 4, "translations": { "en-US": "This is Kanye West." } },
+            "PRESUS_DEFEAT_2": { "id": 5, "translations": { "en-US": "I lost." } },
+            "PRESUS_EVENT_TEST": { "id": 6, "translations": { "en-US": "They bombed a tile!" } },
+            "ENTITY_NAME_1": { "id": 7, "translations": { "en-US": "A name!" } },
+            "ENTITY_DESC_1": { "id": 8, "translations": { "en-US": "A description!" } },
+            "PRESUS_EVENT_TEXT": { "id": 9, "translations": { "en-US": "This is a test custom dialogue event!" } },
+            "TILE_NAME_TEST": { "id": 10, "translations": { "en-US": "This is a test name." } },
+            "TILE_DESC_TEST": { "id": 11, "translations": { "en-US": "This is a test description." } }
+        },
+        "script_id": {
+            "BOAT_1": 0
+        },
         "client": "SOMERTIN",
         "playlist": "LAMENTOSO",
         "music": "rivers_of_steel",
@@ -27,11 +31,12 @@
         "alliances": [
             ["SOMERTIN", "DRAGOON"]
         ],
-        "teams": [
-            { "id": "SOMERTIN", "commander": "PLAYER", "cash": 1000, "faction": "SOMERTIN", "objectives": ["DEFEAT_BOAT_1", "CAPTURE_0_0", "SURVIVE_TURN_2"] },
-            { "id": "TRANSKAL", "commander": "KANYE", "faction": "TRANSKAL", "objectives": ["PROTECT_BOAT_1"] },
-            { "id": "DRAGOON", "commander": "KANYE", "faction": "ELAM" }
-        ],
+        "order": ["SOMERTIN", "TRANSKAL", "DRAGOON"],
+        "teams": {
+            "SOMERTIN": { "id": 5, "commander": "PLAYER", "cash": 1000, "faction": "SOMERTIN", "objectives": ["DEFEAT_BOAT_1", "CAPTURE_0_0", "SURVIVE_TURN_2"] },
+            "TRANSKAL": { "id": 1, "commander": "KANYE", "faction": "TRANSKAL", "objectives": ["PROTECT_BOAT_1"] },
+            "DRAGOON": { "id": 7, "commander": "KANYE", "faction": "ELAM" }
+        },
         "entities": [
             { "x": 0, "y": 0, "direction": "SOUTH", "type": "ALEPH", "name": "PRESUS_PRELOGUE_1", "team": "SOMERTIN" },
             { "x": 1, "y": 0, "direction": "SOUTH", "type": "CONDOR_BOMBER", "team": "SOMERTIN" },
@@ -153,7 +158,7 @@
                 "id": "SPAWN_TANK",
                 "turn": 2,
                 "simulation": [
-                    { "type": "SPAWN_ENTITY", "entity": { "x": 0, "y": 9, "type": "STEALTH_TANK", "team": "SOMERTIN" } }
+                    { "type": "SPAWN_ENTITY", "entity": { "x": 2, "y": 9, "type": "STEALTH_TANK", "team": "SOMERTIN" } }
                 ],
                 "effects": [
                     { "type": "PLAY_SOUND", "sound": "uncloak" },
