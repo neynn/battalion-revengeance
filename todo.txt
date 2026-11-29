@@ -93,5 +93,4 @@ Add DisableShop for Buildings. SHOP_TYPE.NONE should not be openable!
 double update in mapinteractor causes misses on clicks and tile swaps!
 remove fill2dgraph
 
-EventInterrupt queues the actions! Not the other way around!
-Interrupt -> AddNext for every simulation intent -> updateEventTriggers at the end of Interrupt.
+Add "PAUSE" effect for events.

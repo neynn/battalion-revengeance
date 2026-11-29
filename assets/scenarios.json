@@ -16,7 +16,9 @@
             "ENTITY_DESC_1": { "id": 8, "translations": { "en-US": "A description!" } },
             "PRESUS_EVENT_TEXT": { "id": 9, "translations": { "en-US": "This is a test custom dialogue event!" } },
             "TILE_NAME_TEST": { "id": 10, "translations": { "en-US": "This is a test name." } },
-            "TILE_DESC_TEST": { "id": 11, "translations": { "en-US": "This is a test description." } }
+            "TILE_DESC_TEST": { "id": 11, "translations": { "en-US": "This is a test description." } },
+            "DESTROY_BRIDGE_DIALOGUE_1": { "id": 12, "translations": { "en-US": "I can't believe my eyes!" } },
+            "DESTROY_BRIDGE_DIALOGUE_2": { "id": 13, "translations": { "en-US": "They really blew the bridges up!" } }
         },
         "script_id": {
             "BOAT_1": 0
@@ -136,6 +138,15 @@
             "DESTROY_BRIDGE": {
                 "id": 0,
                 "turn": 2,
+                "effects": [
+                    {
+                        "type": "DIALOGUE",
+                        "dialogue": [
+                            { "narrator": "KANYE", "text": "PRESUS_EVENT_TEXT" },
+                            { "narrator": "KANYE", "text": "PRESUS_EVENT_TEXT" }
+                        ]
+                    } 
+                ],
                 "simulation": [
                     { "type": "EXPLODE_TILE", "x": 2, "y": 2 },
                     { "type": "EXPLODE_TILE", "x": 3, "y": 7 }
@@ -148,8 +159,8 @@
                     {
                         "type": "DIALOGUE",
                         "dialogue": [
-                            { "narrator": "KANYE", "text": "PRESUS_EVENT_TEXT" },
-                            { "narrator": "KANYE", "text": "PRESUS_EVENT_TEXT" }
+                            { "narrator": "KANYE", "text": "DESTROY_BRIDGE_DIALOGUE_1" },
+                            { "narrator": "KANYE", "text": "DESTROY_BRIDGE_DIALOGUE_2" }
                         ]
                     }
                 ]

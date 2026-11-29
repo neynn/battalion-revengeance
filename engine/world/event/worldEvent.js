@@ -4,6 +4,7 @@ export const WorldEvent = function(id) {
     this.simulation = [];
     this.effects = [];
     this.isCompleted = false;
+    this.wasTriggered = false;
 }
 
 WorldEvent.INVALID_ID = -1;
@@ -23,7 +24,7 @@ WorldEvent.prototype.addSimulation = function(simulation) {
 }
 
 WorldEvent.prototype.isTriggered = function(gameContext) {
-    if(this.isCompleted || this.triggers.length === 0) {
+    if(this.wasTriggered || this.triggers.length === 0) {
         return false;
     }
 

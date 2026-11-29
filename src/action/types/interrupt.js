@@ -21,11 +21,6 @@ const createInterruptData = function() {
 const fillInterruptPlan = function(gameContext, executionPlan, actionIntent) {
     const { eventRegistry } = gameContext;
     const { event, type } = actionIntent;
-    const worldEvent = eventRegistry.getEvent(event);
-
-    if(type === INTERRUPT_TYPE.EVENT && !worldEvent) {
-        return;
-    }
 
     switch(type) {
         case INTERRUPT_TYPE.START_GAME: {
@@ -34,6 +29,25 @@ const fillInterruptPlan = function(gameContext, executionPlan, actionIntent) {
         }
         case INTERRUPT_TYPE.END_GAME: {
             //TODO(neyn): Implement game-end.
+            break;
+        }
+        case INTERRUPT_TYPE.EVENT: {
+            const worldEvent = eventRegistry.getEvent(event);
+
+            //Interrupt becomes invalid if the targeted event does not exist!
+            if(!worldEvent) {
+                return;
+            }
+
+            //Creates simulation change intents as action chains.
+            for(const simulation of worldEvent.simulation) {
+                const intent = simulation.createIntent(gameContext);
+
+                if(intent) {
+                    executionPlan.addNext(intent);
+                }
+            }
+
             break;
         }
     }
@@ -56,6 +70,9 @@ const executeInterrupt = function(gameContext, data) {
             break;
         }
         case INTERRUPT_TYPE.EVENT: {
+            //Sets event as completed and checks triggers again to see if an event chains.
+            //Simulation chains of the current event will evaluate first regardless.
+            eventRegistry.getEvent(event).isCompleted = true;
             eventRegistry.updateEventTriggers(gameContext);
             break;
         }

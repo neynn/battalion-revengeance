@@ -10,9 +10,8 @@ export const SpawnComponent = function(snapshot) {
 SpawnComponent.prototype = Object.create(SimulationComponent.prototype);
 SpawnComponent.prototype.constructor = SpawnComponent;
 
-SpawnComponent.prototype.execute = function(gameContext) {
-    const { actionRouter } = gameContext;
+SpawnComponent.prototype.createIntent = function(gameContext) {
     const actionIntent = EntitySpawnVTable.createIntent(this.snapshot);
 
-    actionRouter.pushIntent(gameContext, actionIntent);
+    return actionIntent;
 }

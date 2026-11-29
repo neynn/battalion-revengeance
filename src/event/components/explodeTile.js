@@ -11,9 +11,8 @@ export const ExplodeTileComponent = function({ tileX, tileY }) {
 ExplodeTileComponent.prototype = Object.create(SimulationComponent.prototype);
 ExplodeTileComponent.prototype.constructor = ExplodeTileComponent;
 
-ExplodeTileComponent.prototype.execute = function(gameContext) {
-    const { actionRouter } = gameContext;
+ExplodeTileComponent.prototype.createIntent = function(gameContext) {
     const actionIntent = ExplodeTileVTable.createIntent(this.tileX, this.tileY);
 
-    actionRouter.pushIntent(gameContext, actionIntent);
+    return actionIntent;
 }

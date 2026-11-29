@@ -17,12 +17,11 @@ BrevEventManager.prototype.updateEventTriggers = function(gameContext) {
         return;
     }
 
-    //TODO: The interrupt should queue the events actions!
     for(const event of this.events) {
         if(event.isTriggered(gameContext)) {
+            //Prevents events from triggering multiple times.
+            event.wasTriggered = true;
             actionRouter.pushIntent(gameContext, InterruptVTable.createIntent(INTERRUPT_TYPE.EVENT, event.id));
-            event.pushActions(gameContext);
-            event.isCompleted = true;
         }
     }
 }
