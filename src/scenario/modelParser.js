@@ -213,7 +213,7 @@ ScenarioModelParser.prototype.parseModelFromJSON = function(gameContext, model, 
     for(const scriptedName in scriptID) {
         const scriptedID = scriptID[scriptedName];
 
-        if(scriptedID < 0 || scriptedID >= 0x7fff) {
+        if(scriptedID < 0 || scriptedID > 0x7fff) {
             console.error("ScriptedID exceeds bounds!");
             continue;  
         }
@@ -227,7 +227,7 @@ ScenarioModelParser.prototype.parseModelFromJSON = function(gameContext, model, 
         const objectiveID = config["id"] ?? Objective.INVALID_ID;
         let data = null;
 
-        if(objectiveID < 0 || objectiveID >= 0x7fff) {
+        if(objectiveID < 0 || objectiveID > 0x7fff) {
             console.error("ObjectiveID exceeds bounds!");
             continue;
         }
