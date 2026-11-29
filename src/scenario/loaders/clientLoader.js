@@ -183,7 +183,7 @@ ClientScenarioLoader.prototype.createSavedMatch = function(gameContext, snapshot
     this.createDefaultWorldEvents(gameContext);
     this.createBuildingSprites(gameContext);
 
-    eventRegistry.loadTriggeredEvents(events);
+    eventRegistry.loadCompletedEvents(events);
     dialogueHandler.loadMapDialogue(this.prelogue, this.postlogue, this.defeat);
 
     //IMPORTANT! Remove the losers first before loading in the turn snapshot!

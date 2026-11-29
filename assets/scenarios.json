@@ -136,7 +136,6 @@
             "DESTROY_BRIDGE": {
                 "id": 0,
                 "turn": 2,
-                "next": "DESTROY_BRIDGE_DIALOGUE",
                 "simulation": [
                     { "type": "EXPLODE_TILE", "x": 2, "y": 2 },
                     { "type": "EXPLODE_TILE", "x": 3, "y": 7 }
@@ -144,6 +143,7 @@
             },
             "DESTROY_BRIDGE_DIALOGUE": {
                 "id": 1,
+                "requires": ["DESTROY_BRIDGE"],
                 "effects": [
                     {
                         "type": "DIALOGUE",

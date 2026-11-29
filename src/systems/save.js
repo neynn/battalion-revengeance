@@ -69,7 +69,7 @@ export const saveStoryMap = function(gameContext) {
     const buildings = saveBuildings(worldMap);
     const mines = saveMines(worldMap);
     const data = worldMap.saveLayers();
-    const events = eventRegistry.saveTriggeredEvents();
+    const events = eventRegistry.saveCompletedEvents();
 
     file.open();
     file.writeLine("scenario", worldMap.scenario);

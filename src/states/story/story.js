@@ -11,13 +11,12 @@ StoryState.prototype = Object.create(State.prototype);
 StoryState.prototype.constructor = StoryState;
 
 StoryState.prototype.onEnter = async function(gameContext, stateMachine, transition) {
-    const { client, world, actionRouter, missionManager, eventRegistry } = gameContext;
+    const { client, world, actionRouter, missionManager } = gameContext;
     const { router } = client;
 
     this.storyUI.load(gameContext);
     this.storyUI.show();
 
-    eventRegistry.toAuthority();
     actionRouter.toSingleplayer();
 
     missionManager.unlockAll();

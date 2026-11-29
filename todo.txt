@@ -92,3 +92,5 @@ Add DisableShop for Buildings. SHOP_TYPE.NONE should not be openable!
 
 double update in mapinteractor causes misses on clicks and tile swaps!
 remove fill2dgraph
+
+remove next, add triggers array

@@ -15,5 +15,5 @@ ExplodeTileComponent.prototype.execute = function(gameContext) {
     const { actionRouter } = gameContext;
     const actionIntent = ExplodeTileVTable.createIntent(this.tileX, this.tileY);
 
-    actionRouter.pushIntent(gameContext, actionIntent, true);
+    actionRouter.pushIntent(gameContext, actionIntent);
 }

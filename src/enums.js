@@ -27,6 +27,21 @@ export const INPUT_TRIGGER = {
     DEBUG_SAVE: 25
 };
 
+export const EVENT_STATE = {
+    ACTIVE: 0,
+    COMPLETED: 1
+};
+
+export const EVENT_TRIGGER_TYPE = {
+    NONE: 0,
+    TURN: 1,
+    ROUND: 2,
+    OBJECTIVE_CLEAR: 3,
+    OBJECTIVE_FAIL: 4,
+    EVENT_COMPLETED: 5,
+    _COUMT: 6
+};
+
 export const PLAYER_PREFERENCE = {
     FORCE_HEALTH_DRAW: 1,
     DISABLE_IDLE_ANIMATIONS: 0 //TODO: Implement!

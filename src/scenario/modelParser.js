@@ -2,7 +2,7 @@ import { WorldMap } from "../../engine/map/worldMap.js";
 import { WorldEvent } from "../../engine/world/event/worldEvent.js";
 import { MAX_TEAMS } from "../constants.js";
 import { BattalionEntity } from "../entity/battalionEntity.js";
-import { BUILDING_TYPE, CLIMATE_TYPE, COMMANDER_TYPE, COMPONENT_TYPE, DIRECTION, ENTITY_TYPE, FACTION_TYPE, JAMMER_FLAG, MINE_TYPE, OBJECTIVE_TYPE, SHOP_TYPE, TRAIT_TYPE } from "../enums.js";
+import { BUILDING_TYPE, CLIMATE_TYPE, COMMANDER_TYPE, COMPONENT_TYPE, DIRECTION, ENTITY_TYPE, EVENT_STATE, EVENT_TRIGGER_TYPE, FACTION_TYPE, JAMMER_FLAG, MINE_TYPE, OBJECTIVE_TYPE, SHOP_TYPE, TRAIT_TYPE } from "../enums.js";
 import { TextRegistry } from "../registry/textRegistry.js";
 import { createBuildingSnapshot } from "../snapshot/buildingSnapshot.js";
 import { createEntitySnapshot } from "../snapshot/entitySnapshot.js";
@@ -174,7 +174,6 @@ ScenarioModelParser.prototype.parseModelFromJSON = function(gameContext, model, 
     const version = json["version"] ?? 0;
     const scriptID = json["script_id"] ?? {};
     const order = json["order"] ?? [];
-    const resolvedEvents = new Map();
 
     model.mapWidth = width;
     model.mapHeight = height;
@@ -490,9 +489,9 @@ ScenarioModelParser.prototype.parseModelFromJSON = function(gameContext, model, 
     for(const eventName in events) {
         const {
             id = -1,
-            next = null,
             turn = WorldEvent.INVALID_TIME,
             round = WorldEvent.INVALID_TIME,
+            requires = [],
             simulation = [],
             effects = []
         } = events[eventName];
@@ -502,8 +501,7 @@ ScenarioModelParser.prototype.parseModelFromJSON = function(gameContext, model, 
             continue;
         }
 
-        resolvedEvents.set(eventName, id);
-
+        const resolvedTriggers = [];
         const resolvedSimulation = [];
         const resolvedEffects = [];
 
@@ -587,19 +585,38 @@ ScenarioModelParser.prototype.parseModelFromJSON = function(gameContext, model, 
             }
         }
 
-        let nextID = resolvedEvents.get(next) ?? WorldEvent.INVALID_ID;
+        if(turn !== WorldEvent.INVALID_TIME) {
+            resolvedTriggers.push({
+                "type": EVENT_TRIGGER_TYPE.TURN,
+                "value": turn
+            });
+        }
 
-        //Events cannot reference themselves.
-        //Throw this away. Do "requires" with a list of requirements instead.
-        if(next === eventName) {
-            nextID = WorldEvent.INVALID_ID;
+        if(round !== WorldEvent.INVALID_TIME) {
+            resolvedTriggers.push({
+                "type": EVENT_TRIGGER_TYPE.ROUND,
+                "value": round
+            });
+        }
+
+        for(const requiredName of requires) {
+            const requiredEvent = events[requiredName];
+
+            if(requiredEvent) {
+                const requiredID = requiredEvent.id ?? -1;
+
+                if(requiredID >= 0 || requiredID <= 0x7fff) {
+                    resolvedTriggers.push({
+                        "type": EVENT_TRIGGER_TYPE.EVENT_COMPLETED,
+                        "value": requiredID
+                    });
+                }
+            }
         }
 
         model.events.push({
             "id": id,
-            "turn": turn,
-            "round": round,
-            "next": nextID,
+            "triggers": resolvedTriggers,
             "simulation": resolvedSimulation,
             "effects": resolvedEffects
         });

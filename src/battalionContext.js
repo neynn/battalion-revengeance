@@ -15,12 +15,12 @@ import { SpriteRegistry } from "./registry/spriteRegistry.js";
 import { TextRegistry } from "./registry/textRegistry.js";
 import { BrevRouter } from "./action/brevRouter.js";
 import { MapInspector } from "./map/mapInspector.js";
-import { WorldEventRegistry } from "../engine/world/event/worldEventRegistry.js";
+import { BrevEventManager } from "./event/brevEventManager.js";
 
 export const BattalionContext = function(gTimer, gWindow) {
     ClientGameContext.call(this, gTimer, gWindow);
 
-    this.eventRegistry = new WorldEventRegistry();
+    this.eventRegistry = new BrevEventManager();
     this.mapInspector = new MapInspector();
     this.typeRegistry = new TypeRegistry();
     this.teamManager = new TeamManager();
@@ -89,4 +89,5 @@ BattalionContext.prototype.onExit = function() {
     this.debugMode = false;
     this.actionRouter.toSingleplayer();
     this.textRegistry.exit();
+    this.eventRegistry.exit();
 }

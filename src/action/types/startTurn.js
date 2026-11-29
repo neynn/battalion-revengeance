@@ -1,10 +1,9 @@
 import { Action } from "../../../engine/action/action.js";
 import { ActionIntent } from "../../../engine/action/actionIntent.js";
-import { ACTION_TYPE, INTERRUPT_TYPE, TRAIT_CONFIG, TRAIT_TYPE } from "../../enums.js";
+import { ACTION_TYPE, TRAIT_CONFIG, TRAIT_TYPE } from "../../enums.js";
 import { TeamManager } from "../../team/teamManager.js";
 import { ResolutionSystem } from "../../systems/combat.js";
 import { DeathActionVTable } from "./death.js";
-import { InterruptVTable } from "./interrupt.js";
 import { UncloakVTable } from "./uncloak.js";
 
 const createStartTurnIntent = function() {
@@ -101,16 +100,7 @@ const executeStartTurn = function(gameContext, data) {
     
     teamManager.startTurn();
     teamManager.updateActor(gameContext);
-    
-    const events = eventRegistry.getTriggerableEvents(teamManager.turn, teamManager.round);
-
-    for(const event of events) {
-        const { id } = event;
-
-        actionRouter.pushIntent(gameContext, InterruptVTable.createIntent(INTERRUPT_TYPE.EVENT, id), true);
-        event.execute(gameContext);
-    }
-
+    eventRegistry.updateEventTriggers(gameContext);
     teamManager.updateStatus(gameContext);
     //TODO: Get next turn, then check if any construction grows. Add that as next.
 }

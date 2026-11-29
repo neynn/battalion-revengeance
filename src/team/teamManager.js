@@ -251,7 +251,6 @@ TeamManager.prototype.initialize = function() {
     } else {
         this.currentTeam = this.activeTeams[this.currentIndex];
     }
-
 }
 
 TeamManager.prototype.loadTeamSnapshot = function(snapshot) {

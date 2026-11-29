@@ -25,6 +25,10 @@ BrevRouter.EVENT = {
     MP_SEND_BUFFER: 0
 };
 
+BrevRouter.prototype.isMultiplayerClient = function() {
+    return this.type === BrevRouter.TYPE.CLIENT_MP;
+}
+
 BrevRouter.prototype.isServer = function() {
     return this.type === BrevRouter.TYPE.SERVER;
 }
@@ -126,7 +130,7 @@ BrevRouter.prototype.mpUpdateActionQueue = function(gameContext) {
     }
 }
 
-BrevRouter.prototype.pushIntent = function(gameContext, actionIntent, isFromTrigger = false) {
+BrevRouter.prototype.pushIntent = function(gameContext, actionIntent) {
     const { world } = gameContext;
     const { actionQueue } = world;
     let isSuccessful = false;
@@ -142,19 +146,17 @@ BrevRouter.prototype.pushIntent = function(gameContext, actionIntent, isFromTrig
             break;
         }
         case BrevRouter.TYPE.CLIENT_MP: {
-            //In a multiplayer setting, the client is not allowed to send trigger based intents.
-            if(!isFromTrigger) {
-                const { client } = gameContext;
-                const { socket } = client;
-                const packed = packIntent(actionIntent);
+            const { client } = gameContext;
+            const { socket } = client;
+            const packed = packIntent(actionIntent);
 
-                if(packed) {
-                    socket.messageRoom(MP_CLIENT_JSON.ACTION_INTENT, packed);
-                    isSuccessful = true;
-                } else {
-                    console.log("Unsupported ActionType!");
-                }
+            if(packed) {
+                socket.messageRoom(MP_CLIENT_JSON.ACTION_INTENT, packed);
+                isSuccessful = true;
+            } else {
+                console.log("Unsupported ActionType!");
             }
+
             break;
         }
         case BrevRouter.TYPE.SERVER: {

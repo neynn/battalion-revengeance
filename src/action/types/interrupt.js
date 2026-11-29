@@ -19,7 +19,7 @@ const createInterruptData = function() {
 }
 
 const fillInterruptPlan = function(gameContext, executionPlan, actionIntent) {
-    const { world, eventRegistry } = gameContext;
+    const { eventRegistry } = gameContext;
     const { event, type } = actionIntent;
     const worldEvent = eventRegistry.getEvent(event);
 
@@ -47,12 +47,16 @@ const fillInterruptPlan = function(gameContext, executionPlan, actionIntent) {
 }
 
 const executeInterrupt = function(gameContext, data) {
-    const { teamManager } = gameContext;
+    const { teamManager, eventRegistry } = gameContext;
     const { type, event } = data;
 
     switch(type) {
         case INTERRUPT_TYPE.START_GAME: {
             teamManager.initialize();
+            break;
+        }
+        case INTERRUPT_TYPE.EVENT: {
+            eventRegistry.updateEventTriggers(gameContext);
             break;
         }
     }
