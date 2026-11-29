@@ -1,10 +1,10 @@
 import { SimulationComponent } from "../../../engine/world/event/simulationComponent.js";
 import { EntitySpawnVTable } from "../../action/types/entitySpawn.js";
 
-export const SpawnComponent = function(snapshot) {
+export const SpawnComponent = function({ entity }) {
     SimulationComponent.call(this);
 
-    this.snapshot = snapshot;
+    this.snapshot = entity;
 }
 
 SpawnComponent.prototype = Object.create(SimulationComponent.prototype);

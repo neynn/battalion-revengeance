@@ -9,7 +9,7 @@ export const PlaySoundComponent = function({ sound }) {
 PlaySoundComponent.prototype = Object.create(EffectComponent.prototype);
 PlaySoundComponent.prototype.constructor = PlaySoundComponent;
 
-PlaySoundComponent.prototype.play = function(gameContext) {
+PlaySoundComponent.prototype.setup = function(gameContext) {
     const { client } = gameContext;
     const { soundPlayer } = client;
 

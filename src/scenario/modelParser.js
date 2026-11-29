@@ -575,6 +575,14 @@ ScenarioModelParser.prototype.parseModelFromJSON = function(gameContext, model, 
                     data.tileY = eff.y;
                     break;
                 }
+                case COMPONENT_TYPE.PAUSE: {
+                    data = {
+                        "timeSeconds": 0
+                    };
+
+                    data.timeSeconds = eff.time;
+                    break;
+                }
             }
 
             if(data !== null) {

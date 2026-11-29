@@ -1,9 +1,9 @@
 export const EffectComponent = function() {}
 
+EffectComponent.prototype.setup = function(gameContext) {}
+
+EffectComponent.prototype.loop = function(gameContext) {}
+
 EffectComponent.prototype.isFinished = function(gameContext) {
     return true;
-}
-
-EffectComponent.prototype.play = function(gameContext) {
-    console.error("play is not defined for EffectComponent!", this);
 }

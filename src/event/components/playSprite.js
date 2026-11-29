@@ -12,7 +12,7 @@ export const PlaySpriteComponent = function({ sprite, tileX, tileY }) {
 PlaySpriteComponent.prototype = Object.create(EffectComponent.prototype);
 PlaySpriteComponent.prototype.constructor = PlaySpriteComponent;
 
-PlaySpriteComponent.prototype.play = function(gameContext) {
+PlaySpriteComponent.prototype.setup = function(gameContext) {
     const { spriteManager } = gameContext;
     const spriteID = spriteManager.getSpriteDefinitionID(this.sprite);
 

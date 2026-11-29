@@ -762,7 +762,8 @@ export const COMPONENT_TYPE = {
     PLAY_SOUND: 2,
     DIALOGUE: 3,
     EXPLODE_TILE: 4,
-    SPAWN_ENTITY: 5
+    SPAWN_ENTITY: 5,
+    PAUSE: 6
 };
 
 export const AUTOTILER_TYPE = {

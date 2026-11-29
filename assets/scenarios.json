@@ -145,7 +145,7 @@
                             { "narrator": "KANYE", "text": "PRESUS_EVENT_TEXT" },
                             { "narrator": "KANYE", "text": "PRESUS_EVENT_TEXT" }
                         ]
-                    } 
+                    }
                 ],
                 "simulation": [
                     { "type": "EXPLODE_TILE", "x": 2, "y": 2 },
@@ -156,6 +156,10 @@
                 "id": 1,
                 "requires": ["DESTROY_BRIDGE"],
                 "effects": [
+                    {
+                        "type": "PAUSE",
+                        "time": 1
+                    },
                     {
                         "type": "DIALOGUE",
                         "dialogue": [
@@ -168,6 +172,7 @@
             "SPAWN_TANK": {
                 "id": 2,
                 "turn": 2,
+                "requires": ["DESTROY_BRIDGE_DIALOGUE"],
                 "simulation": [
                     { "type": "SPAWN_ENTITY", "entity": { "x": 2, "y": 9, "type": "STEALTH_TANK", "team": "SOMERTIN" } }
                 ],

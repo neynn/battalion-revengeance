@@ -52,6 +52,7 @@ BrevEventManager.prototype.loadCompletedEvents = function(events) {
 
         if(event) {
             event.isCompleted = true;
+            event.wasTriggered = true;
         }
     }
 }

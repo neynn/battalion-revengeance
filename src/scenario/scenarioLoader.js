@@ -21,6 +21,7 @@ import { TeamManager } from "../team/teamManager.js";
 import { ScenarioModel } from "./scenarioModel.js";
 import { BrevEventTrigger } from "../event/brevEventTrigger.js";
 import { WorldEvent } from "../../engine/world/event/worldEvent.js";
+import { PauseComponent } from "../event/components/pause.js";
 
 /**
  * Overrides the specific color for teamID
@@ -43,6 +44,24 @@ const overrideColor = function(gameContext, teamID, colorMap) {
     }
 
     return colorID;
+}
+
+const createSimulationComponent = function(type, data) {
+    switch(type) {
+        case COMPONENT_TYPE.EXPLODE_TILE: return new ExplodeTileComponent(data);
+        case COMPONENT_TYPE.SPAWN_ENTITY: return new SpawnComponent(data);
+        default: return null;
+    }
+}
+
+const createEffectComponent = function(type, data) {
+    switch(type) {
+        case COMPONENT_TYPE.PLAY_SOUND: return new PlaySoundComponent(data);
+        case COMPONENT_TYPE.PLAY_SPRITE: return new PlaySpriteComponent(data);
+        case COMPONENT_TYPE.DIALOGUE: return new DialogueComponent(data);
+        case COMPONENT_TYPE.PAUSE: return new PauseComponent(data);
+        default: return null;
+    }
 }
 
 /**
@@ -95,44 +114,20 @@ ScenarioLoader.prototype.createDefaultBuildings = function(gameContext) {
 ScenarioLoader.prototype.createEventComponents = function(gameContext, event, simulation, effects) {
     if(this.rules & LOADER_RULE.CREATE_EVENT_SIMULATION) {
         for(const { type, data } of simulation) {
-            switch(type) {
-                case COMPONENT_TYPE.EXPLODE_TILE: {
-                    const component = new ExplodeTileComponent(data);
+            const component = createSimulationComponent(type, data);
 
-                    event.addSimulation(component);
-                    break;
-                }
-                case COMPONENT_TYPE.SPAWN_ENTITY: {
-                    const component = new SpawnComponent(data.entity);
-
-                    event.addSimulation(component);
-                    break;
-                }
+            if(component) {
+                event.addSimulation(component);
             }
         }
     }
 
     if(this.rules & LOADER_RULE.CREATE_EVENT_EFFECTS) {
         for(const { type, data } of effects) {
-            switch(type) {
-                case COMPONENT_TYPE.PLAY_SOUND: {
-                    const component = new PlaySoundComponent(data);
+            const component = createEffectComponent(type, data);
 
-                    event.addEffect(component);
-                    break;
-                }
-                case COMPONENT_TYPE.PLAY_SPRITE: {
-                    const component = new PlaySpriteComponent(data);
-
-                    event.addEffect(component);
-                    break;
-                }
-                case COMPONENT_TYPE.DIALOGUE: {
-                    const component = new DialogueComponent(data);
-
-                    event.addEffect(component);
-                    break;
-                }
+            if(component) {
+                event.addEffect(component);
             }
         }
     }

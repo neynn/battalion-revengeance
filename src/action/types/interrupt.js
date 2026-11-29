@@ -102,7 +102,7 @@ InterruptAction.prototype.onStart = function(gameContext, data) {
             const { effects } = eventRegistry.getEvent(event);
 
             for(const effect of effects) {
-                effect.play(gameContext);
+                effect.setup(gameContext);
             }
 
             break;
@@ -124,10 +124,11 @@ InterruptAction.prototype.isFinished = function(gameContext, executionPlan) {
     switch(type) {
         case INTERRUPT_TYPE.EVENT: {
             const { effects } = eventRegistry.getEvent(event);
-
             let allFinished = true;
 
             for(const effect of effects) {
+                effect.loop(gameContext);
+
                 if(!effect.isFinished(gameContext)) {
                     allFinished = false;
                     break;
