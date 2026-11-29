@@ -22,6 +22,7 @@ export const createTeamSnapshot = function() {
 
 export const createObjectiveSnapshot = function() {
     return {
+        "id": Objective.INVALID_ID,
         "status": Objective.STATUS.IDLE
     }
 }

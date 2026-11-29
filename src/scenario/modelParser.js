@@ -6,15 +6,27 @@ import { BUILDING_TYPE, CLIMATE_TYPE, COMMANDER_TYPE, COMPONENT_TYPE, DIRECTION,
 import { TextRegistry } from "../registry/textRegistry.js";
 import { createBuildingSnapshot } from "../snapshot/buildingSnapshot.js";
 import { createEntitySnapshot } from "../snapshot/entitySnapshot.js";
+import { Objective } from "../team/objective/objective.js";
 import { TeamManager } from "../team/teamManager.js";
 import { ScenarioModel } from "./scenarioModel.js";
 
 export const ScenarioModelParser = function() {
     this.nextID = 0;
+    this.objectiveCache = new Map();
     this.idCache = new Map();
     this.textCache = new Map();
     this.teamCache = new Map();
     this.reservedTeams = new Uint8Array(MAX_TEAMS);
+}
+
+ScenarioModelParser.prototype.getObjectiveID = function(name) {
+    const objectiveID = this.objectiveCache.get(name);
+
+    if(objectiveID === undefined) {
+        return Objective.INVALID_ID;
+    }
+
+    return objectiveID;
 }
 
 ScenarioModelParser.prototype.getCustomID = function(name) {
@@ -53,6 +65,7 @@ ScenarioModelParser.prototype.getTextID = function(name) {
 
 ScenarioModelParser.prototype.reset = function() {
     this.nextID = 0;
+    this.objectiveCache.clear();
     this.teamCache.clear();
     this.textCache.clear();
     this.idCache.clear();
@@ -208,6 +221,106 @@ ScenarioModelParser.prototype.parseModelFromJSON = function(gameContext, model, 
         this.idCache.set(scriptedName, scriptedID);
     }
 
+    for(const objectiveName in objectives) {
+        const config = objectives[objectiveName];
+        const type = OBJECTIVE_TYPE[config.type] ?? OBJECTIVE_TYPE.NONE;
+        const objectiveID = config["id"] ?? Objective.INVALID_ID;
+        let data = null;
+
+        if(objectiveID < 0 || objectiveID >= 0x7fff) {
+            console.error("ObjectiveID exceeds bounds!");
+            continue;
+        }
+
+        switch(type) {
+            case OBJECTIVE_TYPE.DEFEAT: {
+                const customID = this.getCustomID(config.target);
+
+                if(customID !== ScenarioModel.INVALID_CUSTOM_ID) {
+                    data = {
+                        "targetID": customID
+                    };
+                }
+
+                break;
+            }
+            case OBJECTIVE_TYPE.PROTECT: {
+                data = {
+                    "targets": []
+                };
+
+                for(const targetName of config.targets) {
+                    const customID = this.getCustomID(targetName);
+
+                    if(customID !== ScenarioModel.INVALID_CUSTOM_ID) {
+                        data.targets.push(customID);
+                    }
+                }
+
+                break;
+            }
+            case OBJECTIVE_TYPE.CAPTURE: {
+                data = {
+                    "tiles": []
+                };
+
+                for(const { x = WorldMap.OUT_OF_BOUNDS, y = WorldMap.OUT_OF_BOUNDS } of config.tiles) {
+                    data.tiles.push({
+                        "tileX": x,
+                        "tileY": y
+                    });
+                }
+
+                break;
+            }
+            case OBJECTIVE_TYPE.DEFEND: {
+                data = {
+                    "tiles": []
+                };
+
+                for(const { x = WorldMap.OUT_OF_BOUNDS, y = WorldMap.OUT_OF_BOUNDS } of config.tiles) {
+                    data.tiles.push({
+                        "tileX": x,
+                        "tileY": y
+                    });
+                } 
+
+                break;
+            }
+            case OBJECTIVE_TYPE.SURVIVE: {
+                data = {
+                    "turn": 0
+                };
+
+                data.turn = config.turn ?? 0;
+
+                break;
+            }
+            case OBJECTIVE_TYPE.TIME_LIMIT: {
+                data = {
+                    "turn": 0
+                };
+
+                data.turn = config.turn ?? 0;
+
+                break;
+            }
+        }
+
+        if(data === null) {
+            console.error("ObjectiveData could not be generated!");
+            continue;
+        }
+
+        this.objectiveCache.set(objectiveName, objectiveID);
+
+        model.objectives.push({
+            "id": objectiveID,
+            "type": type,
+            "data": data
+        });
+    }
+
     for(const teamName in teams) {
         const {
             id = -1,
@@ -231,12 +344,22 @@ ScenarioModelParser.prototype.parseModelFromJSON = function(gameContext, model, 
         this.reservedTeams[id] = 1;
         this.teamCache.set(teamName, id);
 
+        const objectiveList = [];
+
+        for(const objectiveName of objectives) {
+            const objectiveID = this.getObjectiveID(objectiveName);
+
+            if(objectiveID !== Objective.INVALID_ID) {
+                objectiveList.push(objectiveID);
+            }
+        }
+
         model.teams.push({
             "id": id,
             "cash": cash,
             "commander": COMMANDER_TYPE[commander] ?? COMMANDER_TYPE.NONE,
             "faction": FACTION_TYPE[faction] ?? FACTION_TYPE.RED,
-            "objectives": objectives
+            "objectives": objectiveList
         });
     }
 
@@ -474,93 +597,5 @@ ScenarioModelParser.prototype.parseModelFromJSON = function(gameContext, model, 
             "simulation": resolvedSimulation,
             "effects": resolvedEffects
         });
-    }
-
-    for(const name in objectives) {
-        const config = objectives[name];
-        const type = OBJECTIVE_TYPE[config.type] ?? OBJECTIVE_TYPE.NONE;
-        let data = null;
-
-        switch(type) {
-            case OBJECTIVE_TYPE.DEFEAT: {
-                const customID = this.getCustomID(config.target);
-
-                if(customID !== ScenarioModel.INVALID_CUSTOM_ID) {
-                    data = {
-                        "targetID": customID
-                    };
-                }
-
-                break;
-            }
-            case OBJECTIVE_TYPE.PROTECT: {
-                data = {
-                    "targets": []
-                };
-
-                for(const targetName of config.targets) {
-                    const customID = this.getCustomID(targetName);
-
-                    if(customID !== ScenarioModel.INVALID_CUSTOM_ID) {
-                        data.targets.push(customID);
-                    }
-                }
-
-                break;
-            }
-            case OBJECTIVE_TYPE.CAPTURE: {
-                data = {
-                    "tiles": []
-                };
-
-                for(const { x = WorldMap.OUT_OF_BOUNDS, y = WorldMap.OUT_OF_BOUNDS } of config.tiles) {
-                    data.tiles.push({
-                        "tileX": x,
-                        "tileY": y
-                    });
-                }
-
-                break;
-            }
-            case OBJECTIVE_TYPE.DEFEND: {
-                data = {
-                    "tiles": []
-                };
-
-                for(const { x = WorldMap.OUT_OF_BOUNDS, y = WorldMap.OUT_OF_BOUNDS } of config.tiles) {
-                    data.tiles.push({
-                        "tileX": x,
-                        "tileY": y
-                    });
-                } 
-
-                break;
-            }
-            case OBJECTIVE_TYPE.SURVIVE: {
-                data = {
-                    "turn": 0
-                };
-
-                data.turn = config.turn ?? 0;
-
-                break;
-            }
-            case OBJECTIVE_TYPE.TIME_LIMIT: {
-                data = {
-                    "turn": 0
-                };
-
-                data.turn = config.turn ?? 0;
-
-                break;
-            }
-        }
-
-        if(data !== null) {
-            model.objectives[name] = {
-                "type": type,
-                "data": data
-            }
-        }
     }
 }

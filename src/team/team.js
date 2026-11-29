@@ -80,15 +80,12 @@ Team.prototype.load = function(data) {
     this.turn = data.turn;
     this.status = data.status;
 
-    if(objectives.length !== this.objectives.length) {
-        console.error("Critical! Saved objectives do not align with all objectives!");
-        return;
-    }
-
-    for(let i = 0; i < this.objectives.length; i++) {
-        const objectiveData = objectives[i];
-
-        this.objectives[i].load(objectiveData);
+    for(const snapshot of objectives) {
+        for(const objective of this.objectives) {
+            if(objective.id === snapshot.id) {
+                objective.load(snapshot);
+            }
+        }
     }
 }
 

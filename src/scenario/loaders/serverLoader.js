@@ -48,10 +48,10 @@ ServerScenarioLoader.prototype.loadMap = function(gameContext, overrides) {
     this.rules |= LOADER_RULE.LOAD_OBJECTIVES;
     this.rules |= LOADER_RULE.CREATE_EVENT_SIMULATION;
 
-    this.createTeams(gameContext, overrides);
+    this.createDefaultTeams(gameContext, overrides);
     this.createActors(gameContext);
     this.createEntities(gameContext);
-    this.createBuildings(gameContext);
-    this.createMines(gameContext);
-    this.createWorldEvents(gameContext);
+    this.createDefaultBuildings(gameContext);
+    this.createDefaultMines(gameContext);
+    this.createDefaultWorldEvents(gameContext);
 }

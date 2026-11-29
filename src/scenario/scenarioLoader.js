@@ -1,13 +1,6 @@
 import { COMMANDER_TYPE, COMPONENT_TYPE, FACTION_TYPE, LOADER_RULE, OBJECTIVE_TYPE, COLOR_TYPE, SHOP_TYPE } from "../enums.js";
 import { BattalionMap } from "../map/battalionMap.js";
 
-import { CaptureObjective } from "../team/objective/types/capture.js";
-import { DefeatObjective } from "../team/objective/types/defeat.js";
-import { DefendObjective } from "../team/objective/types/defend.js";
-import { ProtectObjective } from "../team/objective/types/protect.js";
-import { SurviveObjective } from "../team/objective/types/survive.js";
-import { TimeLimitObjective } from "../team/objective/types/timeLimit.js";
-
 import { StoryActor } from "../actors/storyActor.js";
 import { BattalionActor } from "../actors/battalionActor.js";
 import { Player } from "../actors/player.js";
@@ -69,7 +62,7 @@ ScenarioLoader.prototype.localizeTiles = function() {
     }
 }
 
-ScenarioLoader.prototype.createMines = function(gameContext) {
+ScenarioLoader.prototype.createDefaultMines = function(gameContext) {
     const { typeRegistry } = gameContext;
 
     for(const mine of this.scenario.mines) {
@@ -88,7 +81,7 @@ ScenarioLoader.prototype.createMines = function(gameContext) {
     }
 }
 
-ScenarioLoader.prototype.createBuildings = function(gameContext) {
+ScenarioLoader.prototype.createDefaultBuildings = function(gameContext) {
     for(const snapshot of this.scenario.buildings) {
         const { type, tileX, tileY } = snapshot;
         const building = this.worldMap.createBuilding(gameContext, type, tileX, tileY);
@@ -143,7 +136,7 @@ ScenarioLoader.prototype.createEventComponents = function(gameContext, event, si
     }
 }
 
-ScenarioLoader.prototype.createWorldEvents = function(gameContext) {
+ScenarioLoader.prototype.createDefaultWorldEvents = function(gameContext) {
     const { world } = gameContext;
     const { eventHandler } = world;
 
@@ -207,19 +200,7 @@ ScenarioLoader.prototype.createSpectator = function(gameContext) {
     actor.load(gameContext);
 }
 
-ScenarioLoader.prototype.createObjective = function(type, data) {
-    switch(type) {
-        case OBJECTIVE_TYPE.DEFEAT: return new DefeatObjective(data);
-        case OBJECTIVE_TYPE.PROTECT: return new ProtectObjective(data);
-        case OBJECTIVE_TYPE.CAPTURE: return new CaptureObjective(data);
-        case OBJECTIVE_TYPE.DEFEND: return new DefendObjective(data);
-        case OBJECTIVE_TYPE.SURVIVE: return new SurviveObjective(data);
-        case OBJECTIVE_TYPE.TIME_LIMIT: return new TimeLimitObjective(data);
-        default: return null;
-    }
-}
-
-ScenarioLoader.prototype.createTeams = function(gameContext, overrides) {
+ScenarioLoader.prototype.createDefaultTeams = function(gameContext, overrides) {
     const { teamManager } = gameContext;
 
     for(let i = 0; i < this.scenario.teams.length; i++) {
@@ -227,6 +208,7 @@ ScenarioLoader.prototype.createTeams = function(gameContext, overrides) {
         const team = teamManager.reserveTeam(id);
 
         if(!team) {
+            //TODO: Should be checked by ScenarioLoader.
             continue;
         }
 
@@ -237,16 +219,11 @@ ScenarioLoader.prototype.createTeams = function(gameContext, overrides) {
         //Most game modes have objectives, except custom PvP.
         if(this.rules & LOADER_RULE.LOAD_OBJECTIVES) {
             for(const objectiveID of objectives) {
-                const config = this.scenario.objectives[objectiveID];
+                //Should never be null. Invariant.
+                const objective = this.scenario.createObjective(objectiveID);
 
-                if(config) {
-                    const { type, data } = config;
-                    const objective = this.createObjective(type, data);
-
-                    if(objective) {
-                        team.addObjective(objective);
-                    }
-                }
+                objective.id = objectiveID;
+                team.addObjective(objective);
             }
         }
     }

@@ -115,10 +115,10 @@
             { "x": 7, "y": 6, "team": "TRANSKAL", "type": "SEA_CONTROL" }
         ],
         "objectives": {
-            "SURVIVE_TURN_2": { "type": "SURVIVE", "turn": 2 },
-            "PROTECT_BOAT_1": { "type": "PROTECT", "targets": ["BOAT_1"] },
-            "DEFEAT_BOAT_1": { "type": "DEFEAT", "target": "BOAT_1" },
-            "CAPTURE_0_0": { "type": "CAPTURE", "tiles": [{"x": 0, "y": 0}] }
+            "SURVIVE_TURN_2": { "id": 0, "type": "SURVIVE", "turn": 2 },
+            "PROTECT_BOAT_1": { "id": 1, "type": "PROTECT", "targets": ["BOAT_1"] },
+            "DEFEAT_BOAT_1": { "id": 2, "type": "DEFEAT", "target": "BOAT_1" },
+            "CAPTURE_0_0": { "id": 3, "type": "CAPTURE", "tiles": [{"x": 0, "y": 0}] }
         },
         "prelogue": [
             { "narrator": "KANYE", "text": "PRESUS_PRELOGUE_1" },

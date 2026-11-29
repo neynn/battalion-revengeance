@@ -110,7 +110,7 @@ ClientScenarioLoader.prototype.createServerMatch = function(gameContext, snapsho
     this.rules |= LOADER_RULE.CUSTOM_COLOR;
     this.rules |= LOADER_RULE.CREATE_EVENT_EFFECTS;
 
-    this.createTeams(gameContext, overrides);
+    this.createDefaultTeams(gameContext, overrides);
     this.createActors(gameContext);
 
     for(const teamSnapshot of teams) {
@@ -118,11 +118,11 @@ ClientScenarioLoader.prototype.createServerMatch = function(gameContext, snapsho
     }
 
     this.unpackTotalEntityBuffer(gameContext, entities);
-    this.createMines(gameContext);
-    this.createBuildings(gameContext);
+    this.createDefaultMines(gameContext);
+    this.createDefaultBuildings(gameContext);
     this.createBuildingSprites(gameContext);
     this.loadMusic(gameContext);
-    this.createWorldEvents(gameContext);
+    this.createDefaultWorldEvents(gameContext);
 
     dialogueHandler.loadMapDialogue(this.prelogue, this.postlogue, this.defeat);
 
@@ -150,7 +150,7 @@ ClientScenarioLoader.prototype.createSavedMatch = function(gameContext, snapshot
     this.worldMap.climate = climate;
     this.worldMap.decodeLayers(data);
 
-    this.createTeams(gameContext, overrides);
+    this.createDefaultTeams(gameContext, overrides);
     this.createActors(gameContext);
 
     for(const teamSnapshot of teams) {
@@ -180,7 +180,7 @@ ClientScenarioLoader.prototype.createSavedMatch = function(gameContext, snapshot
     }
 
     this.loadMusic(gameContext);
-    this.createWorldEvents(gameContext);
+    this.createDefaultWorldEvents(gameContext);
     this.createBuildingSprites(gameContext);
 
     eventHandler.loadTriggeredEvents(events);
@@ -204,14 +204,14 @@ ClientScenarioLoader.prototype.createDefaultMatch = function(gameContext, overri
     this.rules |= LOADER_RULE.CREATE_EVENT_EFFECTS;
     this.rules |= LOADER_RULE.CREATE_EVENT_SIMULATION;
 
-    this.createTeams(gameContext, overrides);
+    this.createDefaultTeams(gameContext, overrides);
     this.createActors(gameContext);
     this.createEntities(gameContext);
-    this.createBuildings(gameContext);
+    this.createDefaultBuildings(gameContext);
     this.createBuildingSprites(gameContext);
-    this.createMines(gameContext);
+    this.createDefaultMines(gameContext);
     this.loadMusic(gameContext);
-    this.createWorldEvents(gameContext);
+    this.createDefaultWorldEvents(gameContext);
     this.loadScenarioText(gameContext);
 
     dialogueHandler.loadMapDialogue(this.prelogue, this.postlogue, this.defeat);
