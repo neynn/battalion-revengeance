@@ -2,7 +2,7 @@ import { WorldMap } from "../../engine/map/worldMap.js";
 import { WorldEvent } from "../../engine/world/event/worldEvent.js";
 import { MAX_TEAMS } from "../constants.js";
 import { BattalionEntity } from "../entity/battalionEntity.js";
-import { BUILDING_TYPE, CLIMATE_TYPE, COMMANDER_TYPE, COMPONENT_TYPE, DIRECTION, ENTITY_TYPE, EVENT_STATE, EVENT_TRIGGER_TYPE, FACTION_TYPE, JAMMER_FLAG, MINE_TYPE, OBJECTIVE_TYPE, SHOP_TYPE, TRAIT_TYPE } from "../enums.js";
+import { BUILDING_TYPE, CLIMATE_TYPE, COMMANDER_TYPE, COMPONENT_TYPE, DIRECTION, ENTITY_TYPE, EVENT_TRIGGER_TYPE, FACTION_TYPE, JAMMER_FLAG, MINE_TYPE, OBJECTIVE_TYPE, SHOP_TYPE, TRAIT_TYPE } from "../enums.js";
 import { TextRegistry } from "../registry/textRegistry.js";
 import { createBuildingSnapshot } from "../snapshot/buildingSnapshot.js";
 import { createEntitySnapshot } from "../snapshot/entitySnapshot.js";
@@ -488,9 +488,9 @@ ScenarioModelParser.prototype.parseModelFromJSON = function(gameContext, model, 
 
     for(const eventName in events) {
         const {
-            id = -1,
-            turn = WorldEvent.INVALID_TIME,
-            round = WorldEvent.INVALID_TIME,
+            id = WorldEvent.INVALID_ID,
+            turn = -1,
+            round = -1,
             requires = [],
             simulation = [],
             effects = []
@@ -585,14 +585,14 @@ ScenarioModelParser.prototype.parseModelFromJSON = function(gameContext, model, 
             }
         }
 
-        if(turn !== WorldEvent.INVALID_TIME) {
+        if(turn !== -1) {
             resolvedTriggers.push({
                 "type": EVENT_TRIGGER_TYPE.TURN,
                 "value": turn
             });
         }
 
-        if(round !== WorldEvent.INVALID_TIME) {
+        if(round !== -1) {
             resolvedTriggers.push({
                 "type": EVENT_TRIGGER_TYPE.ROUND,
                 "value": round
@@ -603,7 +603,7 @@ ScenarioModelParser.prototype.parseModelFromJSON = function(gameContext, model, 
             const requiredEvent = events[requiredName];
 
             if(requiredEvent) {
-                const requiredID = requiredEvent.id ?? -1;
+                const requiredID = requiredEvent.id ?? WorldEvent.INVALID_ID;
 
                 if(requiredID >= 0 || requiredID <= 0x7fff) {
                     resolvedTriggers.push({

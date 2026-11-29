@@ -19,8 +19,8 @@ import { PlaySpriteComponent } from "../event/components/playSprite.js";
 
 import { TeamManager } from "../team/teamManager.js";
 import { ScenarioModel } from "./scenarioModel.js";
-import { BrevEvent } from "../event/brevEvent.js";
 import { BrevEventTrigger } from "../event/brevEventTrigger.js";
+import { WorldEvent } from "../../engine/world/event/worldEvent.js";
 
 /**
  * Overrides the specific color for teamID
@@ -143,7 +143,7 @@ ScenarioLoader.prototype.createDefaultWorldEvents = function(gameContext) {
 
     for(let i = 0; i < this.scenario.events.length; i++) {
         const { id, triggers, simulation, effects } = this.scenario.events[i];
-        const event = new BrevEvent(id);
+        const event = new WorldEvent(id);
 
         this.createEventComponents(gameContext, event, simulation, effects);
 

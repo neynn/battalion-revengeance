@@ -166,50 +166,5 @@
                 ]       
             }
         }
-    },
-   "PVP_VOLCANO": {
-        "width": 10,
-        "height": 10,
-        "data": [3, 0, 0, 0],
-        "maxPlayers": 2,
-        "client": "TEST",
-        "music": "rivers_of_steel",
-        "teams": [
-            { "id": "TEST", "commander": "KANYE", "faction": "GREEN" },
-            { "id": "TEST2", "commander": "KANYE", "faction": "GOLD" }
-        ],
-        "entities": [
-            { "x": 1, "y": 2, "type": "WARMACHINE", "team": "TEST", "cash": 5000 },
-            { "x": 2, "y": 1, "type": "ENTWICKLUNG", "team": "TEST" },
-            { "x": 2, "y": 2, "stealth": false, "type": "STEALTH_TANK", "team": "TEST" },
-            { "x": 1, "y": 3, "stealth": true, "type": "INFANTRY", "team": "TEST" },
-
-            { "x": 7, "y": 1, "type": "ENTWICKLUNG", "team": "TEST2" },
-            { "x": 7, "y": 2, "stealth": false, "type": "STEALTH_TANK", "team": "TEST2" },
-            { "x": 7, "y": 3, "type": "ASSAULT_INFANTRY", "team": "TEST2" },
-
-            { "x": 1, "y": 5, "stealth": true, "type": "PROFESSIONAL_TERRORIST", "team": "TEST" }
-        ],
-        "mines": [],
-        "buildings": [
-            { "x": 5, "y": 5, "type": "COMMAND_CENTER", "team": "TEST" }
-        ],
-        "objectives": {},
-        "prelogue": [],
-        "postlogue": [],
-        "defeat": [],
-        "events": [
-            {
-                "id": "BOOM",
-                "turn": 2,
-                "simulation": [
-                    { "type": "SPAWN_ENTITY", "entity": { "x": 4, "y": 3, "type": "BOLT_TANK", "team": "TEST2" } }
-                ],
-                "effects": [
-                    { "type": "PLAY_SOUND", "sound": "explosion" },
-                    { "type": "PLAY_SPRITE", "sprite": "explosion", "x": 4, "y": 4 }
-                ]
-            }
-        ]
     }
 }

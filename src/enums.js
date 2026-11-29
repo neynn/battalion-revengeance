@@ -27,11 +27,6 @@ export const INPUT_TRIGGER = {
     DEBUG_SAVE: 25
 };
 
-export const EVENT_STATE = {
-    ACTIVE: 0,
-    COMPLETED: 1
-};
-
 export const EVENT_TRIGGER_TYPE = {
     NONE: 0,
     TURN: 1,
