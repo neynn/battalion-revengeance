@@ -161,7 +161,7 @@ ScenarioModelParser.prototype.parseModelFromJSON = function(gameContext, model, 
     const prelogue = json["prelogue"] ?? [];
     const postlogue = json["postlogue"] ?? [];
     const defeat = json["defeat"] ?? [];
-    const events = json["events"] ?? [];
+    const events = json["events"] ?? {};
     const localization = json["localization"] ?? [];
     const alliances = json["alliances"] ?? [];
     const objectives = json["objectives"] ?? {};
@@ -487,28 +487,25 @@ ScenarioModelParser.prototype.parseModelFromJSON = function(gameContext, model, 
         });
     }
 
-    for(let i = 0; i < events.length; i++) {
-        const eventID = i;
-        const eventName = events[i].id;
-
-        if(eventName !== null && !resolvedEvents.has(eventName)) {
-            resolvedEvents.set(eventName, eventID);
-        }
-    }
-
-    for(let i = 0; i < events.length; i++) {
+    for(const eventName in events) {
         const {
-            id = null,
+            id = -1,
             next = null,
             turn = WorldEvent.INVALID_TIME,
             round = WorldEvent.INVALID_TIME,
             simulation = [],
             effects = []
-        } = events[i];
+        } = events[eventName];
+ 
+        if(id < 0 || id > 0x7fff) {
+            console.error("EventID is out of bounds!");
+            continue;
+        }
+
+        resolvedEvents.set(eventName, id);
 
         const resolvedSimulation = [];
         const resolvedEffects = [];
-        const nextID = resolvedEvents.get(next) ?? WorldEvent.INVALID_ID;
 
         for(const sim of simulation) {
             const type = COMPONENT_TYPE[sim.type] ?? COMPONENT_TYPE.NONE;
@@ -590,7 +587,16 @@ ScenarioModelParser.prototype.parseModelFromJSON = function(gameContext, model, 
             }
         }
 
+        let nextID = resolvedEvents.get(next) ?? WorldEvent.INVALID_ID;
+
+        //Events cannot reference themselves.
+        //Throw this away. Do "requires" with a list of requirements instead.
+        if(next === eventName) {
+            nextID = WorldEvent.INVALID_ID;
+        }
+
         model.events.push({
+            "id": id,
             "turn": turn,
             "round": round,
             "next": nextID,

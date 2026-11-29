@@ -15,10 +15,12 @@ import { SpriteRegistry } from "./registry/spriteRegistry.js";
 import { TextRegistry } from "./registry/textRegistry.js";
 import { BrevRouter } from "./action/brevRouter.js";
 import { MapInspector } from "./map/mapInspector.js";
+import { WorldEventRegistry } from "../engine/world/event/worldEventRegistry.js";
 
 export const BattalionContext = function(gTimer, gWindow) {
     ClientGameContext.call(this, gTimer, gWindow);
 
+    this.eventRegistry = new WorldEventRegistry();
     this.mapInspector = new MapInspector();
     this.typeRegistry = new TypeRegistry();
     this.teamManager = new TeamManager();

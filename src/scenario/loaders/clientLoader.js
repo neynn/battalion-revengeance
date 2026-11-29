@@ -136,8 +136,8 @@ ClientScenarioLoader.prototype.createServerMatch = function(gameContext, snapsho
 }
 
 ClientScenarioLoader.prototype.createSavedMatch = function(gameContext, snapshot, overrides) {
-    const { world, dialogueHandler, teamManager } = gameContext;
-    const { entityManager, eventHandler } = world;
+    const { world, dialogueHandler, teamManager, eventRegistry } = gameContext;
+    const { entityManager } = world;
     const { turn, events, data, entities, teams, mines, buildings, flags, climate } = snapshot;
 
     this.rules |= LOADER_RULE.FIXED_ALLIES;
@@ -183,7 +183,7 @@ ClientScenarioLoader.prototype.createSavedMatch = function(gameContext, snapshot
     this.createDefaultWorldEvents(gameContext);
     this.createBuildingSprites(gameContext);
 
-    eventHandler.loadTriggeredEvents(events);
+    eventRegistry.loadTriggeredEvents(events);
     dialogueHandler.loadMapDialogue(this.prelogue, this.postlogue, this.defeat);
 
     //IMPORTANT! Remove the losers first before loading in the turn snapshot!

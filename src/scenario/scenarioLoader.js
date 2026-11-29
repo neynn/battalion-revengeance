@@ -137,12 +137,11 @@ ScenarioLoader.prototype.createEventComponents = function(gameContext, event, si
 }
 
 ScenarioLoader.prototype.createDefaultWorldEvents = function(gameContext) {
-    const { world } = gameContext;
-    const { eventHandler } = world;
+    const { eventRegistry } = gameContext;
 
     for(let i = 0; i < this.scenario.events.length; i++) {
         const { turn, round, next, simulation, effects } = this.scenario.events[i];
-        const event = eventHandler.createEvent();
+        const event = eventRegistry.createEvent();
 
         this.createEventComponents(gameContext, event, simulation, effects);
 

@@ -132,9 +132,9 @@
             { "narrator": "KANYE", "text": "PRESUS_DEFEAT_1" },
             { "narrator": "KANYE", "text": "PRESUS_DEFEAT_2" }
         ],
-        "events": [
-            {
-                "id": "DESTROY_BRIDGE",
+        "events": {
+            "DESTROY_BRIDGE": {
+                "id": 0,
                 "turn": 2,
                 "next": "DESTROY_BRIDGE_DIALOGUE",
                 "simulation": [
@@ -142,8 +142,8 @@
                     { "type": "EXPLODE_TILE", "x": 3, "y": 7 }
                 ]
             },
-            { 
-                "id": "DESTROY_BRIDGE_DIALOGUE",
+            "DESTROY_BRIDGE_DIALOGUE": {
+                "id": 1,
                 "effects": [
                     {
                         "type": "DIALOGUE",
@@ -154,8 +154,8 @@
                     }
                 ]
             },
-            {
-                "id": "SPAWN_TANK",
+            "SPAWN_TANK": {
+                "id": 2,
                 "turn": 2,
                 "simulation": [
                     { "type": "SPAWN_ENTITY", "entity": { "x": 2, "y": 9, "type": "STEALTH_TANK", "team": "SOMERTIN" } }
@@ -163,9 +163,9 @@
                 "effects": [
                     { "type": "PLAY_SOUND", "sound": "uncloak" },
                     { "type": "PLAY_SPRITE", "sprite": "explosion", "x": 0, "y": 9 }
-                ]  
+                ]       
             }
-        ]
+        }
     },
    "PVP_VOLCANO": {
         "width": 10,

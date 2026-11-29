@@ -60,8 +60,7 @@ const saveMines = function(worldMap) {
 }
 
 export const saveStoryMap = function(gameContext) {
-    const { world } = gameContext;
-    const { eventHandler } = world;
+    const { world, eventRegistry } = gameContext;
     const worldMap = world.getWorldMap();
     const file = new PrettyJSON(4);
 
@@ -70,7 +69,7 @@ export const saveStoryMap = function(gameContext) {
     const buildings = saveBuildings(worldMap);
     const mines = saveMines(worldMap);
     const data = worldMap.saveLayers();
-    const events = eventHandler.saveTriggeredEvents();
+    const events = eventRegistry.saveTriggeredEvents();
 
     file.open();
     file.writeLine("scenario", worldMap.scenario);

@@ -12,6 +12,7 @@ import { MapSystem } from "../systems/map.js";
 import { Lobby } from "./lobby.js";
 import { ServerScenarioLoader } from "../scenario/loaders/serverLoader.js";
 import { BrevRouter } from "../action/brevRouter.js";
+import { WorldEventRegistry } from "../../engine/world/event/worldEventRegistry.js";
 
 const isClientTurn = function(gameContext, messengerID) {
     const { world } = gameContext;
@@ -43,6 +44,7 @@ export const ServerGameContext = function(serverApplication, id) {
     this.world = new World();
     this.teamManager = new TeamManager();
     this.states = new StateMachine(this);
+    this.eventRegistry = new WorldEventRegistry();
     this.actionRouter = new BrevRouter();
     this.actionRouter.toMultiplayerServer();
     this.mapMaster = new MapMaster();

@@ -19,11 +19,11 @@ ArenaState.prototype = Object.create(State.prototype);
 ArenaState.prototype.constructor = ArenaState;
 
 ArenaState.prototype.onEnter = async function(gameContext, stateMachine) {
-    const { client, actionRouter, world } = gameContext;
-    const { eventHandler, actionQueue } = world;
+    const { client, actionRouter, world, eventRegistry } = gameContext;
+    const { actionQueue } = world;
     const { socket } = client;
 
-    eventHandler.toReceiver();
+    eventRegistry.toReceiver();
     actionRouter.toMultiplayerClient();
 
     socket.events.on(Socket.EVENT.CONNECTED_TO_SERVER, ({ id }) => {

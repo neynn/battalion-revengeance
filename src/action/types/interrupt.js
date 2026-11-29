@@ -19,10 +19,9 @@ const createInterruptData = function() {
 }
 
 const fillInterruptPlan = function(gameContext, executionPlan, actionIntent) {
-    const { world } = gameContext;
-    const { eventHandler } = world;
+    const { world, eventRegistry } = gameContext;
     const { event, type } = actionIntent;
-    const worldEvent = eventHandler.getEvent(event);
+    const worldEvent = eventRegistry.getEvent(event);
 
     if(type === INTERRUPT_TYPE.EVENT && !worldEvent) {
         return;
@@ -74,13 +73,12 @@ InterruptAction.prototype = Object.create(Action.prototype);
 InterruptAction.prototype.constructor = InterruptAction;
 
 InterruptAction.prototype.onStart = function(gameContext, data) {
-    const { world, dialogueHandler } = gameContext;
-    const { eventHandler } = world;
+    const { dialogueHandler, eventRegistry } = gameContext;
     const { type, event } = data;
 
     switch(type) {
         case INTERRUPT_TYPE.EVENT: {
-            const { effects } = eventHandler.getEvent(event);
+            const { effects } = eventRegistry.getEvent(event);
 
             for(const effect of effects) {
                 effect.play(gameContext);
@@ -97,16 +95,14 @@ InterruptAction.prototype.onStart = function(gameContext, data) {
 }
 
 InterruptAction.prototype.isFinished = function(gameContext, executionPlan) {
-    const { dialogueHandler, world } = gameContext;
-    const { eventHandler } = world;
-
+    const { dialogueHandler, eventRegistry } = gameContext;
     const { data } = executionPlan;
     const { type, event } = data;
     let isFinished = false;
 
     switch(type) {
         case INTERRUPT_TYPE.EVENT: {
-            const { effects } = eventHandler.getEvent(event);
+            const { effects } = eventRegistry.getEvent(event);
 
             let allFinished = true;
 

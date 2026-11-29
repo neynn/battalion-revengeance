@@ -1,4 +1,4 @@
-export const WorldEvent = function(id, ) {
+export const WorldEvent = function(id) {
     this.id = id;
     this.next = WorldEvent.INVALID_ID;
     this.turn = WorldEvent.INVALID_TIME;

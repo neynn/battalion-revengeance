@@ -65,8 +65,8 @@ const fillStartTurnPlan = function(gameContext, executionPlan, actionIntent) {
 }
 
 const executeStartTurn = function(gameContext, data) {
-    const { actionRouter, world, teamManager } = gameContext;
-    const { entityManager, eventHandler } = world;
+    const { actionRouter, world, teamManager, eventRegistry } = gameContext;
+    const { entityManager } = world;
     const { teamID, resolutions } = data;
     const worldMap = world.getWorldMap();
     const team = teamManager.getTeam(teamID);
@@ -102,7 +102,7 @@ const executeStartTurn = function(gameContext, data) {
     teamManager.startTurn();
     teamManager.updateActor(gameContext);
     
-    const events = eventHandler.getTriggerableEvents(teamManager.turn, teamManager.round);
+    const events = eventRegistry.getTriggerableEvents(teamManager.turn, teamManager.round);
 
     for(const event of events) {
         const { id } = event;

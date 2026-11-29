@@ -1,7 +1,6 @@
 import { ActionQueue } from "../action/actionQueue.js";
 import { ActorManager } from "./actor/actorManager.js";
 import { EntityManager } from "../entity/entityManager.js";
-import { WorldEventRegistry } from "./event/worldEventRegistry.js";
 import { FloodFill } from "../pathfinders/floodFill.js";
 
 export const World = function() {
@@ -9,14 +8,12 @@ export const World = function() {
     this.actionQueue = new ActionQueue();
     this.actorManager = new ActorManager();
     this.entityManager = new EntityManager();
-    this.eventHandler = new WorldEventRegistry();
 }
 
 World.prototype.exit = function() {
     this.actionQueue.exit();
     this.actorManager.exit();
     this.entityManager.exit();
-    this.eventHandler.exit();
     this.worldMap = null;
 }
 
