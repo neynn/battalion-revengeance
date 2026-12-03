@@ -134,12 +134,6 @@ Renderer2D.prototype.drawTileClipped = function(camera, tileManager, tileID, con
 
 Renderer2D.prototype.drawSparseLayer = function(camera, tileManager, display, layer) {
     const { buffer, count } = layer;
-
-    if(count === 0) {
-        return 0;
-    }
-
-
     const { context } = display;
     const wTileX = camera.tileX;
     const wTileY = camera.tileY;
