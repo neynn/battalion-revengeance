@@ -132,13 +132,15 @@ Renderer2D.prototype.drawTileClipped = function(camera, tileManager, tileID, con
     }
 }
 
-Renderer2D.prototype.drawOverlay = function(camera, tileManager, display, overlay) {
-    const { elements, count, alpha } = overlay;
+Renderer2D.prototype.drawSparseLayer = function(camera, tileManager, display, layer) {
+    const { buffer, count } = layer;
 
-    if(count === 0 || alpha === 0) {
+    if(count === 0) {
         return 0;
     }
 
+
+    const { context } = display;
     const wTileX = camera.tileX;
     const wTileY = camera.tileY;
     const startX = camera.startX;
@@ -150,18 +152,13 @@ Renderer2D.prototype.drawOverlay = function(camera, tileManager, display, overla
     const offsetX = camera.fOffsetX;
     const offsetY = camera.fOffsetY;
 
-    const { context } = display;
-    const previousAlpha = context.globalAlpha;
-
     let index = 0;
     let drawCount = 0;
 
-    display.setAlpha(alpha);
-
     for(let i = 0; i < count; i++) {
-        const tileID = elements[index];
-        const tileX = elements[index + 1];
-        const tileY = elements[index + 2];
+        const tileID = buffer[index];
+        const tileX = buffer[index + 1];
+        const tileY = buffer[index + 2];
 
         if(tileX >= startX && tileX <= endX && tileY >= startY && tileY <= endY) {
             const screenX = (tileX - wTileX) * tileWidth - offsetX;
@@ -173,8 +170,6 @@ Renderer2D.prototype.drawOverlay = function(camera, tileManager, display, overla
 
         index += 3;
     }
-
-    display.setAlpha(previousAlpha);
 
     return drawCount;
 }

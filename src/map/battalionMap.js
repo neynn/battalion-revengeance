@@ -1,4 +1,4 @@
-import { Layer, LAYER_DATA_TYPE } from "../../engine/map/layer.js";
+import { LAYER_DATA_TYPE } from "../../engine/layer/layerData.js";
 import { WorldMap } from "../../engine/map/worldMap.js";
 import { JAMMER_TILES_WITH_NEIGHBORS } from "../constants.js";
 import { Building } from "../entity/building.js";

@@ -2,7 +2,8 @@ import { EntityManager } from "../entity/entityManager.js";
 import { FloodFill } from "../pathfinders/floodFill.js";
 import { Autotiler } from "../tile/autotiler.js";
 import { TileManager } from "../tile/tileManager.js";
-import { copy_layer_buffer_2D, Layer, LAYER_DATA_TYPE } from "./layer.js";
+import { DenseLayer } from "../layer/denseLayer.js";
+import { copy_layer_buffer_2D, LAYER_DATA_TYPE } from "../layer/layerData.js";
 
 export const WorldMap = function(id, width, height) {
     const BUFFER_SIZE = width * height;
@@ -21,7 +22,7 @@ WorldMap.FLAG = {
     TILE_PLACED_BY_HAND: 1 << 0
 };
 
-WorldMap.EMPTY_LAYER = new Layer(LAYER_DATA_TYPE.U0, 0);
+WorldMap.EMPTY_LAYER = new DenseLayer(LAYER_DATA_TYPE.U0, 0);
 WorldMap.OUT_OF_BOUNDS = -1;
 WorldMap.INVALID_LAYER_ID = -1;
 
@@ -283,7 +284,7 @@ WorldMap.prototype.getEntitiesInAreaUnique = function(startX, startY, endX, endY
 
 WorldMap.prototype.createLayer = function(type) {
     const bufferSize = this.width * this.height;
-    const layer = new Layer(type, bufferSize);
+    const layer = new DenseLayer(type, bufferSize);
 
     this.layers.push(layer);
 }

@@ -1,5 +1,5 @@
 import { Camera2D } from "../../engine/camera/camera2D.js";
-import { TileOverlay } from "../../engine/renderer/tileOverlay.js";
+import { SparseLayer } from "../../engine/layer/sparseLayer.js";
 import { SHAPE } from "../../engine/math/constants.js";
 import { SpriteManager } from "../../engine/sprite/spriteManager.js";
 import { drawShape, shadeScreen } from "../../engine/util/drawHelper.js";
@@ -21,6 +21,7 @@ import { Pathfinder } from "../map/pathfinder.js";
 import { UI_TEXTURE } from "../ui/constants.js";
 import { JAMMER_MAX_USED_TILES, JAMMER_TILES_WITH_NEIGHBORS, UNIT_MAX_JAMMER_RANGE, UNIT_MAX_MOVE_COST } from "../constants.js";
 import { drawTextureRegion } from "../../engine/renderer/textureHelpers.js";
+import { LAYER_DATA_TYPE } from "../../engine/layer/layerData.js";
 
 const BLOCK = { COUNT: 4, WIDTH: 4, HEIGHT: 8, GAP: 1 };
 const WIDTH = (BLOCK.GAP * (BLOCK.COUNT + 1)) + BLOCK.WIDTH * BLOCK.COUNT;
@@ -37,8 +38,8 @@ export const BattalionRenderer2D = function() {
     Renderer2D.call(this);
 
     //Each tile has a minCost of 1, which means there will NEVER be more than MAX_MOVE_COST tiles.
-    this.pathOverlay = new TileOverlay(UNIT_MAX_MOVE_COST);
-    this.jammerOverlay = new TileOverlay(JAMMER_MAX_USED_TILES);
+    this.pathLayer = new SparseLayer(LAYER_DATA_TYPE.U16, UNIT_MAX_MOVE_COST);
+    this.jammerLayer = new SparseLayer(LAYER_DATA_TYPE.U16, JAMMER_MAX_USED_TILES);
     this.flags = BattalionRenderer2D.FLAG.NONE;
     this.deferred = new Int32Array(MAX_DEFERRED);
     this.deferredCount = 0;
@@ -97,10 +98,10 @@ BattalionRenderer2D.prototype.render = function(gameContext, camera, display) {
     if(this.flags & BattalionRenderer2D.FLAG.SHOW_ALL_JAMMERS) {
         tiles += this.drawJammers(camera, tileManager, display, worldMap);
     } else {
-        overlays += this.drawOverlay(camera, tileManager, display, this.jammerOverlay);
+        overlays += this.drawSparseLayer(camera, tileManager, display, this.jammerLayer);
     }
 
-    overlays += this.drawOverlay(camera, tileManager, display, this.pathOverlay);
+    overlays += this.drawSparseLayer(camera, tileManager, display, this.pathLayer);
     entities += this.drawEntities(gameContext, camera, display, worldMap);
     gfx += this.drawSortedSpriteLayer(gameContext, camera, display, LAYER_TYPE.GFX);
     total += tiles + overlays + entities + buildings + gfx;
@@ -125,8 +126,8 @@ BattalionRenderer2D.prototype.usePathfinderGeneration = function(generation) {
 }
 
 BattalionRenderer2D.prototype.clearOverlays = function() {
-    this.pathOverlay.clear();
-    this.jammerOverlay.clear();
+    this.pathLayer.clear();
+    this.jammerLayer.clear();
 }
 
 BattalionRenderer2D.prototype.showEntityJammerAt = function(gameContext, jammerX, jammerY, jammerRange) {
@@ -134,14 +135,14 @@ BattalionRenderer2D.prototype.showEntityJammerAt = function(gameContext, jammerX
     const worldMap = world.getWorldMap();
     const tileDeltas = JAMMER_TILES_WITH_NEIGHBORS[jammerRange];
 
-    this.jammerOverlay.clear();
+    this.jammerLayer.clear();
 
     for(let i = 0; i < tileDeltas.length; i += 3) {
         const tileX = jammerX + tileDeltas[i];
         const tileY = jammerY + tileDeltas[i + 1];
 
         if(!worldMap.isTileOutOfBounds(tileX, tileY)) {
-            this.jammerOverlay.add(TILE_ID.JAMMER, tileX, tileY);
+            this.jammerLayer.add(TILE_ID.JAMMER, tileX, tileY);
         }
     }
 }
@@ -211,7 +212,7 @@ BattalionRenderer2D.prototype.showEntityPath = function(autotiler, path, entityX
     let nextY = -2;
     let tileID = 0;
 
-    this.pathOverlay.clear();
+    this.pathLayer.clear();
 
     for(let i = 0; i < path.length; i++) {
         const { deltaX, deltaY } = path[i];
@@ -241,7 +242,7 @@ BattalionRenderer2D.prototype.showEntityPath = function(autotiler, path, entityX
         previousX = currentX;
         previousY = currentY;
 
-        this.pathOverlay.add(tileID, currentX, currentY);
+        this.pathLayer.add(tileID, currentX, currentY);
     }
 
     //Put the starting node.
@@ -261,7 +262,7 @@ BattalionRenderer2D.prototype.showEntityPath = function(autotiler, path, entityX
         tileID = TILE_ID.PATH_CENTER;
     }
 
-    this.pathOverlay.add(tileID, entityX, entityY);
+    this.pathLayer.add(tileID, entityX, entityY);
 }
 
 BattalionRenderer2D.prototype.drawEntityHealth = function(display, drawX, drawY, vitality) {
