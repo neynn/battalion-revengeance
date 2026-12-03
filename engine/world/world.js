@@ -20,10 +20,6 @@ World.prototype.exit = function() {
 World.prototype.updateFixed = function(gameContext) {
     this.actionQueue.update(gameContext);
     this.entityManager.update(gameContext);
-
-    if(this.worldMap) {
-        this.worldMap.update(gameContext);
-    }
 }
 
 World.prototype.update = function(gameContext) {

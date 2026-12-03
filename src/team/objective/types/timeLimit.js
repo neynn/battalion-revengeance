@@ -10,7 +10,7 @@ export const TimeLimitObjective = function({ turn }) {
 TimeLimitObjective.prototype = Object.create(Objective.prototype);
 TimeLimitObjective.prototype.constructor = TimeLimitObjective;
 
-TimeLimitObjective.prototype.onTurnEnd = function(currentTurn) {
+TimeLimitObjective.prototype.onTurnEnd = function(gameContext, currentTurn, teamID) {
     if(currentTurn >= this.turn) {
         this.fail();
     }

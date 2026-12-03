@@ -9,7 +9,7 @@ export const SurviveObjective = function({ turn }) {
 SurviveObjective.prototype = Object.create(Objective.prototype);
 SurviveObjective.prototype.constructor = SurviveObjective;
 
-SurviveObjective.prototype.onTurnEnd = function(currentTurn) {
+SurviveObjective.prototype.onTurnEnd = function(gameContext, currentTurn, teamID) {
     if(currentTurn >= this.turn) {
         this.succeed();
     }

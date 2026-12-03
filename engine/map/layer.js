@@ -1,27 +1,47 @@
-export const Layer = function(buffer, threshold) {
-    this.buffer = buffer;
-    this.threshold = threshold;
-    this.alpha = 1;
-    this.fillValue = 0;
-    this.isDrawable = false;
-    this.evaluate();
+export const LAYER_DATA_TYPE = {
+    U0: 0,
+    U8: 1,
+    U16: 2,
+    U32: 3,
+    S8: 4,
+    S16: 5,
+    S32: 6,
+    _COUNT: 7
+};
+
+const MIN_DATA_VALUES = new Int32Array(LAYER_DATA_TYPE._COUNT);
+const MAX_DATA_VALUES = new Uint32Array(LAYER_DATA_TYPE._COUNT);
+
+MIN_DATA_VALUES[LAYER_DATA_TYPE.U0] = 0;
+MIN_DATA_VALUES[LAYER_DATA_TYPE.U8] = 0;
+MIN_DATA_VALUES[LAYER_DATA_TYPE.U16] = 0;
+MIN_DATA_VALUES[LAYER_DATA_TYPE.U32] = 0;
+MIN_DATA_VALUES[LAYER_DATA_TYPE.S8] = -128;
+MIN_DATA_VALUES[LAYER_DATA_TYPE.S16] = -32768;
+MIN_DATA_VALUES[LAYER_DATA_TYPE.S32] = -2147483648;
+
+MAX_DATA_VALUES[LAYER_DATA_TYPE.U0] = 0;
+MAX_DATA_VALUES[LAYER_DATA_TYPE.U8] = 255;
+MAX_DATA_VALUES[LAYER_DATA_TYPE.U16] = 65535;
+MAX_DATA_VALUES[LAYER_DATA_TYPE.U32] = 4294967295;
+MAX_DATA_VALUES[LAYER_DATA_TYPE.S8] = 127;
+MAX_DATA_VALUES[LAYER_DATA_TYPE.S16] = 32767;
+MAX_DATA_VALUES[LAYER_DATA_TYPE.S32] = 2147483647;
+
+export const create_layer_buffer = function(type, size) {
+    switch(type) {
+        case LAYER_DATA_TYPE.U0: return new Uint8Array(size);
+        case LAYER_DATA_TYPE.U8: return new Uint8Array(size);
+        case LAYER_DATA_TYPE.U16: return new Uint16Array(size);
+        case LAYER_DATA_TYPE.U32: return new Uint32Array(size);
+        case LAYER_DATA_TYPE.S8: return new Int8Array(size);
+        case LAYER_DATA_TYPE.S16: return new Int16Array(size);
+        case LAYER_DATA_TYPE.S32: return new Int32Array(size);
+        default: return new Uint8Array(size);
+    }
 }
 
-Layer.TYPE = {
-    BIT_0: 0,
-    BIT_8: 1,
-    BIT_16: 2,
-    BIT_32: 3
-};
-
-Layer.THRESHOLD = {
-    BIT_0: -1,
-    BIT_8: 255,
-    BIT_16: 65535,
-    BIT_32: 4294967295
-};
-
-Layer.copyBuffer = function(oldBuffer, newBuffer, oldWidth, oldHeight, newWidth, newHeight) {
+export const copy_layer_buffer_2D = function(oldBuffer, newBuffer, oldWidth, oldHeight, newWidth, newHeight) {
     const copyWidth = newWidth < oldWidth ? newWidth : oldWidth;
     const copyHeight = newHeight < oldHeight ? newHeight : oldHeight;
 
@@ -38,86 +58,43 @@ Layer.copyBuffer = function(oldBuffer, newBuffer, oldWidth, oldHeight, newWidth,
     }
 }
 
-Layer.getTypeFor = function(maxValue) {
-    if(maxValue <= Layer.THRESHOLD.BIT_8) {
-        return Layer.TYPE.BIT_8;
-    } else if(maxValue <= Layer.THRESHOLD.BIT_16) {
-        return Layer.TYPE.BIT_16;
-    } else {
-        return Layer.TYPE.BIT_32;
-    }
-}
-
-Layer.create = function(size, type) {
-    switch(type) {
-        case Layer.TYPE.BIT_0: return new Layer(new Uint8Array(size), Layer.THRESHOLD.BIT_0);
-        case Layer.TYPE.BIT_8: return new Layer(new Uint8Array(size), Layer.THRESHOLD.BIT_8);
-        case Layer.TYPE.BIT_16: return new Layer(new Uint16Array(size), Layer.THRESHOLD.BIT_16);
-        case Layer.TYPE.BIT_32: return new Layer(new Uint32Array(size), Layer.THRESHOLD.BIT_32);
-        default: return new Layer(new Uint32Array(size), Layer.THRESHOLD.BIT_32);
-    }
+export const Layer = function(type, size) {
+    this.type = type;
+    this.buffer = create_layer_buffer(type, size);
+    this.defaultValue = 0;
 }
 
 Layer.prototype.clear = function() {
-    const length = this.buffer.length;
-    
-    for(let i = 0; i < length; ++i) {
-        this.buffer[i] = 0;
-    }
+    this.buffer.fill(0);
 }
 
 Layer.prototype.fill = function(id) {
-    if(typeof id === "number" && id > 0 && id <= this.threshold) {
-        const length = this.buffer.length;
-        
-        for(let i = 0; i < length; ++i) {
-            this.buffer[i] = id;
-        }
-
-        this.fillValue = id;
-    }
-}
-
-Layer.prototype.evaluate = function() {
-    if(this.alpha > 0 && this.threshold !== Layer.THRESHOLD.BIT_0 && this.buffer.length !== 0) {
-        this.isDrawable = true;
-    } else {
-        this.isDrawable = false;
-    }
-}
-
-Layer.prototype.setAlpha = function(alpha = 0) {
-    if(alpha <= 0) {
-        this.alpha = 0;
-    } else if(alpha > 1) {
-        this.alpha = 1;
-    } else {
-        this.alpha = alpha;
-    }
-
-    this.evaluate();
-}
-
-Layer.prototype.resize = function(oldWidth, oldHeight, newWidth, newHeight) {
-    if(this.threshold === Layer.THRESHOLD.BIT_0) {
+    if(typeof id !== "number" || id < MIN_DATA_VALUES[this.type] || id > MAX_DATA_VALUES[this.type]) {
         return;
     }
 
-    const fill = this.fillValue;
-    const layerSize = newWidth * newHeight;
-    const ArrayType = this.buffer.constructor;
-    const newBuffer = new ArrayType(layerSize);
+    this.buffer.fill(id);
+    this.defaultValue = id;
+}
 
-    if(fill !== 0 && fill <= this.threshold) {
+Layer.prototype.resize = function(oldWidth, oldHeight, newWidth, newHeight) {
+    if(this.type === LAYER_DATA_TYPE.U0) {
+        return;
+    }
+
+    const fill = this.defaultValue;
+    const layerSize = newWidth * newHeight;
+    const newBuffer = create_layer_buffer(this.type, layerSize);
+
+    if(fill !== 0) {
         for(let i = 0; i < layerSize; ++i) {
             newBuffer[i] = fill;
         }
     }
 
-    Layer.copyBuffer(this.buffer, newBuffer, oldWidth, oldHeight, newWidth, newHeight);
+    copy_layer_buffer_2D(this.buffer, newBuffer, oldWidth, oldHeight, newWidth, newHeight);
 
     this.buffer = newBuffer;
-    this.evaluate();
 }
 
 Layer.prototype.decode = function(data, width, begin) {
@@ -172,7 +149,7 @@ Layer.prototype.getItem = function(index) {
 
 Layer.prototype.setItem = function(item, index) {
     if(index >= 0 && index < this.buffer.length) {
-        if(item >= 0 && item <= this.threshold) {
+        if(item >= MIN_DATA_VALUES[this.type] && item <= MAX_DATA_VALUES[this.type]) {
             this.buffer[index] = item;
         }
     }

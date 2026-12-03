@@ -2,7 +2,7 @@ import { EntityManager } from "../entity/entityManager.js";
 import { FloodFill } from "../pathfinders/floodFill.js";
 import { Autotiler } from "../tile/autotiler.js";
 import { TileManager } from "../tile/tileManager.js";
-import { Layer } from "./layer.js";
+import { copy_layer_buffer_2D, Layer, LAYER_DATA_TYPE } from "./layer.js";
 
 export const WorldMap = function(id, width, height) {
     const BUFFER_SIZE = width * height;
@@ -18,15 +18,12 @@ export const WorldMap = function(id, width, height) {
 
 WorldMap.FLAG = {
     NONE: 0,
-    TILE_PLACED_BY_HAND: 1 << 0,
-    HAS_ENTITY: 1 << 1
+    TILE_PLACED_BY_HAND: 1 << 0
 };
 
-WorldMap.EMPTY_LAYER = Layer.create(0, Layer.TYPE.BIT_0);
+WorldMap.EMPTY_LAYER = new Layer(LAYER_DATA_TYPE.U0, 0);
 WorldMap.OUT_OF_BOUNDS = -1;
 WorldMap.INVALID_LAYER_ID = -1;
-
-WorldMap.prototype.update = function(gameContext) {}
 
 WorldMap.prototype.getID = function() {
     return this.id;
@@ -184,10 +181,6 @@ WorldMap.prototype.addEntity = function(tileX, tileY, rangeX, rangeY, entityInde
     }
 }
 
-WorldMap.prototype.setLayerAlpha = function(index, alpha) {
-    this.getLayer(index).setAlpha(alpha);
-} 
-
 WorldMap.prototype.resize = function(width, height) {
     for(let i = 0; i < this.layers.length; i++) {
         this.layers[i].resize(this.width, this.height, width, height);
@@ -199,8 +192,8 @@ WorldMap.prototype.resize = function(width, height) {
 
     newEntities.fill(EntityManager.INVALID_INDEX);
 
-    Layer.copyBuffer(this.cellFlags, newFlags, this.width, this.height, width, height);
-    Layer.copyBuffer(this.entities, newEntities, this.width, this.height, width, height);
+    copy_layer_buffer_2D(this.cellFlags, newFlags, this.width, this.height, width, height);
+    copy_layer_buffer_2D(this.entities, newEntities, this.width, this.height, width, height);
 
     this.width = width;
     this.height = height;
@@ -290,7 +283,7 @@ WorldMap.prototype.getEntitiesInAreaUnique = function(startX, startY, endX, endY
 
 WorldMap.prototype.createLayer = function(type) {
     const bufferSize = this.width * this.height;
-    const layer = Layer.create(bufferSize, type); 
+    const layer = new Layer(type, bufferSize);
 
     this.layers.push(layer);
 }

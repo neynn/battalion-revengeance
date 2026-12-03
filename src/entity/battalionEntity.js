@@ -11,7 +11,7 @@ import { ShopType } from "../type/parsed/shopType.js";
 import { TerrainType } from "../type/parsed/terrainType.js";
 import { StealthSystem } from "../systems/stealth.js";
 import { EntityType } from "../type/parsed/entityType.js";
-import { UNIT_MAX_ACTIONS_PER_TURN, UNIT_MAX_MOVES_PER_TURN, UNIT_MAX_MORALE_DELTA, UNIT_MIN_MORALE_DELTA, JAMMER_TILES_WITH_NEIGHBORS } from "../constants.js";
+import { UNIT_MAX_ACTIONS_PER_TURN, UNIT_MAX_MOVES_PER_TURN, UNIT_MAX_MORALE_DELTA, UNIT_MIN_MORALE_DELTA } from "../constants.js";
 import { TextRegistry } from "../registry/textRegistry.js";
 
 /**
@@ -848,14 +848,7 @@ BattalionEntity.prototype.placeOnMap = function(gameContext) {
     worldMap.addEntity(this.tileX, this.tileY, dimX, dimY, this.index);
 
     if(jammerFlags !== JAMMER_FLAG.NONE) {
-        const tileDeltas = JAMMER_TILES_WITH_NEIGHBORS[jammerRange];
-
-        for(let i = 0; i < tileDeltas.length; i += 3) {
-            const tileX = this.tileX + tileDeltas[i];
-            const tileY = this.tileY + tileDeltas[i + 1];
-
-            worldMap.addJammer(tileX, tileY, this.id, this.teamID, jammerFlags);
-        }
+        worldMap.addJammer(this.tileX, this.tileY, this.id, this.teamID, jammerRange, jammerFlags);
     }
 
     this.updateRangeGuard(gameContext);
@@ -876,14 +869,7 @@ BattalionEntity.prototype.removeFromMap = function(gameContext) {
     worldMap.removeEntity(this.tileX, this.tileY, dimX, dimY, this.index);
 
     if(jammerFlags !== JAMMER_FLAG.NONE) {
-        const tileDeltas = JAMMER_TILES_WITH_NEIGHBORS[jammerRange];
-
-        for(let i = 0; i < tileDeltas.length; i += 3) {
-            const tileX = this.tileX + tileDeltas[i];
-            const tileY = this.tileY + tileDeltas[i + 1];
-
-            worldMap.removeJammer(tileX, tileY, this.id, this.teamID, jammerFlags);
-        }
+        worldMap.removeJammer(this.tileX, this.tileY, this.id, this.teamID, jammerRange, jammerFlags);
     }
 }
 

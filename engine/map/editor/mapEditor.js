@@ -24,8 +24,12 @@ export const MapEditor = function() {
     this.activityStack = [];
     this.fill = [];
     this.flags = MapEditor.FLAG.NONE;
-    this.layerStates = [];
+
     this.targetLayer = WorldMap.INVALID_LAYER_ID;
+    this.layerCount = 0;
+    this.layerStates = [];
+    this.layerAlpha = [];
+
     this.targetMap = null;
 
     this.variantFamilies = [];
@@ -187,25 +191,33 @@ MapEditor.prototype.autofillMap = function() {
     }
 }
 
+MapEditor.prototype.resetLayerStates = function() {
+    for(let i = 0; i < this.layerCount; i++) {
+        this.layerStates[i] = MapEditor.LAYER_STATE.VISIBLE;
+        this.layerAlpha[i] = 1;
+    }
+
+    this.targetLayer = WorldMap.INVALID_LAYER_ID;
+}
+
 MapEditor.prototype.getLayerState = function(layerID) {
-    if(layerID < 0 || layerID >= this.layerStates.length) {
+    if(layerID < 0 || layerID >= this.layerCount) {
         return MapEditor.LAYER_STATE.VISIBLE;
     }
     
     return this.layerStates[layerID];
 }
 
-MapEditor.prototype.resetLayerStates = function() {
-    for(let i = 0; i < this.layerStates.length; i++) {
-        this.layerStates[i] = MapEditor.LAYER_STATE.VISIBLE;
-        this.targetMap.setLayerAlpha(i, 1);
+MapEditor.prototype.getLayerAlpha = function(layerID) {
+    if(layerID < 0 || layerID >= this.layerCount) {
+        return 0;
     }
 
-    this.targetLayer = WorldMap.INVALID_LAYER_ID;
+    return this.layerAlpha[layerID];
 }
 
 MapEditor.prototype.toggleLayerState = function(layerID) {
-    if(layerID < 0 || layerID >= this.layerStates.length) {
+    if(layerID < 0 || layerID >= this.layerCount) {
         return MapEditor.LAYER_STATE.VISIBLE;
     }
 
@@ -218,11 +230,11 @@ MapEditor.prototype.toggleLayerState = function(layerID) {
             }
 
             this.targetLayer = layerID;
-            this.targetMap.setLayerAlpha(layerID, 1);
+            this.layerAlpha[layerID] = 1;
 
-            for(let i = 0; i < this.layerStates.length; i++) {
+            for(let i = 0; i < this.layerCount; i++) {
                 if(this.layerStates[i] === MapEditor.LAYER_STATE.VISIBLE) {
-                    this.targetMap.setLayerAlpha(i, 0.5);
+                    this.layerAlpha[i] = 0.5;
                 }
             }
 
@@ -232,21 +244,21 @@ MapEditor.prototype.toggleLayerState = function(layerID) {
             this.layerStates[layerID] = MapEditor.LAYER_STATE.VISIBLE;
 
             if(this.targetLayer === WorldMap.INVALID_LAYER_ID) {
-                this.targetMap.setLayerAlpha(layerID, 1);
+                this.layerAlpha[layerID] = 1;
             } else {
-                this.targetMap.setLayerAlpha(layerID, 0.5);
+                this.layerAlpha[layerID] = 0.5;
             }
 
             break;
         }
         case MapEditor.LAYER_STATE.EDIT: {
             this.layerStates[layerID] = MapEditor.LAYER_STATE.HIDDEN;
-            this.targetMap.setLayerAlpha(layerID, 0);
+            this.layerAlpha[layerID] = 0;
             this.targetLayer = WorldMap.INVALID_LAYER_ID;
 
-            for(let i = 0; i < this.layerStates.length; i++) {
+            for(let i = 0; i < this.layerCount; i++) {
                 if(this.layerStates[i] === MapEditor.LAYER_STATE.VISIBLE) {
-                    this.targetMap.setLayerAlpha(i, 1);
+                    this.layerAlpha[i] = 1;
                 }
             }
 
@@ -310,10 +322,13 @@ MapEditor.prototype.setTargetMap = function(worldMap) {
 
     this.activityStack.length = 0;
     this.layerStates.length = 0;
+    this.layerAlpha.length = 0;
+    this.layerCount = layers.length;
     this.targetMap = worldMap;
 
-    for(let i = 0; i < layers.length; i++) {
+    for(let i = 0; i < this.layerCount; i++) {
         this.layerStates[i] = MapEditor.LAYER_STATE.VISIBLE;
+        this.layerAlpha[i] = 1;
     }
 
     this.targetLayer = WorldMap.INVALID_LAYER_ID;

@@ -217,23 +217,6 @@ Renderer2D.prototype.drawTileBuffer = function(camera, tileManager, context, buf
     return count;
 }
 
-Renderer2D.prototype.drawLayer = function(camera, tileManager, display, layer) {
-    const { isDrawable, alpha, buffer } = layer;
-    let count = 0;
-
-    if(isDrawable) {
-        const { context } = display;
-        const previousAlpha = context.globalAlpha;
-
-        display.unflip();
-        display.setAlpha(alpha);
-        count = this.drawTileBuffer(camera, tileManager, context, buffer);
-        display.setAlpha(previousAlpha);
-    }
-
-    return count;
-}
-
 Renderer2D.prototype.drawSpriteLayer = function(gameContext, camera, display, layerID) {
     const { timer, spriteManager } = gameContext;
     const { realTime, deltaTime } = timer;

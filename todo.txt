@@ -80,8 +80,6 @@ EndTurn: Capture gets fired.
 
 Add Scavenge Trait
 
-The Server only has ONE map file! Inside that ONE file is all the data and the tile data.
-
 Damage must be part of the unit.
 
 Tiles: Split the texture with the frameData. See TileManager line 178
@@ -93,4 +91,9 @@ Add DisableShop for Buildings. SHOP_TYPE.NONE should not be openable!
 double update in mapinteractor causes misses on clicks and tile swaps!
 remove fill2dgraph
 
-Add "PAUSE" effect for events.
+TODO: building traits are really terrain traits.
+transport -> change jammers
+variation array! This determines, along with the type array what we are seeing!
+
+the editor has a specific selection and a regular selection. regular just has all tiles lined up neatly while specific has categories.
+

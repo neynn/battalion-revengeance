@@ -1,4 +1,5 @@
 import { getCursorTile } from "../../engine/camera/contextHelper.js";
+import { MapEditor } from "../../engine/map/editor/mapEditor.js";
 import { Renderer2D } from "../../engine/renderer/renderer2D.js";
 import { TileManager } from "../../engine/tile/tileManager.js";
 import { LAYER_TYPE, TILE_ID } from "../enums.js";
@@ -32,16 +33,18 @@ EditRenderer2D.prototype.constructor = EditRenderer2D;
 EditRenderer2D.prototype.drawTiles = function(gameContext, camera, display, worldMap) {
     const { tileManager } = gameContext;
     const { context } = display;
+    const mapEditor = this.controller.editor;
+
     const bottomLayer = worldMap.getLayer(BattalionMap.LAYER.BOTTOM);
     const middleLayer = worldMap.getLayer(BattalionMap.LAYER.MIDDLE);
     const topLayer = worldMap.getLayer(BattalionMap.LAYER.TOP);
 
     const bottomBuffer = bottomLayer.buffer;
-    const bottomAlpha = bottomLayer.alpha;
+    const bottomAlpha = mapEditor.getLayerAlpha(BattalionMap.LAYER.BOTTOM);
     const middleBuffer = middleLayer.buffer;
-    const middleAlpha = middleLayer.alpha;
+    const middleAlpha = mapEditor.getLayerAlpha(BattalionMap.LAYER.MIDDLE);
     const topBuffer = topLayer.buffer;
-    const topAlpha = topLayer.alpha;
+    const topAlpha = mapEditor.getLayerAlpha(BattalionMap.LAYER.TOP);
 
     const wTileX = camera.tileX;
     const wTileY = camera.tileY;
@@ -55,8 +58,6 @@ EditRenderer2D.prototype.drawTiles = function(gameContext, camera, display, worl
     const viewportX = camera.fOffsetX;
     const viewportY = camera.fOffsetY;
 
-    let inspectedEntity = null;
-    let entityCount = 0;
     let tileCount = 0;
     let renderY = (startY - wTileY) * tileHeight - viewportY;
 
