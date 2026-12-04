@@ -138,6 +138,7 @@ EditorController.prototype.useTool = function(gameContext, tileX, tileY) {
             let oldTargetLayer = this.editor.targetLayer;
 
             //If the eraser is enabled, then get the topmost tile!
+            //TODO(neyn): make erase work for MANY tiles.
             if(this.editor.brush.id === TileManager.TILE_ID.EMPTY) {
                 let tileFound = false;
 

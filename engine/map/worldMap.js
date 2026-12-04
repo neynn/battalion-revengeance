@@ -64,7 +64,7 @@ WorldMap.prototype.removeFlag = function(flag, tileX, tileY) {
     }
 }
 
-WorldMap.prototype.applyAutotiler = function(tileManager, autotiler, tileX, tileY, layerID, isInverted) {
+WorldMap.prototype.applyAutotiler = function(tileManager, autotiler, tileX, tileY, layerID, isOutOfBoundsInverted) {
     const tileID = this.getTile(layerID, tileX, tileY);
     const tileTags = tileManager.getTags(tileID);
 
@@ -76,7 +76,7 @@ WorldMap.prototype.applyAutotiler = function(tileManager, autotiler, tileX, tile
         const nextID = this.getTile(layerID, x, y);
 
         if(nextID === WorldMap.OUT_OF_BOUNDS) {
-            if(isInverted) {
+            if(isOutOfBoundsInverted) {
                 return Autotiler.RESPONSE.INVALID;
             } else {
                 return Autotiler.RESPONSE.VALID;

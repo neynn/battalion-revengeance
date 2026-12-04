@@ -23,7 +23,6 @@ export const MapEditor = function() {
     this.brush = new Brush();
     this.activityStack = [];
     this.fill = [];
-    this.flags = MapEditor.FLAG.NONE;
 
     this.targetLayer = WorldMap.INVALID_LAYER_ID;
     this.layerCount = 0;
@@ -34,6 +33,10 @@ export const MapEditor = function() {
 
     this.variantFamilies = [];
     this.variantTable = [];
+
+    this.isAutotiling = false;
+    this.isInvertingOutOfBounds = false;
+    this.isUsingPermutations = false;
 }
 
 MapEditor.INVALID_FAMILY_ID = -1;
@@ -42,13 +45,6 @@ MapEditor.LAYER_STATE = {
     VISIBLE: 0,
     HIDDEN: 1,
     EDIT: 2
-};
-
-MapEditor.FLAG = {
-    NONE: 0,
-    USE_PERMUTATION: 1 << 0,
-    USE_AUTOTILER: 1 << 1,
-    INVERT_AUTOTILER: 1 << 2
 };
 
 MapEditor.prototype.paint = function(gameContext, tileX, tileY) {
@@ -73,7 +69,7 @@ MapEditor.prototype.paint = function(gameContext, tileX, tileY) {
                         this.targetMap.setTile(tileID, this.targetLayer, j, i);
 
                         //If an empty or an auto tile is placed, then the TILE_PLACED_BY_HAND flag gets removed!
-                        if(tileID === TileManager.TILE_ID.EMPTY || (this.flags & MapEditor.FLAG.USE_AUTOTILER)) {
+                        if(tileID === TileManager.TILE_ID.EMPTY || this.isAutotiling) {
                             this.targetMap.removeFlag(WorldMap.FLAG.TILE_PLACED_BY_HAND, j, i);
                         } else {
                             this.targetMap.setFlag(WorldMap.FLAG.TILE_PLACED_BY_HAND, j, i);
@@ -89,13 +85,13 @@ MapEditor.prototype.paint = function(gameContext, tileX, tileY) {
 
 MapEditor.prototype.updateAutotilers = function(gameContext, mainID, tileX, tileY) {
     const { tileManager } = gameContext;
+    const mainAutotiler = tileManager.getAutotilerFromTile(mainID);
 
-    if(this.targetMap && (this.flags & MapEditor.FLAG.USE_AUTOTILER) !== 0) {
+    if(this.targetMap && this.isAutotiling) {
         const startX = tileX - 1;
         const startY = tileY - 1;
         const endX = tileX + 1;
         const endY = tileY + 1;
-        const isInverted = (this.flags & MapEditor.FLAG.INVERT_AUTOTILER) !== 0;
 
         for(let i = startY; i <= endY; i++) {
             for(let j = startX; j <= endX; j++) {
@@ -103,9 +99,18 @@ MapEditor.prototype.updateAutotilers = function(gameContext, mainID, tileX, tile
                     const tileID = this.targetMap.getTile(this.targetLayer, j, i);
                     const autotiler = tileManager.getAutotilerFromTile(tileID);
 
-                    if(autotiler) {
-                        this.targetMap.applyAutotiler(tileManager, autotiler, j, i, this.targetLayer, isInverted);
+                    if(!autotiler) {
+                        continue;
                     }
+
+                    let isInvertingOutOfBounds = this.isInvertingOutOfBounds;
+
+                    //If inversion is active, then we only update the tiles sharing the same autotiler.
+                    if(isInvertingOutOfBounds) {
+                        isInvertingOutOfBounds = mainAutotiler === autotiler;
+                    }
+
+                    this.targetMap.applyAutotiler(tileManager, autotiler, j, i, this.targetLayer, isInvertingOutOfBounds);
                 }
             }
         }
@@ -138,7 +143,7 @@ MapEditor.prototype.registerVariantFamily = function(begin, end) {
 }
 
 MapEditor.prototype.getBrushTile = function(tileID) {
-    if((this.flags & MapEditor.FLAG.USE_PERMUTATION)) {
+    if(this.isUsingPermutations) {
         if(tileID >= 0 && tileID < this.variantTable.length) {
             const familyID = this.variantTable[tileID];
 
@@ -160,22 +165,6 @@ MapEditor.prototype.undo = function(gameContext) {
 
     for(const { layerID, tileX, tileY, oldID } of actions) {
         this.targetMap.setTile(oldID, layerID, tileX, tileY);
-    }
-}
-
-MapEditor.prototype.useAutotiler = function(tileManager, autotiler, tileX, tileY) {
-    if(this.targetMap && (this.flags & MapEditor.FLAG.USE_AUTOTILER) !== 0) {
-        const startX = tileX - 1;
-        const startY = tileY - 1;
-        const endX = tileX + 1;
-        const endY = tileY + 1;
-        const isInverted = (this.flags & MapEditor.FLAG.INVERT_AUTOTILER) !== 0;
-
-        for(let i = startY; i <= endY; i++) {
-            for(let j = startX; j <= endX; j++) {
-                this.targetMap.applyAutotiler(tileManager, autotiler, j, i, this.targetLayer, isInverted);
-            }
-        }
     }
 }
 
@@ -286,35 +275,23 @@ MapEditor.prototype.toggleLayerState = function(layerID) {
 }
 
 MapEditor.prototype.togglePermutation = function() {
-    this.flags ^= MapEditor.FLAG.USE_PERMUTATION;
+    this.isUsingPermutations = !this.isUsingPermutations;
 }
 
 MapEditor.prototype.toggleInversion = function() {
     //Only toggle if using autotiler.
-    if((this.flags & MapEditor.FLAG.USE_AUTOTILER) !== 0) {
-        this.flags ^= MapEditor.FLAG.INVERT_AUTOTILER;
+    if(this.isAutotiling) {
+        this.isInvertingOutOfBounds = !this.isInvertingOutOfBounds;
     }
 }
 
 MapEditor.prototype.toggleAutotiling = function() {
-    this.flags ^= MapEditor.FLAG.USE_AUTOTILER;
+    this.isAutotiling = !this.isAutotiling;
 
     //If disabling autotiler, then also disable inverting.
-    if((this.flags & MapEditor.FLAG.USE_AUTOTILER) === 0) {
-        this.flags &= (~MapEditor.FLAG.INVERT_AUTOTILER);
+    if(!this.isAutotiling) {
+        this.isInvertingOutOfBounds = false;
     }
-}
-
-MapEditor.prototype.isRandomized = function() {
-    return (this.flags & MapEditor.FLAG.USE_PERMUTATION) !== 0;
-}
-
-MapEditor.prototype.isInverted = function() {
-    return (this.flags & MapEditor.FLAG.INVERT_AUTOTILER) !== 0;
-}
-
-MapEditor.prototype.isAutotiling = function() {
-    return (this.flags & MapEditor.FLAG.USE_AUTOTILER) !== 0;
 }
 
 MapEditor.prototype.isErasing = function() {

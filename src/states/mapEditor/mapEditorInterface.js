@@ -430,10 +430,10 @@ MapEditorInterface.prototype.drawTileEditor = function(gameContext, display) {
         this.camera.jumpToTile(0, 0);
     }
 
-    this.drawStatefulButton(display, autoX, toolsY, (autoFlags & IM_FLAG.HOT), this.editor.isAutotiling(), "Auto");
-    this.drawStatefulButton(display, invertX, toolsY, (invertFlags & IM_FLAG.HOT), this.editor.isInverted(), "Invert");
+    this.drawStatefulButton(display, autoX, toolsY, (autoFlags & IM_FLAG.HOT), this.editor.isAutotiling, "Auto");
+    this.drawStatefulButton(display, invertX, toolsY, (invertFlags & IM_FLAG.HOT), this.editor.isInvertingOutOfBounds, "Invert");
     this.drawStatefulButton(display, eraserX, toolsY, (eraserFlags & IM_FLAG.HOT), this.editor.isErasing(), "Erase");
-    this.drawStatefulButton(display, randomX, toolsY, (randomFlags & IM_FLAG.HOT), this.editor.isRandomized(), "Random");
+    this.drawStatefulButton(display, randomX, toolsY, (randomFlags & IM_FLAG.HOT), this.editor.isUsingPermutations, "Random");
     this.drawRegularButton(display, jumpX, toolsY, (jumpFlags & IM_FLAG.HOT), "Jump", TEXT_COLOR_VIEW);
 }
 
