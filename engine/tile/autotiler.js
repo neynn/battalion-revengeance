@@ -12,7 +12,10 @@ export const Autotiler = function(id, defaultValue) {
 Autotiler.TYPE = {
     NONE: 0,
     MIN_4: 1,
-    MIN_8: 2
+    MIN_8: 2,
+    MIN_2_HORIZONTAL: 3,
+    MIN_2_VERTICAL: 4,
+    _COUNT: 5
 };
 
 Autotiler.RESPONSE = {
@@ -41,21 +44,12 @@ Autotiler.SHIFTSET_4 = {
 Autotiler.INDEX_TABLE_8 = {"2": 1, "8": 2, "10": 3, "11": 4, "16": 5, "18": 6, "22": 7, "24": 8, "26": 9, "27": 10, "30": 11, "31": 12, "64": 13, "66": 14, "72": 15, "74": 16, "75": 17, "80": 18, "82": 19, "86": 20, "88": 21, "90": 22, "91": 23, "94": 24, "95": 25, "104": 26, "106": 27, "107": 28, "120": 29, "122": 30, "123": 31, "126": 32, "127": 33, "208": 34, "210": 35, "214": 36, "216": 37, "218": 38, "219": 39, "222": 40, "223": 41, "248": 42, "250": 43, "251": 44, "254": 45, "255": 46, "0": 47};
 
 Autotiler.prototype.setType = function(typeID) {
-    switch(typeID) {
-        case Autotiler.TYPE.MIN_4: {
-            this.type = Autotiler.TYPE.MIN_4;
-            break;
-        }
-        case Autotiler.TYPE.MIN_8: {
-            this.type = Autotiler.TYPE.MIN_8;
-            break;
-        }
-        default: {
-            console.warn(`Autotiler type ${typeID} does not exist!`);
-            this.type = Autotiler.TYPE.NONE;
-            break;
-        }
+    if(typeID < 0 || typeID >= Autotiler.TYPE._COUNT) {
+        console.warn(`Autotiler type ${typeID} does not exist!`);
+        return;
     }
+
+    this.type = typeID;
 }
 
 Autotiler.prototype.setTags = function(tags) {
@@ -140,6 +134,43 @@ Autotiler.prototype.autotile8Bits = function(tileX, tileY, onCheck) {
     return total;
 }
 
+/**
+ * 0: Isolated
+ * 1: Only West
+ * 2: Only East
+ * 3: Both
+ * @param {*} tileX 
+ * @param {*} tileY 
+ * @param {*} onCheck 
+ * @returns 
+ */
+const min_2_horizontal = function(tileX, tileY, onCheck) {
+    let total = 0b00000000;
+
+    total |= onCheck(tileX - 1, tileY) << 0;
+    total |= onCheck(tileX + 1, tileY) << 1;
+
+    return total;
+}
+
+/**
+ * 0: Isolated
+ * 1: Only North
+ * 2: Only South
+ * 3: Both
+ * @param {*} tileX 
+ * @param {*} tileY 
+ * @param {*} onCheck 
+ * @returns 
+ */
+const min_2_vertical = function(tileX, tileY, onCheck) {
+    let total = 0b00000000;
+
+    total |= onCheck(tileX, tileY - 1) << 0;
+    total |= onCheck(tileX, tileY + 1) << 1;
+
+    return total;
+}
 
 Autotiler.prototype.run = function(tileX, tileY, onCheck) {
     if(tileX === undefined || tileY === undefined || !onCheck) {
@@ -160,6 +191,18 @@ Autotiler.prototype.run = function(tileX, tileY, onCheck) {
 
             return tileID;
         }
+        case Autotiler.TYPE.MIN_2_HORIZONTAL: {
+            const tableIndex = min_2_horizontal(tileX, tileY, onCheck);
+            const tileID = this.getValue(tableIndex);
+
+            return tileID;
+        }
+        case Autotiler.TYPE.MIN_2_VERTICAL: {
+            const tableIndex = min_2_vertical(tileX, tileY, onCheck);
+            const tileID = this.getValue(tableIndex);
+
+            return tileID;
+        } 
         default: {            
             return this.defaultValue;
         }

@@ -23,13 +23,15 @@ import { RepairAction, RepairVTable } from "../action/types/repair.js";
 const TILE_TAG = {
     NONE: 0,
     ROAD: 1 << 0,
-    RIVER: 1 << 2,
-    PATH: 1 << 3,
-    CANYON: 1 << 4,
-    RAIL: 1 << 5,
-    SHORE: 1 << 6,
-    SEA: 1 << 7,
-    SEA_ELEMENT: 1 << 8
+    RIVER: 1 << 1,
+    PATH: 1 << 2,
+    CANYON: 1 << 3,
+    RAIL: 1 << 4,
+    SHORE: 1 << 5,
+    SEA: 1 << 6,
+    SEA_ELEMENT: 1 << 7,
+    BRIDGE_VERTICAL: 1 << 8,
+    BRIDGE_HORIZONTAL: 1 << 9
 };
 
 const PATH_VALUES = {
@@ -297,36 +299,63 @@ export const loadTiles = function(gameContext) {
     tileManager.registerTileGroup(TILE_ID.PLAINS_FOREST_1, TILE_ID.PLAINS_FOREST_4, TILE_TYPE.FOREST);
     tileManager.registerTileGroup(TILE_ID.PLAINS_MOUNTAIN_1, TILE_ID.PLAINS_MOUNTAIN_5, TILE_TYPE.MOUNTAIN);
     tileManager.registerTileGroup(TILE_ID.PLAINS_HILLS_1, TILE_ID.PLAINS_HILLS_4, TILE_TYPE.HILL);
-    tileManager.registerTileGroup(TILE_ID.BRIDGE_0, TILE_ID.BRIDGE_7, TILE_TYPE.BRIDGE);
-    tileManager.registerTileGroup(TILE_ID.HIGH_BRIDGE_0, TILE_ID.HIGH_BRIDGE_1, TILE_TYPE.HIGH_BRIDGE);
-    tileManager.registerAutotilerGroup(TILE_ID.ROAD_0, TILE_ID.ROAD_15, AUTOTILER_TYPE.ROAD);
 
+    tileManager.registerTile(TILE_ID.BRIDGE_0, TILE_TYPE.BRIDGE, TILE_TAG.BRIDGE_VERTICAL);
+    tileManager.registerTile(TILE_ID.BRIDGE_1, TILE_TYPE.BRIDGE, TILE_TAG.BRIDGE_VERTICAL);
+    tileManager.registerTile(TILE_ID.BRIDGE_2, TILE_TYPE.BRIDGE, TILE_TAG.BRIDGE_VERTICAL);
+    tileManager.registerTile(TILE_ID.BRIDGE_3, TILE_TYPE.BRIDGE, TILE_TAG.BRIDGE_VERTICAL);
+
+    tileManager.registerTile(TILE_ID.BRIDGE_4, TILE_TYPE.BRIDGE, TILE_TAG.BRIDGE_HORIZONTAL);
+    tileManager.registerTile(TILE_ID.BRIDGE_5, TILE_TYPE.BRIDGE, TILE_TAG.BRIDGE_HORIZONTAL);
+    tileManager.registerTile(TILE_ID.BRIDGE_6, TILE_TYPE.BRIDGE, TILE_TAG.BRIDGE_HORIZONTAL);
+    tileManager.registerTile(TILE_ID.BRIDGE_7, TILE_TYPE.BRIDGE, TILE_TAG.BRIDGE_HORIZONTAL);
+
+    tileManager.registerTile(TILE_ID.HIGH_BRIDGE_0, TILE_TYPE.HIGH_BRIDGE, TILE_TAG.BRIDGE_VERTICAL);
+    tileManager.registerTile(TILE_ID.HIGH_BRIDGE_1, TILE_TYPE.HIGH_BRIDGE, TILE_TAG.BRIDGE_HORIZONTAL);
+
+    //AUTOTILERS
+    tileManager.registerAutotilerGroup(TILE_ID.ROAD_0, TILE_ID.ROAD_15, AUTOTILER_TYPE.ROAD);
     tileManager.registerAutotilerGroup(TILE_ID.RIVER_0, TILE_ID.RIVER_47, AUTOTILER_TYPE.RIVER);
     tileManager.registerAutotilerGroup(TILE_ID.SEA_0, TILE_ID.SEA_47, AUTOTILER_TYPE.SEA);
-
     tileManager.registerAutotilerGroup(TILE_ID.PATH_0, TILE_ID.PATH_15, AUTOTILER_TYPE.PATH);
     tileManager.registerAutotilerGroup(TILE_ID.CANYON_0, TILE_ID.CANYON_47, AUTOTILER_TYPE.CANYON);
     tileManager.registerAutotilerGroup(TILE_ID.RAIL_0, TILE_ID.RAIL_15, AUTOTILER_TYPE.RAIL);
+    tileManager.registerAutotilerGroup(TILE_ID.BRIDGE_0, TILE_ID.BRIDGE_3, AUTOTILER_TYPE.BRIDGE_VERTICAL);
+    tileManager.registerAutotilerGroup(TILE_ID.BRIDGE_4, TILE_ID.BRIDGE_7, AUTOTILER_TYPE.BRIDGE_HORIZONTAL);
+    //tileManager.registerAutotilerGroup(TILE_ID.HIGH_BRIDGE_0, TILE_ID.HIGH_BRIDGE_0, AUTOTILER_TYPE.BRIDGE_VERTICAL);
+    //tileManager.registerAutotilerGroup(TILE_ID.HIGH_BRIDGE_1, TILE_ID.HIGH_BRIDGE_1, AUTOTILER_TYPE.BRIDGE_HORIZONTAL);
 
     //TODO(neyn): Add boreal tiles!
 
     tileManager.loadAutotiler(AUTOTILER_TYPE.PATH, Autotiler.TYPE.MIN_4, TILE_TAG.PATH);
-    tileManager.loadAutotiler(AUTOTILER_TYPE.ROAD, Autotiler.TYPE.MIN_4, TILE_TAG.ROAD);
+    tileManager.loadAutotiler(AUTOTILER_TYPE.ROAD, Autotiler.TYPE.MIN_4, TILE_TAG.ROAD | TILE_TAG.BRIDGE_HORIZONTAL | TILE_TAG.BRIDGE_VERTICAL);
     tileManager.loadAutotiler(AUTOTILER_TYPE.RAIL, Autotiler.TYPE.MIN_4, TILE_TAG.RAIL);
-
     tileManager.loadAutotiler(AUTOTILER_TYPE.RIVER, Autotiler.TYPE.MIN_8, TILE_TAG.RIVER | TILE_TAG.SHORE | TILE_TAG.SEA_ELEMENT);
     tileManager.loadAutotiler(AUTOTILER_TYPE.SEA, Autotiler.TYPE.MIN_8, TILE_TAG.SEA | TILE_TAG.SHORE | TILE_TAG.SEA_ELEMENT);
-    
     tileManager.loadAutotiler(AUTOTILER_TYPE.CANYON, Autotiler.TYPE.MIN_8, TILE_TAG.CANYON);
+    tileManager.loadAutotiler(AUTOTILER_TYPE.BRIDGE_HORIZONTAL, Autotiler.TYPE.MIN_2_HORIZONTAL, TILE_TAG.BRIDGE_HORIZONTAL);
+    tileManager.loadAutotiler(AUTOTILER_TYPE.BRIDGE_VERTICAL, Autotiler.TYPE.MIN_2_VERTICAL, TILE_TAG.BRIDGE_VERTICAL);
 
     tileManager.loadAutotilerValues(AUTOTILER_TYPE.PATH, PATH_VALUES);
     tileManager.loadAutotilerValues(AUTOTILER_TYPE.ROAD, ROAD_VALUES);
     tileManager.loadAutotilerValuesAuto(AUTOTILER_TYPE.RAIL, TILE_ID.RAIL_0);
-
     tileManager.loadAutotilerValues(AUTOTILER_TYPE.RIVER, RIVER_VALUES);
     tileManager.loadAutotilerValues(AUTOTILER_TYPE.SEA, SEA_VALUES);
-
     tileManager.loadAutotilerValuesAuto(AUTOTILER_TYPE.CANYON, TILE_ID.CANYON_0);
+
+    tileManager.loadAutotilerValues(AUTOTILER_TYPE.BRIDGE_VERTICAL, {
+        0: TILE_ID.BRIDGE_2,
+        1: TILE_ID.BRIDGE_0,
+        2: TILE_ID.BRIDGE_1,
+        3: TILE_ID.BRIDGE_3
+    });
+
+    tileManager.loadAutotilerValues(AUTOTILER_TYPE.BRIDGE_HORIZONTAL, {
+        0: TILE_ID.BRIDGE_7,
+        1: TILE_ID.BRIDGE_4,
+        2: TILE_ID.BRIDGE_6,
+        3: TILE_ID.BRIDGE_5
+    });
 }
 
 export const registerActionVTables = function(gameContext) {

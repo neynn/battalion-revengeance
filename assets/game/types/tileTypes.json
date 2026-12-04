@@ -163,7 +163,7 @@
     "ROAD": {
         "name": "TILE_NAME_ROAD",
         "desc": "TILE_DESC_ROAD",
-        "zLevel": 1,
+        "zLevel": 2,
         "climate": "NONE",
         "terrain": [],
         "canExplode": true,

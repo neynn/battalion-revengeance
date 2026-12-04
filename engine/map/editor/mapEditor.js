@@ -69,7 +69,6 @@ MapEditor.prototype.erase = function(gameContext, tileX, tileY) {
                 this.targetMap.setTile(TileManager.TILE_ID.EMPTY, this.targetLayer, j, i);
                 this.targetMap.removeFlag(WorldMap.FLAG.TILE_PLACED_BY_HAND, j, i);
                 this.updateAutotilers(gameContext, TileManager.TILE_ID.EMPTY, this.targetLayer, j, i);
-                break;
             }
         }
     }

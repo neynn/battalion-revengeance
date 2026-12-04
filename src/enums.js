@@ -776,7 +776,9 @@ export const AUTOTILER_TYPE = {
     RAIL: 3,
     CANYON: 4,
     SEA: 5,
-    _COUNT: 6
+    BRIDGE_VERTICAL: 6,
+    BRIDGE_HORIZONTAL: 7,
+    _COUNT: 8
 };
 
 export const LAYER_TYPE = {
