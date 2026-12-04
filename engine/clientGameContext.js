@@ -7,7 +7,7 @@ import { TileManager } from "./tile/tileManager.js";
 import { ContextManager } from "./renderer/contextManager.js";
 import { World } from "./world/world.js";
 import { FontHandler } from "./fontHandler.js";
-import { TextureLoader } from "./resources/texture/textureLoader.js";
+import { TextureLoader } from "../src/textureLoader.js";
 import { GameWindow } from "./gameWindow.js";
 import { PathHandler } from "./resources/pathHandler.js";
 import { TweenManager } from "./tween/tweenManager.js";

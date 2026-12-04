@@ -1,8 +1,8 @@
-import { TextureRegistry } from "./textureRegistry.js";
-import { ImageResource } from "./imageResource.js";
-import { RecolorRegionTask } from "../textureTask/recolorRegionTask.js";
-import { ShadeTask } from "../textureTask/shadeTask.js";
-import { TextureTask } from "../textureTask/textureTask.js";
+import { TextureRegistry } from "../engine/resources/texture/textureRegistry.js";
+import { ImageResource } from "../engine/resources/texture/imageResource.js";
+import { RecolorRegionTask } from "../engine/resources/textureTask/recolorRegionTask.js";
+import { ShadeTask } from "../engine/resources/textureTask/shadeTask.js";
+import { TextureTask } from "../engine/resources/textureTask/textureTask.js";
 
 /**
  * 

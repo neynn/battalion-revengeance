@@ -3,8 +3,7 @@ import { ObjectPool } from "../util/objectPool.js";
 import { SpriteDefinition } from "./spriteDefinition.js";
 import { TextureRegistry } from "../resources/texture/textureRegistry.js";
 import { Texture } from "../resources/texture/texture.js";
-
-const MAX_SPRITES = 1024;
+import { MAX_SPRITES } from "../engine_constants.js";
 
 /**
  * 
