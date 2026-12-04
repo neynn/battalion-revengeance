@@ -1204,10 +1204,10 @@
         "weaponType": "MEDIUM",
         "armorType": "MEDIUM",
         "movementRange": 5,
-        "movementType": "HEAVY_RUDDER",
+        "movementType": "RUDDER",
         "name": "ENTITY_NAME_CORVETTE_FIGHTER",
         "desc": "ENTITY_DESC_CORVETTE_FIGHTER",
-        "traits": ["BLITZ"],
+        "traits": ["LARGE_HULL", "BLITZ"],
         "sprites": {
             "idle_right": "corvette_fighter_idle_right",
             "idle_left": "corvette_fighter_idle_left",
@@ -1227,10 +1227,10 @@
         "weaponType": "HEAVY",
         "armorType": "HEAVY",
         "movementRange": 4,
-        "movementType": "HEAVY_RUDDER",
+        "movementType": "RUDDER",
         "name": "ENTITY_NAME_BATTLESHIP",
         "desc": "ENTITY_DESC_BATTLESHIP",
-        "traits": [],
+        "traits": ["LARGE_HULL"],
         "sounds": {
             "move": "rudder_move",
             "fire": "battleship_fire"
@@ -1254,10 +1254,10 @@
         "weaponType": "HEAVY",
         "armorType": "HEAVY",
         "movementRange": 4,
-        "movementType": "HEAVY_RUDDER",
+        "movementType": "RUDDER",
         "name": "ENTITY_NAME_SUPER_BATTLESHIP",
         "desc": "ENTITY_DESC_SUPER_BATTLESHIP",
-        "traits": ["CEMENTED_STEEL_ARMOR"],
+        "traits": ["LARGE_HULL", "CEMENTED_STEEL_ARMOR"],
         "sounds": {
             "move": "rudder_move",
             "fire": "battleship_fire"

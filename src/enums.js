@@ -213,7 +213,7 @@ export const ICON_TYPE = {
     MOVE_TRACKED: 23,
     MOVE_FLIGHT: 24,
     MOVE_RUDDER: 25,
-    MOVE_HEAVY_RUDDER: 26,
+    __26: 26, //HEAVY_RUDDER, removed.
     MOVE_AMPHIBIOUS: 27,
     MOVE_RAIL: 28,
 
@@ -281,7 +281,7 @@ export const ICON_TYPE = {
     FIXED: 114,
     //115 is free!
     MARINES: 116,
-    NAVAL_TRANSPORT: 117,
+    NAVAL_TRANSPORT: 117, //TODO(neyn): This should be large hull!
     TRAIT_ANNIHILATE_BULLDOZE: 118,
     SEABOUND: 119,
 
@@ -389,7 +389,7 @@ export const TRAIT_TYPE = {
     IRREPARABLE: 3,
     EXECUTIONER: 4,
     TANK_POOPER: 5,
-    __6: 6, //REMOVED
+    LARGE_HULL: 6,
     __7: 7, //REMOVED
     EXTRACTOR: 8,
     CONQUEROR: 9,
@@ -459,9 +459,8 @@ export const MOVEMENT_TYPE = {
     RAIL: 4,
     FLIGHT: 5,
     RUDDER: 6,
-    HEAVY_RUDDER: 7,
-    AMPHIBIOUS: 8,
-    _COUNT: 9
+    AMPHIBIOUS: 7,
+    _COUNT: 8
 };
 
 export const WEAPON_TYPE = {

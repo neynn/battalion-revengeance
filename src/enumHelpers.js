@@ -35,7 +35,6 @@ export const mapMovementToCategory = function(movementType) {
     switch(movementType) {
         case MOVEMENT_TYPE.FLIGHT: return ENTITY_CATEGORY.AIR;
         case MOVEMENT_TYPE.RUDDER: return ENTITY_CATEGORY.SEA;
-        case MOVEMENT_TYPE.HEAVY_RUDDER: return ENTITY_CATEGORY.SEA;
         default: return ENTITY_CATEGORY.LAND;
     }
 }

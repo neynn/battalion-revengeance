@@ -82,8 +82,7 @@
         "icon": "NAVAL_CONCEALMENT",
         "protection": {
             "AMPHIBIOUS": 0.2,
-            "RUDDER": 0.2,
-            "HEAVY_RUDDER": 0.2
+            "RUDDER": 0.2
         },
         "cost": {}
     },
@@ -115,9 +114,7 @@
         "desc": "TERRAIN_DESC_SHALLOW",
         "icon": "SHALLOW",
         "protection": {},
-        "cost": {
-            "HEAVY_RUDDER": -1
-        }
+        "cost": {}
     },
     "VANTAGE": {
         "name": "TERRAIN_NAME_VANTAGE",

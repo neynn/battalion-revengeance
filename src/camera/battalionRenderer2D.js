@@ -23,8 +23,6 @@ import { JAMMER_MAX_USED_TILES, JAMMER_TILES_WITH_NEIGHBORS, UNIT_MAX_JAMMER_RAN
 import { drawTextureRegion } from "../../engine/renderer/textureHelpers.js";
 import { LAYER_DATA_TYPE } from "../../engine/layer/layerData.js";
 
-//TODO(neyn): Increase the size if ever needed.
-//Maybe do not let DEAD be a deferred state?
 const MAX_DEFERRED = 128;
 
 export const BattalionRenderer2D = function() {

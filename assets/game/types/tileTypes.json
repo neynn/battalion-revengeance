@@ -200,8 +200,7 @@
         "terrain": [],
         "passability": {
             "FLIGHT": 1,
-            "RUDDER": 1,
-            "HEAVY_RUDDER": 1
+            "RUDDER": 1
         }
     },
     "RIVER": {
@@ -212,7 +211,6 @@
         "passability": {
             "FLIGHT": 1,
             "RUDDER": 1,
-            "HEAVY_RUDDER": -1,
             "AMPHIBIOUS": 1
         }
     },
@@ -235,8 +233,7 @@
         "terrain": ["__REDUCED_MOBILITY", "NAVAL_CAMOUFLAGE"],
         "passability": {
             "FLIGHT": 1,
-            "RUDDER": 1,
-            "HEAVY_RUDDER": 1
+            "RUDDER": 1
         }
     },
     "SWIRL": {
@@ -246,8 +243,7 @@
         "terrain": ["TRICKY_WATERS", "COVER"],
         "passability": {
             "FLIGHT": 1,
-            "RUDDER": 1,
-            "HEAVY_RUDDER": 1
+            "RUDDER": 1
         }
     },
     "ROCKS": {
@@ -257,8 +253,7 @@
         "terrain": ["GARRISON", "DANGEROUS"],
         "passability": {
             "FLIGHT": 1,
-            "RUDDER": 1,
-            "HEAVY_RUDDER": 1
+            "RUDDER": 1
         }
     },
     "WASTELAND": {

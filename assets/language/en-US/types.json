@@ -341,6 +341,9 @@
     "BUILDING_TRAIT_NAME_AIR_PROFICIENCY": "Air Proficiency",
     "BUILDING_TRAIT_DESC_AIR_PROFICIENCY": "Reduces the cost of all air units by 5%.",
 
+    "TRAIT_NAME_LARGE_HULL": "Large Hull",
+    "TRAIT_DESC_LARGE_HULL": "This unit cannot enter shallow waters.",
+
     "TRAIT_NAME_NOT_SELECTABLE": "Not Selectable",
     "TRAIT_DESC_NOT_SELECTABLE": "This unit is not selectable. It just sits there.",
 
@@ -613,9 +616,6 @@
 
     "MOVEMENT_NAME_RUDDER": "Rudder",
     "MOVEMENT_DESC_RUDDER": "This unit is restricted to water",
-
-    "MOVEMENT_NAME_HEAVY_RUDDER": "Heavy Rudder",
-    "MOVEMENT_DESC_HEAVY_RUDDER": "This unit is restricted to the open sea",
 
     "MOVEMENT_NAME_AMPHIBIOUS": "Amphibious",
     "MOVEMENT_DESC_AMPHIBIOUS": "This unit can fight both on land and in shallow bodies of water",

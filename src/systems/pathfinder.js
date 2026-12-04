@@ -1,7 +1,7 @@
 import { WorldMap } from "../../engine/map/worldMap.js";
 import { UNIT_MAX_MOVE_COST, UNIT_MIN_MOVE_COST } from "../constants.js";
 import { BattalionEntity } from "../entity/battalionEntity.js";
-import { ENTITY_CATEGORY, JAMMER_FLAG, MOVEMENT_TYPE, TILE_TYPE, TRAIT_CONFIG, TRAIT_TYPE } from "../enums.js";
+import { ENTITY_CATEGORY, JAMMER_FLAG, MOVEMENT_TYPE, TERRAIN_TYPE, TILE_TYPE, TRAIT_CONFIG, TRAIT_TYPE } from "../enums.js";
 import { BattalionMap } from "../map/battalionMap.js";
 import { EntityType } from "../type/parsed/entityType.js";
 import { TileType } from "../type/parsed/tileType.js";
@@ -28,6 +28,11 @@ const getEntityTypeTileCost = function(gameContext, tileType, entityType) {
         return UNIT_MAX_MOVE_COST;
     }
     
+    //Units with large hulls cannot pass in shallow waters.
+    if(entityType.hasTrait(TRAIT_TYPE.LARGE_HULL) && tileType.hasTerrain(TERRAIN_TYPE.SHALLOW)) {
+        return UNIT_MAX_MOVE_COST;
+    }
+
     const terrainReduction = entityType.hasTrait(TRAIT_TYPE.STREAMLINED) ? TRAIT_CONFIG.STREAMLINED_REDUCTION : 1;
 
     for(const terrainID of terrain) {

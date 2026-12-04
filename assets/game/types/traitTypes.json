@@ -1,4 +1,9 @@
 {
+    "LARGE_HULL": {
+        "name": "TRAIT_NAME_LARGE_HULL",
+        "desc": "TRAIT_DESC_LARGE_HULL",
+        "icon": "NAVAL_TRANSPORT"
+    },
     "NOT_SELECTABLE": {
         "name": "TRAIT_NAME_NOT_SELECTABLE",
         "desc": "TRAIT_DESC_NOT_SELECTABLE",
@@ -153,8 +158,7 @@
         "desc": "TRAIT_DESC_ANTI_SHIP",
         "icon": "ANTI_SHIP",
         "moveDamage": {
-            "RUDDER": 1.5,
-            "HEAVY_RUDDER": 1.5
+            "RUDDER": 1.5
         }
     },
     "ANTI_STRUCTURE": {
