@@ -366,7 +366,8 @@ export const TILE_TYPE = {
     FOREST: 20,
     HILL: 21,
     MOUNTAIN: 22,
-    _COUNT: 23
+    HIGH_BRIDGE: 23,
+    _COUNT: 24
 };
 
 export const BUILDING_TRAIT = {
@@ -909,6 +910,18 @@ export const TILE_ID = {
     SEA_0: 216,
     SEA_46: 262,
     SEA_47: 263,
+
+    BRIDGE_0: 264,
+    BRIDGE_1: 265,
+    BRIDGE_2: 266,
+    BRIDGE_3: 267,
+    BRIDGE_4: 268,
+    BRIDGE_5: 269,
+    BRIDGE_6: 270,
+    BRIDGE_7: 271,
+
+    HIGH_BRIDGE_0: 272,
+    HIGH_BRIDGE_1: 273,
 
     BOREAL_GROUND_1: 300,
     BOREAL_GROUND_8: 307,

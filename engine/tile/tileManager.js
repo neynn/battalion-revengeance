@@ -187,7 +187,7 @@ TileManager.prototype.createTileAnimation = function(name) {
 TileManager.prototype.createTileAnimations = function(textureRegistry, tileDefinitions) {
     for(const groupID in tileDefinitions) {
         const group = tileDefinitions[groupID];
-        const { texture, frameTime = 1, fromGrid = [], fromPatterns = [], patterns = {}, animations = {}, ignore = false } = group;
+        const { texture, frameTime = 1, fromRegions = [], fromPatterns = [], patterns = {}, animations = {}, ignore = false } = group;
 
         if(ignore) {
             continue;
@@ -204,8 +204,8 @@ TileManager.prototype.createTileAnimations = function(textureRegistry, tileDefin
         const textureObject = textureRegistry.getTexture(textureID);
         const textureImage = textureObject.getImage();
     
-        if(fromGrid.length !== 0) {
-            if(fromGrid.length === 1 && fromGrid[0] === "*") {
+        if(fromRegions.length !== 0) {
+            if(fromRegions.length === 1 && fromRegions[0] === "*") {
                 for(const [regionName, regionID] of textureObject.regionMap) {
                     const region = textureObject.regions[regionID];
                     const tileAnimation = this.createTileAnimation(groupID + VISUAL_IDENTIFIER + regionName);
@@ -214,7 +214,7 @@ TileManager.prototype.createTileAnimations = function(textureRegistry, tileDefin
                     tileAnimation.setImage(textureImage);
                 }
             } else {
-                for(const regionName of fromGrid) {
+                for(const regionName of fromRegions) {
                     const region = textureObject.getRegionByName(regionName);
 
                     if(region) {

@@ -92,6 +92,17 @@
             "columns": 4
         }
     },
+    "tile:bridge": {
+        "directory": ["assets", "tiles", "battalion"],
+        "source": "bridge.png",
+        "gridWidth": 56,
+        "gridHeight": 56,
+        "autoGrid": {
+            "first": 0,
+            "rows": 4,
+            "columns": 4
+        }
+    },
     "tile:rail": {
         "directory": ["assets", "tiles", "battalion"],
         "source": "rail.png",

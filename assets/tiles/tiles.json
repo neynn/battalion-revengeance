@@ -1,8 +1,13 @@
 {
+    "tile:bridge": {
+        "texture": "tile:bridge",
+        "frameTime": 0.03,
+        "fromRegions": ["*"]
+    },
     "tile:water": {
         "texture": "tile:water",
         "frameTime": 0.03,
-        "fromGrid": [],
+        "fromRegions": [],
         "animations": {
             "ANIMATION_ISLAND_0": {"frameTime":0.25,"frames":["0","1","2","3"]},
             "ANIMATION_ISLAND_1": {"frameTime":0.25,"frames":["4","5","6","7"]},
@@ -21,12 +26,12 @@
     "tile:canyon": {
         "texture": "tile:canyon",
         "frameTime": 0.03,
-        "fromGrid": ["*"]
+        "fromRegions": ["*"]
     },
     "tile:shore": {
         "texture": "tile:shore",
         "frameTime": 0.03,
-        "fromGrid": [],
+        "fromRegions": [],
         "animations": {
             "ANIMATION_0": {"frameTime":0.25,"frames":["0","1","2","3"]},
             "ANIMATION_1": {"frameTime":0.25,"frames":["4","5","6","7"]},
@@ -45,7 +50,7 @@
     "tile:river": {
         "texture": "tile:river",
         "frameTime": 0.03,
-        "fromGrid": [],
+        "fromRegions": [],
         "autoAnimations": {
             "frameTime": 0.25,
             "start": 0,
@@ -106,7 +111,7 @@
     "tile:volcano": {
         "texture": "tile:volcano",
         "frameTime": 0.03,
-        "fromGrid": [],
+        "fromRegions": [],
         "animations": {
             "ANIMATION_0": {"frameTime":0.15,"frames":["0","1","2","3"]}
         }
@@ -114,7 +119,7 @@
     "tile:ore_deposit": {
         "texture": "tile:ore_deposit",
         "frameTime": 0.03,
-        "fromGrid": ["LEFT_DEPLETED", "RIGHT_DEPLETED"],
+        "fromRegions": ["LEFT_DEPLETED", "RIGHT_DEPLETED"],
         "animations": {
             "LEFT": {"frameTime":0.25,"frames":["LEFT_0", "LEFT_1","LEFT_2","LEFT_3"]},
             "RIGHT": {"frameTime":0.25,"frames":["RIGHT_0", "RIGHT_1","RIGHT_2","RIGHT_3"]},
@@ -125,41 +130,41 @@
     "tile:road": {
         "texture": "tile:road",
         "frameTime": 0.03,
-        "fromGrid": ["*"]
+        "fromRegions": ["*"]
     },
     "tile:rail": {
         "texture": "tile:rail",
         "frameTime": 0.03,
-        "fromGrid": ["*"]
+        "fromRegions": ["*"]
     },
     "tile:path": {
         "texture": "tile:path",
         "frameTime": 0.03,
-        "fromGrid": ["*"]
+        "fromRegions": ["*"]
     },
     "tile:other": {
         "texture": "tile:other",
         "frameTime": 0.03,
-        "fromGrid": ["*"]
+        "fromRegions": ["*"]
     },
     "tile:plains": {
         "texture": "tile:plains",
         "frameTime": 0.03,
-        "fromGrid": ["*"]
+        "fromRegions": ["*"]
     },
     "tile:boreal": {
         "texture": "tile:boreal",
         "frameTime": 0.03,
-        "fromGrid": ["*"]
+        "fromRegions": ["*"]
     },
     "tile:arctic": {
         "texture": "tile:arctic",
         "frameTime": 0.03,
-        "fromGrid": ["*"]
+        "fromRegions": ["*"]
     },
     "tile:large_tiles": {
         "texture": "tile:large_tiles",
         "frameTime": 0.03,
-        "fromGrid": ["*"]
+        "fromRegions": ["*"]
     }
 }

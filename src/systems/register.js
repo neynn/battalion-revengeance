@@ -252,6 +252,18 @@ export const loadVisualTiles = function(gameContext) {
         "mountain_1", "mountain_2", "mountain_3", "mountain_4", "megamountain",
         "hills_1", "hills_2", "hills_3", "hills_4"
     ]);
+
+    tileManager.registerVisual(TILE_ID.BRIDGE_0, "tile:bridge", "0");
+    tileManager.registerVisual(TILE_ID.BRIDGE_1, "tile:bridge", "1");
+    tileManager.registerVisual(TILE_ID.BRIDGE_2, "tile:bridge", "2");
+    tileManager.registerVisual(TILE_ID.BRIDGE_3, "tile:bridge", "3");
+    tileManager.registerVisual(TILE_ID.BRIDGE_4, "tile:bridge", "4");
+    tileManager.registerVisual(TILE_ID.BRIDGE_5, "tile:bridge", "5");
+    tileManager.registerVisual(TILE_ID.BRIDGE_6, "tile:bridge", "6");
+    tileManager.registerVisual(TILE_ID.BRIDGE_7, "tile:bridge", "7");
+
+    tileManager.registerVisual(TILE_ID.HIGH_BRIDGE_0, "tile:bridge", "8");
+    tileManager.registerVisual(TILE_ID.HIGH_BRIDGE_1, "tile:bridge", "9");
 }
 
 export const loadTiles = function(gameContext) {
@@ -285,7 +297,8 @@ export const loadTiles = function(gameContext) {
     tileManager.registerTileGroup(TILE_ID.PLAINS_FOREST_1, TILE_ID.PLAINS_FOREST_4, TILE_TYPE.FOREST);
     tileManager.registerTileGroup(TILE_ID.PLAINS_MOUNTAIN_1, TILE_ID.PLAINS_MOUNTAIN_5, TILE_TYPE.MOUNTAIN);
     tileManager.registerTileGroup(TILE_ID.PLAINS_HILLS_1, TILE_ID.PLAINS_HILLS_4, TILE_TYPE.HILL);
-    
+    tileManager.registerTileGroup(TILE_ID.BRIDGE_0, TILE_ID.BRIDGE_7, TILE_TYPE.BRIDGE);
+    tileManager.registerTileGroup(TILE_ID.HIGH_BRIDGE_0, TILE_ID.HIGH_BRIDGE_1, TILE_TYPE.HIGH_BRIDGE);
     tileManager.registerAutotilerGroup(TILE_ID.ROAD_0, TILE_ID.ROAD_15, AUTOTILER_TYPE.ROAD);
 
     tileManager.registerAutotilerGroup(TILE_ID.RIVER_0, TILE_ID.RIVER_47, AUTOTILER_TYPE.RIVER);

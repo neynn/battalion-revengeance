@@ -80,6 +80,9 @@
     "TILE_NAME_ROAD": "Road",
     "TILE_DESC_ROAD": "Roads allow for quick movement, but provide no defensive cover.",
 
+    "TILE_NAME_HIGH_BRIDGE": "High Bridge",
+    "TILE_DESC_HIGH_BRIDGE": "The High Bridge can be crossed by ground units and sailed under by sea units.",
+
     "TILE_NAME_BRIDGE": "Bridge",
     "TILE_DESC_BRIDGE": "Bridges are useful for connecting lands, but they lack defensive cover.",
 

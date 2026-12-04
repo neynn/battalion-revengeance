@@ -176,9 +176,9 @@
             "AMPHIBIOUS": 1
         }
     },
-    "BRIDGE": {
-        "name": "TILE_NAME_BRIDGE",
-        "desc": "TILE_DESC_BRIDGE",
+    "HIGH_BRIDGE": {
+        "name": "TILE_NAME_HIGH_BRIDGE",
+        "desc": "TILE_DESC_HIGH_BRIDGE",
         "zLevel": 2,
         "climate": "NONE",
         "terrain": [],
@@ -188,6 +188,22 @@
             "*": 1,
             "RAIL": -1,
             "STATIONARY": -1
+        }
+    },
+    "BRIDGE": {
+        "name": "TILE_NAME_BRIDGE",
+        "desc": "TILE_DESC_BRIDGE",
+        "zLevel": 2,
+        "climate": "NONE",
+        "terrain": [],
+        "canExplode": true,
+        "allowedMines": ["LAND"],
+        "passability": {
+            "FOOT": 1,
+            "WHEELED": 1,
+            "TRACKED": 1,
+            "FLIGHT": 1,
+            "AMPHIBIOUS": 1
         }
     },
     "RAIL": {
