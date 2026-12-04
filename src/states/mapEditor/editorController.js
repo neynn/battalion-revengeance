@@ -135,28 +135,10 @@ EditorController.prototype.scrollTool = function(gameContext, direction, gui) {
 EditorController.prototype.useTool = function(gameContext, tileX, tileY) {
     switch(this.currentTab) {
         case EditorController.TAB_TYPE.TILE: {
-            let oldTargetLayer = this.editor.targetLayer;
-
-            //If the eraser is enabled, then get the topmost tile!
-            //TODO(neyn): make erase work for MANY tiles.
-            if(this.editor.brush.id === TileManager.TILE_ID.EMPTY) {
-                let tileFound = false;
-
-                for(const layerId of BattalionMap.SEARCH_ORDER) {
-                    const tileID =  this.editor.targetMap.getTile(layerId, tileX, tileY);
-
-                    if(tileID !== TileManager.TILE_ID.EMPTY && tileID !== TileManager.TILE_ID.INVALID) {
-                        this.editor.setTargetLayer(layerId);
-                        tileFound = true;
-                        break;
-                    } 
-                }
-            }
-
-            this.editor.paint(gameContext, tileX, tileY);
-
-            if(oldTargetLayer !== this.editor.targetLayer) {
-                this.editor.setTargetLayer(oldTargetLayer);
+            if(this.editor.isErasing()) {
+                this.editor.erase(gameContext, tileX, tileY, BattalionMap.SEARCH_ORDER);
+            } else {
+                this.editor.paint(gameContext, tileX, tileY);
             }
 
             break;

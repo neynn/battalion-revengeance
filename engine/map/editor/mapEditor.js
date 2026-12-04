@@ -47,45 +47,72 @@ MapEditor.LAYER_STATE = {
     EDIT: 2
 };
 
-MapEditor.prototype.paint = function(gameContext, tileX, tileY) {
-    if(this.targetMap) {
-        if(this.targetLayer !== WorldMap.INVALID_LAYER_ID) {
-            const { tileManager } = gameContext;
-            const { id, width, height } = this.brush;
-            const startX = tileX - width;
-            const startY = tileY - height;
-            const endX = tileX + width;
-            const endY = tileY + height;
+MapEditor.prototype.erase = function(gameContext, tileX, tileY) {
+    if(!this.targetMap || this.targetLayer === WorldMap.INVALID_LAYER_ID) {
+        return;
+    }
 
-            for(let i = startY; i <= endY; i++) {
-                for(let j = startX; j <= endX; j++) {
-                    if(this.targetMap.isTileOutOfBounds(j, i)) {
-                        continue;
-                    }
+    const { tileManager } = gameContext;
+    const { id, width, height } = this.brush;
+    const startX = tileX - width;
+    const startY = tileY - height;
+    const endX = tileX + width;
+    const endY = tileY + height;
 
-                    const tileID = this.getBrushTile(id);
+    for(let i = startY; i <= endY; i++) {
+        for(let j = startX; j <= endX; j++) {
+            if(this.targetMap.isTileOutOfBounds(j, i)) {
+                continue;
+            }
 
-                    if(tileManager.hasVisual(tileID)) {
-                        this.targetMap.setTile(tileID, this.targetLayer, j, i);
-
-                        //If an empty or an auto tile is placed, then the TILE_PLACED_BY_HAND flag gets removed!
-                        if(tileID === TileManager.TILE_ID.EMPTY || this.isAutotiling) {
-                            this.targetMap.removeFlag(WorldMap.FLAG.TILE_PLACED_BY_HAND, j, i);
-                        } else {
-                            this.targetMap.setFlag(WorldMap.FLAG.TILE_PLACED_BY_HAND, j, i);
-                        }
-
-                        this.updateAutotilers(gameContext, tileID, j, i);
-                    }
-                }
+            if(this.targetMap.getTile(this.targetLayer, j, i) !== TileManager.TILE_ID.EMPTY) {
+                this.targetMap.setTile(TileManager.TILE_ID.EMPTY, this.targetLayer, j, i);
+                this.targetMap.removeFlag(WorldMap.FLAG.TILE_PLACED_BY_HAND, j, i);
+                this.updateAutotilers(gameContext, TileManager.TILE_ID.EMPTY, this.targetLayer, j, i);
+                break;
             }
         }
     }
 }
 
-MapEditor.prototype.updateAutotilers = function(gameContext, mainID, tileX, tileY) {
+MapEditor.prototype.paint = function(gameContext, tileX, tileY) {
+    if(!this.targetMap || this.targetLayer === WorldMap.INVALID_LAYER_ID) {
+        return;
+    }
+
     const { tileManager } = gameContext;
-    const mainAutotiler = tileManager.getAutotilerFromTile(mainID);
+    const { id, width, height } = this.brush;
+    const startX = tileX - width;
+    const startY = tileY - height;
+    const endX = tileX + width;
+    const endY = tileY + height;
+
+    for(let i = startY; i <= endY; i++) {
+        for(let j = startX; j <= endX; j++) {
+            if(this.targetMap.isTileOutOfBounds(j, i)) {
+                continue;
+            }
+
+            const tileID = this.getBrushTile(id);
+
+            if(tileManager.hasVisual(tileID)) {
+                this.targetMap.setTile(tileID, this.targetLayer, j, i);
+
+                if(this.isAutotiling) {
+                    this.targetMap.removeFlag(WorldMap.FLAG.TILE_PLACED_BY_HAND, j, i);
+                } else {
+                    this.targetMap.setFlag(WorldMap.FLAG.TILE_PLACED_BY_HAND, j, i);
+                }
+
+                this.updateAutotilers(gameContext, tileID, this.targetLayer, j, i);
+            }
+        }
+    }
+}
+
+MapEditor.prototype.updateAutotilers = function(gameContext, mainId, layerId, tileX, tileY) {
+    const { tileManager } = gameContext;
+    const mainAutotiler = tileManager.getAutotilerFromTile(mainId);
 
     if(this.targetMap && this.isAutotiling) {
         const startX = tileX - 1;
@@ -96,7 +123,7 @@ MapEditor.prototype.updateAutotilers = function(gameContext, mainID, tileX, tile
         for(let i = startY; i <= endY; i++) {
             for(let j = startX; j <= endX; j++) {
                 if(!this.targetMap.hasFlag(WorldMap.FLAG.TILE_PLACED_BY_HAND, j, i)) {
-                    const tileID = this.targetMap.getTile(this.targetLayer, j, i);
+                    const tileID = this.targetMap.getTile(layerId, j, i);
                     const autotiler = tileManager.getAutotilerFromTile(tileID);
 
                     if(!autotiler) {
@@ -110,7 +137,7 @@ MapEditor.prototype.updateAutotilers = function(gameContext, mainID, tileX, tile
                         isInvertingOutOfBounds = mainAutotiler === autotiler;
                     }
 
-                    this.targetMap.applyAutotiler(tileManager, autotiler, j, i, this.targetLayer, isInvertingOutOfBounds);
+                    this.targetMap.applyAutotiler(tileManager, autotiler, j, i, layerId, isInvertingOutOfBounds);
                 }
             }
         }

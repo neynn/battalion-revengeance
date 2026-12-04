@@ -415,11 +415,7 @@ MapEditorInterface.prototype.drawTileEditor = function(gameContext, display) {
     }
 
     if(eraserFlags & IM_FLAG.CLICKED) {
-        const isErasing = this.editor.toggleEraser();
-
-        if(isErasing) {
-            this.editor.resetLayerStates();
-        }
+        this.editor.toggleEraser();
     }
 
     if(randomFlags & IM_FLAG.CLICKED) {
@@ -446,11 +442,7 @@ MapEditorInterface.prototype.onImmediate = function(gameContext, display) {
     }
 
     if(router.isTriggered(INPUT_TRIGGER.TOGGLE_ERASER)) {
-        const isErasing = this.editor.toggleEraser();
-
-        if(isErasing) {
-            this.editor.resetLayerStates();
-        }
+        this.editor.toggleEraser();
     }
 
     if(router.isTriggered(INPUT_TRIGGER.TOGGLE_INVERSION)) {
