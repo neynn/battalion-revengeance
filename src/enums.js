@@ -774,7 +774,8 @@ export const AUTOTILER_TYPE = {
     RIVER: 2,
     RAIL: 3,
     CANYON: 4,
-    _COUNT: 5
+    SEA: 5,
+    _COUNT: 6
 };
 
 export const LAYER_TYPE = {
@@ -812,7 +813,6 @@ export const TILE_ID = {
 
     //21-68: RIVER
     RIVER_0: 21,
-    RIVER_10: 31, //Full tile
     RIVER_46: 67,
     RIVER_47: 68,
 
@@ -904,6 +904,11 @@ export const TILE_ID = {
     PLAINS_HILLS_2: 213,
     PLAINS_HILLS_3: 214,
     PLAINS_HILLS_4: 215,
+
+    //216-263: SEA
+    SEA_0: 216,
+    SEA_46: 262,
+    SEA_47: 263,
 
     BOREAL_GROUND_1: 300,
     BOREAL_GROUND_8: 307,

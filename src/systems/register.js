@@ -27,7 +27,8 @@ const TILE_TAG = {
     PATH: 1 << 3,
     CANYON: 1 << 4,
     RAIL: 1 << 5,
-    SHORE: 1 << 6
+    SHORE: 1 << 6,
+    SEA: 1 << 7
 };
 
 const PATH_VALUES = {
@@ -124,6 +125,62 @@ const RIVER_VALUES = {
     47: TILE_ID.RIVER_0 + 26
 };
 
+const SEA_VALUES = {
+    0: TILE_ID.SEA_0 + 10,
+    1: TILE_ID.SEA_0 + 43,
+    2: TILE_ID.SEA_0 + 46,
+    3: TILE_ID.SEA_0 + 6,
+    4: TILE_ID.SEA_0 + 5,
+    5: TILE_ID.SEA_0 + 45,
+    6: TILE_ID.SEA_0 + 1,
+    7: TILE_ID.SEA_0 + 0,
+
+    8: TILE_ID.SEA_0 + 9,
+    9: TILE_ID.SEA_0 + 29,
+    10: TILE_ID.SEA_0 + 30,
+    11: TILE_ID.SEA_0 + 28,
+    12: TILE_ID.SEA_0 + 27,
+    13: TILE_ID.SEA_0 + 44,
+    14: TILE_ID.SEA_0 + 2,
+    15: TILE_ID.SEA_0 + 8,
+
+    16: TILE_ID.SEA_0 + 38,
+    17: TILE_ID.SEA_0 + 36,
+    18: TILE_ID.SEA_0 + 4,
+    19: TILE_ID.SEA_0 + 34,
+    20: TILE_ID.SEA_0 + 32,
+    21: TILE_ID.SEA_0 + 41,
+    22: TILE_ID.SEA_0 + 19,
+    23: TILE_ID.SEA_0 + 14,
+
+    24: TILE_ID.SEA_0 + 17,
+    25: TILE_ID.SEA_0 + 12,
+    26: TILE_ID.SEA_0 + 7,
+    27: TILE_ID.SEA_0 + 37,
+    28: TILE_ID.SEA_0 + 35,
+    29: TILE_ID.SEA_0 + 42,
+    30: TILE_ID.SEA_0 + 22,
+    31: TILE_ID.SEA_0 + 25,
+
+    32: TILE_ID.SEA_0 + 20,
+    33: TILE_ID.SEA_0 + 23,
+    34: TILE_ID.SEA_0 + 3,
+    35: TILE_ID.SEA_0 + 33,
+    36: TILE_ID.SEA_0 + 31,
+    37: TILE_ID.SEA_0 + 40,
+    38: TILE_ID.SEA_0 + 18,
+    39: TILE_ID.SEA_0 + 13,
+
+    40: TILE_ID.SEA_0 + 16,
+    41: TILE_ID.SEA_0 + 11,
+    42: TILE_ID.SEA_0 + 39,
+    43: TILE_ID.SEA_0 + 21,
+    44: TILE_ID.SEA_0 + 24,
+    45: TILE_ID.SEA_0 + 15,
+    46: TILE_ID.SEA_0 + 10,
+    47: TILE_ID.SEA_0 + 26
+};
+
 export const loadVisualTiles = function(gameContext) {
     const { tileManager } = gameContext;
 
@@ -132,7 +189,11 @@ export const loadVisualTiles = function(gameContext) {
     tileManager.registerVisual(TILE_ID.ARCTIC, "tile:arctic", "arctic_1");
     tileManager.registerVisualsAuto(TILE_ID.ROAD_0, "tile:road", "", 16);
     tileManager.registerVisual(TILE_ID.VOLANO, "tile:volcano", "ANIMATION_0");
+
+    //Rivers and sea share the same tile set... stupid, I know.
+    tileManager.registerVisualsAuto(TILE_ID.SEA_0, "tile:river", "ANIMATION_", 48);
     tileManager.registerVisualsAuto(TILE_ID.RIVER_0, "tile:river", "ANIMATION_", 48);
+
     tileManager.registerVisualsAuto(TILE_ID.SHORE_0, "tile:shore", "ANIMATION_", 12);
     tileManager.registerVisualsAuto(TILE_ID.ISLAND_1, "tile:water", "ANIMATION_ISLAND_", 4);
     tileManager.registerVisualsAuto(TILE_ID.SWIRL_1, "tile:water", "ANIMATION_SWIRL_", 4);
@@ -204,7 +265,7 @@ export const loadTiles = function(gameContext) {
     tileManager.registerTile(TILE_ID.VOLANO, TILE_TYPE.VOLCANO);
 
     tileManager.registerTileGroup(TILE_ID.RIVER_0, TILE_ID.RIVER_47, TILE_TYPE.RIVER, TILE_TAG.RIVER);
-    tileManager.registerTile(TILE_ID.RIVER_10, TILE_TYPE.SEA, TILE_TAG.RIVER);
+    tileManager.registerTileGroup(TILE_ID.SEA_0, TILE_ID.SEA_47, TILE_TYPE.SEA, TILE_TAG.SEA);
 
     tileManager.registerTileGroup(TILE_ID.SHORE_0, TILE_ID.SHORE_11, TILE_TYPE.SHORE, TILE_TAG.SHORE);
     tileManager.registerTileGroup(TILE_ID.ISLAND_1, TILE_ID.ISLAND_4, TILE_TYPE.ISLAND);
@@ -225,7 +286,10 @@ export const loadTiles = function(gameContext) {
     tileManager.registerTileGroup(TILE_ID.PLAINS_HILLS_1, TILE_ID.PLAINS_HILLS_4, TILE_TYPE.HILL);
     
     tileManager.registerAutotilerGroup(TILE_ID.ROAD_0, TILE_ID.ROAD_15, AUTOTILER_TYPE.ROAD);
+
     tileManager.registerAutotilerGroup(TILE_ID.RIVER_0, TILE_ID.RIVER_47, AUTOTILER_TYPE.RIVER);
+    tileManager.registerAutotilerGroup(TILE_ID.SEA_0, TILE_ID.SEA_47, AUTOTILER_TYPE.SEA);
+
     tileManager.registerAutotilerGroup(TILE_ID.PATH_0, TILE_ID.PATH_15, AUTOTILER_TYPE.PATH);
     tileManager.registerAutotilerGroup(TILE_ID.CANYON_0, TILE_ID.CANYON_47, AUTOTILER_TYPE.CANYON);
     tileManager.registerAutotilerGroup(TILE_ID.RAIL_0, TILE_ID.RAIL_15, AUTOTILER_TYPE.RAIL);
@@ -235,13 +299,19 @@ export const loadTiles = function(gameContext) {
     tileManager.loadAutotiler(AUTOTILER_TYPE.PATH, Autotiler.TYPE.MIN_4, TILE_TAG.PATH);
     tileManager.loadAutotiler(AUTOTILER_TYPE.ROAD, Autotiler.TYPE.MIN_4, TILE_TAG.ROAD);
     tileManager.loadAutotiler(AUTOTILER_TYPE.RAIL, Autotiler.TYPE.MIN_4, TILE_TAG.RAIL);
+
     tileManager.loadAutotiler(AUTOTILER_TYPE.RIVER, Autotiler.TYPE.MIN_8, TILE_TAG.RIVER | TILE_TAG.SHORE);
+    tileManager.loadAutotiler(AUTOTILER_TYPE.SEA, Autotiler.TYPE.MIN_8, TILE_TAG.SEA | TILE_TAG.SHORE);
+    
     tileManager.loadAutotiler(AUTOTILER_TYPE.CANYON, Autotiler.TYPE.MIN_8, TILE_TAG.CANYON);
 
     tileManager.loadAutotilerValues(AUTOTILER_TYPE.PATH, PATH_VALUES);
     tileManager.loadAutotilerValues(AUTOTILER_TYPE.ROAD, ROAD_VALUES);
     tileManager.loadAutotilerValuesAuto(AUTOTILER_TYPE.RAIL, TILE_ID.RAIL_0);
+
     tileManager.loadAutotilerValues(AUTOTILER_TYPE.RIVER, RIVER_VALUES);
+    tileManager.loadAutotilerValues(AUTOTILER_TYPE.SEA, SEA_VALUES);
+
     tileManager.loadAutotilerValuesAuto(AUTOTILER_TYPE.CANYON, TILE_ID.CANYON_0);
 }
 

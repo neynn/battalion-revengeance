@@ -223,6 +223,7 @@ MapEditorInterface.prototype.registerTileSets = function() {
     const waterSet = new AssetBrowser("MAP_EDITOR_SET_NAME_WATER", BUTTON_COUNT, TileManager.TILE_ID.INVALID);
     const riverSet = new AssetBrowser("MAP_EDITOR_SET_NAME_RIVER", BUTTON_COUNT, TileManager.TILE_ID.INVALID);
     const plainsSet = new AssetBrowser("MAP_EDITOR_SET_NAME_PLAINS", BUTTON_COUNT, TileManager.TILE_ID.INVALID);
+    const seaSet = new AssetBrowser("MAP_EDITOR_SET_NAME_SEA", BUTTON_COUNT, TileManager.TILE_ID.INVALID);
 
     allSet.addItemSpan(TILE_ID.GRASS, TILE_ID._COUNT - 1);
 
@@ -234,7 +235,9 @@ MapEditorInterface.prototype.registerTileSets = function() {
     groundSet.addItem(TILE_ID.ORE_RIGHT_USED);
     groundSet.addItem(TILE_ID.ORE_RIGHT_DEPLETED);
     
-    riverSet.addItemSpan(TILE_ID.RIVER_0, TILE_ID.RIVER_46); //NOT 47 because one tile does not exist!
+    //NOT 47 because one tile does not exist!
+    riverSet.addItemSpan(TILE_ID.RIVER_0, TILE_ID.RIVER_46);
+    seaSet.addItemSpan(TILE_ID.SEA_0, TILE_ID.SEA_46);
 
     waterSet.addItemSpan(TILE_ID.ISLAND_1, TILE_ID.ROCKS_4);
     waterSet.addItemSpan(TILE_ID.SHORE_0, TILE_ID.SHORE_11);
@@ -256,6 +259,7 @@ MapEditorInterface.prototype.registerTileSets = function() {
     this.tileSets.addValue(waterSet);
     this.tileSets.addValue(riverSet);
     this.tileSets.addValue(plainsSet);
+    this.tileSets.addValue(seaSet);
 }
 
 MapEditorInterface.prototype.registerBrushSizes = function() {
