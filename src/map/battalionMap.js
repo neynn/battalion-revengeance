@@ -20,15 +20,14 @@ export const BattalionMap = function(id, width, height) {
     this.jammers = new Map();
     this.localization = new Map();
     this.pathfinder = new Pathfinder(width, height);
-    this.nextBuildingID = 1;
     this.nextMineID = 1;
     this.useGlobalClimate = false;
 
     this.createLayer(LAYER_DATA_TYPE.U16); //Bottom
     this.createLayer(LAYER_DATA_TYPE.U16); //Middle
     this.createLayer(LAYER_DATA_TYPE.U16); //Top
-    this.createLayer(LAYER_DATA_TYPE.U8); //building_id
-    this.createLayer(LAYER_DATA_TYPE.U16); //mine_id
+    this.createLayer(LAYER_DATA_TYPE.S8).fill(-1); //building_index
+    this.createLayer(LAYER_DATA_TYPE.S16).fill(-1); //mine_index
 }
 
 BattalionMap.LAYER = {
@@ -166,16 +165,20 @@ BattalionMap.prototype.localizeTile = function(tileX, tileY, nameID, descID) {
     }
 }
 
+BattalionMap.prototype.hasMine = function(tileX, tileY) {
+    return this.getTile(BattalionMap.LAYER.MINE, tileX, tileY) !== -1;
+}
+
 BattalionMap.prototype.createMine = function(gameContext, type, tileX, tileY) {
     const { typeRegistry } = gameContext;
     const mineType = typeRegistry.getMineType(type);
-    const mineID = this.nextMineID++;
-    const mine = new Mine(mineID, mineType);
+    const index = this.mines.length;
+    const mine = new Mine(mineType);
 
     this.mines.push(mine);
 
-    if(this.getMine(tileX, tileY) === null) {
-        this.setTile(mineID, BattalionMap.LAYER.MINE, tileX, tileY);
+    if(!this.hasMine(tileX, tileY)) {
+        this.setTile(index, BattalionMap.LAYER.MINE, tileX, tileY);
 
         mine.tileX = tileX;
         mine.tileY = tileY;
@@ -185,33 +188,31 @@ BattalionMap.prototype.createMine = function(gameContext, type, tileX, tileY) {
 }
 
 BattalionMap.prototype.getMine = function(tileX, tileY) {
-    const mineID = this.getTile(BattalionMap.LAYER.MINE, tileX, tileY);
+    const index = this.getTile(BattalionMap.LAYER.MINE, tileX, tileY);
 
-    if(mineID > 0) {
-        for(let i = 0; i < this.mines.length; i++) {
-            if(this.mines[i].id === mineID) {
-                return this.mines[i];
-            }
-        }
+    if(index === -1) {
+        return null;
     }
 
-    return null;
+    return this.mines[index];
 }
 
 BattalionMap.prototype.removeMine = function(tileX, tileY) {
-    const mineID = this.getTile(BattalionMap.LAYER.MINE, tileX, tileY);
+    const index = this.getTile(BattalionMap.LAYER.MINE, tileX, tileY);
 
-    if(mineID <= 0) {
+    if(index === -1) {
         return;
     }
 
-    for(let i = 0; i < this.mines.length; i++) {
-        if(this.mines[i].id === mineID) {
-            this.mines[i] = this.mines[this.mines.length - 1];
-            this.mines.pop();
-            break;
-        }
-    }
+    const replaceMine = this.mines[this.mines.length - 1];
+
+    this.mines[index] = replaceMine;
+    this.mines.pop();
+
+    //Put the lastMines updated index at the correct position.
+    this.setTile(index, BattalionMap.LAYER.MINE, replaceMine.tileX, replaceMine.tileY);
+    //Remove the destroyed mines index from the map.
+    this.setTile(-1, BattalionMap.LAYER.MINE, tileX, tileY);
 }
 
 BattalionMap.prototype.isMinePlaceable = function(gameContext, tileX, tileY, mineCategory) {
@@ -221,24 +222,27 @@ BattalionMap.prototype.isMinePlaceable = function(gameContext, tileX, tileY, min
         return false;
     }
 
-    if(this.getMine(tileX, tileY) !== null) {
+    if(this.hasMine(tileX, tileY)) {
         return false;
-    } 
+    }
 
     return true;
+}
+
+BattalionMap.prototype.hasBuilding = function(tileX, tileY) {
+    return this.getTile(BattalionMap.LAYER.BUILDING, tileX, tileY) !== -1;
 }
 
 BattalionMap.prototype.createBuilding = function(gameContext, type, tileX, tileY) {
     const { typeRegistry } = gameContext;
     const buildingType = typeRegistry.getBuildingType(type);
     const index = this.buildings.length;
-    const buildingID = this.nextBuildingID++;
-    const building = new Building(buildingID, index, buildingType);
+    const building = new Building(index, buildingType);
 
     this.buildings.push(building);
 
-    if(this.getBuilding(tileX, tileY) === null) {
-        this.setTile(buildingID, BattalionMap.LAYER.BUILDING, tileX, tileY);
+    if(!this.hasBuilding(tileX, tileY)) {
+        this.setTile(index, BattalionMap.LAYER.BUILDING, tileX, tileY);
 
         building.tileX = tileX;
         building.tileY = tileY;
@@ -248,17 +252,13 @@ BattalionMap.prototype.createBuilding = function(gameContext, type, tileX, tileY
 }
 
 BattalionMap.prototype.getBuilding = function(tileX, tileY) {
-    const buildingID = this.getTile(BattalionMap.LAYER.BUILDING, tileX, tileY);
+    const index = this.getTile(BattalionMap.LAYER.BUILDING, tileX, tileY);
 
-    if(buildingID > 0) {
-        for(let i = 0; i < this.buildings.length; i++) {
-            if(this.buildings[i].id === buildingID) {
-                return this.buildings[i];
-            }
-        }
+    if(index === -1) {
+        return null;
     }
 
-    return null;
+    return this.buildings[index];
 }
 
 BattalionMap.prototype.addJammer = function(entityX, entityY, entityID, teamID, jammerRange, jammerFlags) {
@@ -327,7 +327,7 @@ BattalionMap.prototype.decodeLayers = function(data) {
     this.getLayer(BattalionMap.LAYER.TOP).decode(data, topWidth, ptr + bottomWidth + middleWidth);
 }
 
-BattalionMap.prototype.saveLayers = function() {
+BattalionMap.prototype.encodeLayers = function() {
     const bottomLayer = this.getLayer(BattalionMap.LAYER.BOTTOM).encode();
     const middleLayer = this.getLayer(BattalionMap.LAYER.MIDDLE).encode();
     const topLayer = this.getLayer(BattalionMap.LAYER.TOP).encode();

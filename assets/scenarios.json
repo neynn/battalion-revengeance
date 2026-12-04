@@ -114,7 +114,7 @@
             { "x": 4, "y": 6, "team": "DRAGOON", "type": "OIL_ADVANCED_REFINERY" },
             { "x": 5, "y": 6, "team": "DRAGOON", "type": "OIL_REFINERY" },
             { "x": 6, "y": 6, "team": "TRANSKAL", "type": "OIL_RIG" },
-            { "x": 7, "y": 6, "team": "TRANSKAL", "type": "SEA_CONTROL" }
+            { "x": 8, "y": 7, "team": "TRANSKAL", "type": "SEA_CONTROL" }
         ],
         "objectives": {
             "SURVIVE_TURN_2": { "id": 0, "type": "SURVIVE", "turn": 2 },

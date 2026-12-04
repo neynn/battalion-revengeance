@@ -83,6 +83,15 @@ ScenarioLoader.prototype.localizeTiles = function() {
     }
 }
 
+ScenarioLoader.prototype.createMinesFromSnapshots = function(gameContext, snapshots) {
+    for(const snapshot of snapshots) {
+        const { type, tileX, tileY } = snapshot;
+        const mine = this.worldMap.createMine(gameContext, type, tileX, tileY);
+
+        mine.load(snapshot);
+    }
+}
+
 ScenarioLoader.prototype.createDefaultMines = function(gameContext) {
     const { typeRegistry } = gameContext;
 

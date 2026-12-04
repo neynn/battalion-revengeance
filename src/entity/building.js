@@ -9,8 +9,7 @@ import { BuildingType } from "../type/parsed/buildingType.js";
  * 
  * @param {BuildingType} config 
  */
-export const Building = function(id, index, config) {
-    this.id = id;
+export const Building = function(index, config) {
     this.index = index;
     this.config = config;
     this.tileX = -1;

@@ -1,8 +1,5 @@
 import { BattalionMap } from "../map/battalionMap.js";
-import { BUILDING_TYPE, CLIMATE_TYPE } from "../enums.js";
-import { createBuildingSnapshot } from "../snapshot/buildingSnapshot.js";
 import { ClientScenarioLoader } from "../scenario/loaders/clientLoader.js";
-import { ServerScenarioLoader } from "../scenario/loaders/serverLoader.js";
 
 export const MapSystem = {
     createMapFromScenario: function(scenario) {

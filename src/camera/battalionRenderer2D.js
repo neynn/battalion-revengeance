@@ -5,12 +5,12 @@ import { SpriteManager } from "../../engine/sprite/spriteManager.js";
 import { drawShape, shadeScreen } from "../../engine/util/drawHelper.js";
 import { TILE_HEIGHT, TILE_WIDTH } from "../../engine/engine_constants.js";
 import { BattalionEntity } from "../entity/battalionEntity.js";
-import { DIRECTION, LAYER_TYPE, MORALE_TYPE, PATH_FLAG, PLAYER_PREFERENCE, RANGE_TYPE, TILE_ID, UNIT_STATE } from "../enums.js";
+import { DIRECTION, LAYER_TYPE, MORALE_TYPE, PATH_FLAG, RANGE_TYPE, TILE_ID, UNIT_STATE } from "../enums.js";
 import { BattalionMap } from "../map/battalionMap.js";
 import { Mine } from "../entity/mine.js";
 import { TeamManager } from "../team/teamManager.js";
 import { ImageResource } from "../../engine/resources/texture/imageResource.js";
-import { getHealthColor } from "./helpers.js";
+import { drawEntityHealth, getHealthColor } from "./helpers.js";
 import { Autotiler } from "../../engine/tile/autotiler.js";
 import { TextStyle } from "../../engine/graphics/textStyle.js";
 import { Renderer2D } from "../../engine/renderer/renderer2D.js";
@@ -22,13 +22,6 @@ import { UI_TEXTURE } from "../ui/constants.js";
 import { JAMMER_MAX_USED_TILES, JAMMER_TILES_WITH_NEIGHBORS, UNIT_MAX_JAMMER_RANGE, UNIT_MAX_MOVE_COST } from "../constants.js";
 import { drawTextureRegion } from "../../engine/renderer/textureHelpers.js";
 import { LAYER_DATA_TYPE } from "../../engine/layer/layerData.js";
-
-const BLOCK = { COUNT: 4, WIDTH: 4, HEIGHT: 8, GAP: 1 };
-const WIDTH = (BLOCK.GAP * (BLOCK.COUNT + 1)) + BLOCK.WIDTH * BLOCK.COUNT;
-const HEIGHT = BLOCK.GAP * 2 + BLOCK.HEIGHT;
-const OFFSET_X = TILE_WIDTH - 5 - WIDTH;
-const OFFSET_Y = TILE_HEIGHT - 5 - HEIGHT;
-const BACKGROUND_COLOR = "#000000";
 
 //TODO(neyn): Increase the size if ever needed.
 //Maybe do not let DEAD be a deferred state?
@@ -48,8 +41,9 @@ export const BattalionRenderer2D = function() {
     this.pathfinderGeneration = 0;
     this.currentFrame = 0;
 
-    this.showAllJammers = true;
+    this.showAllJammers = false;
     this.usePerspectives = false;
+    this.alwaysDrawHealth = false;
 }
 
 BattalionRenderer2D.STEALTH_THRESHOLD = 0.5;
@@ -88,8 +82,8 @@ BattalionRenderer2D.prototype.render = function(gameContext, camera, display) {
     
     tiles += this.drawTiles(gameContext, camera, display, worldMap);
     tiles += this.drawMovementNodes(gameContext, camera, display, worldMap.pathfinder);
-    buildings += this.drawBuildings(gameContext, camera, display, worldMap.buildings);
-    tiles += this.drawMines(gameContext, camera, display, worldMap);
+    //buildings += this.drawBuildings(gameContext, camera, display, worldMap.buildings);
+    //tiles += this.drawMines(gameContext, camera, display, worldMap);
 
     if(this.showAllJammers) {
         tiles += this.drawJammers(camera, tileManager, display, worldMap);
@@ -261,36 +255,6 @@ BattalionRenderer2D.prototype.showEntityPath = function(autotiler, path, entityX
     this.pathLayer.add(tileID, entityX, entityY);
 }
 
-BattalionRenderer2D.prototype.drawEntityHealth = function(display, drawX, drawY, vitality) {
-    const { context } = display;
-    const healthX = drawX + OFFSET_X;
-    const healthY = drawY + OFFSET_Y;
-    const healthColor = getHealthColor(vitality);
-
-    context.fillStyle = BACKGROUND_COLOR;
-    context.fillRect(healthX, healthY, WIDTH, HEIGHT);
-    context.fillStyle = healthColor;
-
-    const blockPixels = BLOCK.HEIGHT * BLOCK.COUNT;
-    const filledPixels = Math.floor(blockPixels * vitality);
-    const fullBlocks = Math.floor(filledPixels / BLOCK.HEIGHT);
-    const partialPixels = filledPixels % BLOCK.HEIGHT;
-
-    let blockX = healthX + WIDTH;
-    const blockY = healthY + BLOCK.GAP;
-    const stepX = BLOCK.WIDTH + BLOCK.GAP;
-
-    for(let i = 0; i < fullBlocks; i++) {
-        blockX -= stepX;
-        context.fillRect(blockX, blockY, BLOCK.WIDTH, BLOCK.HEIGHT);
-    }
-
-    if(partialPixels > 0) {
-        blockX -= stepX;
-        context.fillRect(blockX, blockY + (BLOCK.HEIGHT - partialPixels), BLOCK.WIDTH, partialPixels);
-    }
-}
-
 /**
  * 
  * @param {*} gameContext 
@@ -360,8 +324,8 @@ BattalionRenderer2D.prototype.drawEntity = function(gameContext, camera, display
 
         const vitality = entity.getVitalityCapped();
         
-        if(PLAYER_PREFERENCE.FORCE_HEALTH_DRAW || vitality > 0 && vitality < 1) {
-            this.drawEntityHealth(display, screenX, screenY, vitality);
+        if(this.alwaysDrawHealth || vitality > 0 && vitality < 1) {
+            drawEntityHealth(display, screenX, screenY, vitality);
         }
 
         if(marker !== TILE_ID.NONE) {
@@ -532,58 +496,24 @@ BattalionRenderer2D.prototype.drawJammers = function(camera, tileManager, displa
     return count;
 }
 
-BattalionRenderer2D.prototype.drawMines = function(gameContext, camera, display, worldMap) {
-    const { tileManager } = gameContext;
-    const { context } = display;
-    const { mines } = worldMap;
-    const length = mines.length;
-    let count = 0;
-
-    for(let i = 0; i < length; i++) {
-        const mine = mines[i];
-        const { tileX, tileY, flags, opacity, config } = mine;
-        const tileID = config.tileAnimation;
-        let alpha = 1;
-        let isDrawable = true;
-
-        if(this.usePerspectives) {
-            if(opacity < BattalionRenderer2D.STEALTH_THRESHOLD && mine.isVisibleTo(gameContext, this.teamID)) {
-                alpha = BattalionRenderer2D.STEALTH_THRESHOLD;
-            } else {
-                alpha = opacity;
-
-                if(alpha === 0) {
-                    isDrawable = false;
-                }
-            }
-        } else if(flags & Mine.FLAG.HIDDEN) {
-            alpha = BattalionRenderer2D.STEALTH_THRESHOLD;
-        }
-
-        if(isDrawable) {
-            display.setAlpha(alpha);
-            this.drawTileClipped(camera, tileManager, tileID, context, tileX, tileY);
-            count++;
-        }
-    }
-
-    return count;
-}
-
 /**
  * 
  * @param {*} gameContext 
  * @param {Camera2D} camera 
  * @param {Display} display 
- * @param {WorldMap} worldMap 
+ * @param {BattalionMap} worldMap 
  * @returns 
  */
 BattalionRenderer2D.prototype.drawTiles = function(gameContext, camera, display, worldMap) {
-    const { tileManager } = gameContext;
+    const { tileManager, spriteManager, timer, spriteRegistry } = gameContext;
+    const { realTime, deltaTime } = timer;
     const { context } = display;
+
     const bottomLayer = worldMap.getLayer(BattalionMap.LAYER.BOTTOM).buffer;
     const middleLayer = worldMap.getLayer(BattalionMap.LAYER.MIDDLE).buffer;
     const topLayer = worldMap.getLayer(BattalionMap.LAYER.TOP).buffer;
+    const buildingLayer = worldMap.getLayer(BattalionMap.LAYER.BUILDING).buffer;
+    const mineLayer = worldMap.getLayer(BattalionMap.LAYER.MINE).buffer;
 
     const wTileX = camera.tileX;
     const wTileY = camera.tileY;
@@ -597,11 +527,15 @@ BattalionRenderer2D.prototype.drawTiles = function(gameContext, camera, display,
     const viewportX = camera.fOffsetX;
     const viewportY = camera.fOffsetY;
 
-    let tileCount = 0;
+    const sprites = spriteManager.pool.elements;
+    const buildings = worldMap.buildings;
+    const mines = worldMap.mines;
+
+    let drawCount = 0;
     let renderY = (startY - wTileY) * tileHeight - viewportY;
 
     display.setAlpha(1);
-    
+
     for(let i = startY; i <= endY; i++) {
         let index = i * mapWidth + startX;
         let renderX = (startX - wTileX) * tileWidth - viewportX;
@@ -610,20 +544,70 @@ BattalionRenderer2D.prototype.drawTiles = function(gameContext, camera, display,
             const bottomID = bottomLayer[index];
             const middleID = middleLayer[index];
             const topID = topLayer[index];
+            const buildingID = buildingLayer[index];
+            const mineID = mineLayer[index];
 
             if(bottomID !== 0) {
                 this.drawTile(tileManager, bottomID, context, renderX, renderY);
-                tileCount++;
+                drawCount++;
             }
 
             if(middleID !== 0) {
                 this.drawTile(tileManager, middleID, context, renderX, renderY);
-                tileCount++;
+                drawCount++;
             }
 
             if(topID !== 0) {
                 this.drawTile(tileManager, topID, context, renderX, renderY);
-                tileCount++;
+                drawCount++;
+            }
+
+            if(buildingID !== -1) {
+                const building = buildings[buildingID];
+                const spriteID = spriteRegistry.getBuildingSpriteID(building.index);
+
+                if(spriteID !== SpriteManager.INVALID_ID) {
+                    if(building.dirty) {
+                        spriteRegistry.updateBuildingSprite(gameContext, building, spriteID);
+                        building.dirty = false;
+                    }
+
+                    const sprite = sprites[spriteID];
+                    const screenX = camera.getScreenX(building.tileX);
+                    const screenY = camera.getScreenY(building.tileY);
+
+                    sprite.setPosition(screenX, screenY);
+                    sprite.update(realTime, deltaTime);
+                    sprite.draw(display, 0, 0);
+                    drawCount++;
+                }
+            }
+
+            if(mineID !== -1) {
+                const mine = mines[mineID];
+                let alpha = 1;
+                let isDrawable = true;
+
+                if(this.usePerspectives) {
+                    if(mine.opacity < BattalionRenderer2D.STEALTH_THRESHOLD && mine.isVisibleTo(gameContext, this.teamID)) {
+                        alpha = BattalionRenderer2D.STEALTH_THRESHOLD;
+                    } else {
+                        alpha = mine.opacity;
+
+                        if(alpha === 0) {
+                            isDrawable = false;
+                        }
+                    }
+                } else if(mine.flags & Mine.FLAG.HIDDEN) {
+                    alpha = BattalionRenderer2D.STEALTH_THRESHOLD;
+                }
+
+                if(isDrawable) {
+                    display.setAlpha(alpha);
+                    this.drawTileClipped(camera, tileManager, mine.config.tileAnimation, context, j, i);
+                    display.setAlpha(1);
+                    drawCount++;
+                }
             }
 
             index++;
@@ -633,7 +617,7 @@ BattalionRenderer2D.prototype.drawTiles = function(gameContext, camera, display,
         renderY += tileHeight;
     }
 
-    return tileCount;
+    return drawCount;
 }
 
 BattalionRenderer2D.prototype.drawBuildings = function(gameContext, camera, display, buildings) {
@@ -674,19 +658,48 @@ BattalionRenderer2D.prototype.drawBuildings = function(gameContext, camera, disp
     return count;
 }
 
+BattalionRenderer2D.prototype.drawMines = function(gameContext, camera, display, worldMap) {
+    const { tileManager } = gameContext;
+    const { context } = display;
+    const { mines } = worldMap;
+    const length = mines.length;
+    let count = 0;
+
+    for(let i = 0; i < length; i++) {
+        const mine = mines[i];
+        const { tileX, tileY, flags, opacity, config } = mine;
+        const tileID = config.tileAnimation;
+        let alpha = 1;
+        let isDrawable = true;
+
+        if(this.usePerspectives) {
+            if(opacity < BattalionRenderer2D.STEALTH_THRESHOLD && mine.isVisibleTo(gameContext, this.teamID)) {
+                alpha = BattalionRenderer2D.STEALTH_THRESHOLD;
+            } else {
+                alpha = opacity;
+
+                if(alpha === 0) {
+                    isDrawable = false;
+                }
+            }
+        } else if(flags & Mine.FLAG.HIDDEN) {
+            alpha = BattalionRenderer2D.STEALTH_THRESHOLD;
+        }
+
+        if(isDrawable) {
+            display.setAlpha(alpha);
+            this.drawTileClipped(camera, tileManager, tileID, context, tileX, tileY);
+            count++;
+        }
+    }
+
+    return count;
+}
+
 BattalionRenderer2D.prototype.shadeScreen = function(camera, display, color, alpha) {
-    const { worldWidth, worldHeight } = camera;
     const { width, height } = display;
     let drawWidth = width;
     let drawHeight = height;
-
-    if(worldWidth < drawWidth) {
-        drawWidth = worldWidth;
-    }
-
-    if(worldHeight < drawHeight) {
-        drawHeight = worldHeight;
-    }
 
     shadeScreen(display, color, alpha, drawWidth, drawHeight);
 }

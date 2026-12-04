@@ -7,8 +7,7 @@ import { MineType } from "../type/parsed/mineType.js";
  * 
  * @param {MineType} config 
  */
-export const Mine = function(id, config) {
-    this.id = id;
+export const Mine = function(config) {
     this.config = config;
     this.tileX = -1;
     this.tileY = -1;

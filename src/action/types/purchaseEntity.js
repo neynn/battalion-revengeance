@@ -49,7 +49,6 @@ const fillPurchasePlan = function(gameContext, executionPlan, actionIntent) {
 
     const { health, cost, category } = typeRegistry.getEntityType(typeID);
     const costFactor = ResouceSystem.getCostFactor(gameContext, currentTeam, category);
-    console.log(costFactor)
     const team = teamManager.getTeam(currentTeam);
     const adjustedCost = team.getRegularCost(gameContext, cost * costFactor);
 

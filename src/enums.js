@@ -37,11 +37,6 @@ export const EVENT_TRIGGER_TYPE = {
     _COUMT: 6
 };
 
-export const PLAYER_PREFERENCE = {
-    FORCE_HEALTH_DRAW: 1,
-    DISABLE_IDLE_ANIMATIONS: 0 //TODO: Implement!
-};
-
 export const EFFECT_SPRITE = {
     DEATH: 0,
     FIRE: 1,

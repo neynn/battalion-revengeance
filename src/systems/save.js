@@ -68,7 +68,7 @@ export const saveStoryMap = function(gameContext) {
     const teams = saveTeams(gameContext);
     const buildings = saveBuildings(worldMap);
     const mines = saveMines(worldMap);
-    const data = worldMap.saveLayers();
+    const data = worldMap.encodeLayers();
     const events = eventRegistry.saveCompletedEvents();
 
     file.open();

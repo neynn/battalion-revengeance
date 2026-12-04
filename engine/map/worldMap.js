@@ -287,6 +287,8 @@ WorldMap.prototype.createLayer = function(type) {
     const layer = new DenseLayer(type, bufferSize);
 
     this.layers.push(layer);
+
+    return layer;
 }
 
 WorldMap.prototype.fill2DGraph = function(startX, startY, range, onFill) {

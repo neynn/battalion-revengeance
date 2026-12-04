@@ -157,12 +157,8 @@ ClientScenarioLoader.prototype.createSavedMatch = function(gameContext, snapshot
         teamManager.loadTeamSnapshot(teamSnapshot);
     }
 
-    for(const snapshot of mines) {
-        const { type, tileX, tileY } = snapshot;
-        const mine = this.worldMap.createMine(gameContext, type, tileX, tileY);
-
-        mine.load(snapshot);
-    }
+    this.createDefaultBuildings(gameContext);
+    this.createMinesFromSnapshots(gameContext, mines);
 
     for(const snapshot of buildings) {
         const { tileX, tileY } = snapshot;

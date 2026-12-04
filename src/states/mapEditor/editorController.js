@@ -172,7 +172,7 @@ EditorController.prototype.saveMap = function() {
         .download("map_error");
     }
 
-    const layers = worldMap.saveLayers();
+    const layers = worldMap.encodeLayers();
     const buildings = this.buildingTool.saveBuildings();
 
     new PrettyJSON(4)

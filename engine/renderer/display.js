@@ -105,9 +105,9 @@ Display.prototype.stackAlpha = function(alpha) {
 }
 
 Display.prototype.setAlpha = function(alpha) {
-    if(alpha !== this.alpha) {
-        const clampedAlpha = clampValue(alpha, 1, 0);
+    const clampedAlpha = clampValue(alpha, 1, 0);
 
+    if(clampedAlpha !== this.alpha) {
         this.context.globalAlpha = clampedAlpha;
         this.alpha = clampedAlpha;
     }

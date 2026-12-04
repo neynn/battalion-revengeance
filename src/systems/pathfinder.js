@@ -282,9 +282,8 @@ export const InterceptSystem = {
     },
     mInterceptMine: function(gameContext, entity, path, pathLength) {
         const { world } = gameContext;
-
-        const worldMap = world.getWorldMap();
         const { tileX, tileY } = entity;
+        const worldMap = world.getWorldMap();
         const interception = createInterception(false, pathLength);
 
         let nextX = tileX;
