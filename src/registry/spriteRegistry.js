@@ -2,7 +2,7 @@ import { Texture } from "../../engine/resources/texture/texture.js";
 import { ImageResource } from "../../engine/resources/texture/imageResource.js";
 import { SpriteManager } from "../../engine/sprite/spriteManager.js";
 import { BattalionEntity } from "../entity/battalionEntity.js";
-import { BUILDING_TYPE, COLOR_TYPE, DIRECTION, EFFECT_SPRITE, ENTITY_TYPE, LAYER_TYPE } from "../enums.js";
+import { BUILDING_TYPE, COLOR_TYPE, DIRECTION, EFFECT_SPRITE, ENTITY_TYPE, LAYER_TYPE, UNIT_STATE } from "../enums.js";
 import { TeamManager } from "../team/teamManager.js";
 import { TextureRegistry } from "../../engine/resources/texture/textureRegistry.js";
 import { MAX_BUILDINGS, MAX_UNITS } from "../constants.js";
@@ -24,7 +24,7 @@ const BUILDING_NEUTRAL_COLORS = {
 
 const NO_DEFINITION = -1;
 const ALL_SHADES = ENTITY_TYPE._COUNT * DIRECTION._COUNT;
-const SPRITES_PER_ENTITY_TYPE = DIRECTION._COUNT * BattalionEntity.STATE._COUNT;
+const SPRITES_PER_ENTITY_TYPE = DIRECTION._COUNT * UNIT_STATE._COUNT;
 const EFFECTS_PER_ENTITY_TYPE = EFFECT_SPRITE._COUNT;
 
 const ENTITY_EFFECT_COUNT = ENTITY_TYPE._COUNT * EFFECTS_PER_ENTITY_TYPE;
@@ -53,7 +53,7 @@ const getUnitSpriteRegistryIndex = function(type, state, direction) {
         return NO_DEFINITION;
     }
 
-    if(state < 0 || state >= BattalionEntity.STATE._COUNT) {
+    if(state < 0 || state >= UNIT_STATE._COUNT) {
         return NO_DEFINITION;
     }
 
@@ -107,18 +107,18 @@ const unitEffectNameToRegistryIndex = function(effectName, typeID) {
 
 const unitSpriteNameToRegistryIndex = function(spriteName, typeID) {
     switch(spriteName) {
-        case "idle_up": return getUnitSpriteRegistryIndex(typeID, BattalionEntity.STATE.IDLE, DIRECTION.NORTH);
-        case "idle_right": return getUnitSpriteRegistryIndex(typeID, BattalionEntity.STATE.IDLE, DIRECTION.EAST);
-        case "idle_down": return getUnitSpriteRegistryIndex(typeID, BattalionEntity.STATE.IDLE, DIRECTION.SOUTH);
-        case "idle_left": return getUnitSpriteRegistryIndex(typeID, BattalionEntity.STATE.IDLE, DIRECTION.WEST);
-        case "move_up": return getUnitSpriteRegistryIndex(typeID, BattalionEntity.STATE.MOVE, DIRECTION.NORTH);
-        case "move_right": return getUnitSpriteRegistryIndex(typeID, BattalionEntity.STATE.MOVE, DIRECTION.EAST);
-        case "move_down": return getUnitSpriteRegistryIndex(typeID, BattalionEntity.STATE.MOVE, DIRECTION.SOUTH);
-        case "move_left": return getUnitSpriteRegistryIndex(typeID, BattalionEntity.STATE.MOVE, DIRECTION.WEST);
-        case "fire_up": return getUnitSpriteRegistryIndex(typeID, BattalionEntity.STATE.FIRE, DIRECTION.NORTH);
-        case "fire_right": return getUnitSpriteRegistryIndex(typeID, BattalionEntity.STATE.FIRE, DIRECTION.EAST);
-        case "fire_down": return getUnitSpriteRegistryIndex(typeID, BattalionEntity.STATE.FIRE, DIRECTION.SOUTH);
-        case "fire_left": return getUnitSpriteRegistryIndex(typeID, BattalionEntity.STATE.FIRE, DIRECTION.WEST);
+        case "idle_up": return getUnitSpriteRegistryIndex(typeID, UNIT_STATE.IDLE, DIRECTION.NORTH);
+        case "idle_right": return getUnitSpriteRegistryIndex(typeID, UNIT_STATE.IDLE, DIRECTION.EAST);
+        case "idle_down": return getUnitSpriteRegistryIndex(typeID, UNIT_STATE.IDLE, DIRECTION.SOUTH);
+        case "idle_left": return getUnitSpriteRegistryIndex(typeID, UNIT_STATE.IDLE, DIRECTION.WEST);
+        case "move_up": return getUnitSpriteRegistryIndex(typeID, UNIT_STATE.MOVE, DIRECTION.NORTH);
+        case "move_right": return getUnitSpriteRegistryIndex(typeID, UNIT_STATE.MOVE, DIRECTION.EAST);
+        case "move_down": return getUnitSpriteRegistryIndex(typeID, UNIT_STATE.MOVE, DIRECTION.SOUTH);
+        case "move_left": return getUnitSpriteRegistryIndex(typeID, UNIT_STATE.MOVE, DIRECTION.WEST);
+        case "fire_up": return getUnitSpriteRegistryIndex(typeID, UNIT_STATE.FIRE, DIRECTION.NORTH);
+        case "fire_right": return getUnitSpriteRegistryIndex(typeID, UNIT_STATE.FIRE, DIRECTION.EAST);
+        case "fire_down": return getUnitSpriteRegistryIndex(typeID, UNIT_STATE.FIRE, DIRECTION.SOUTH);
+        case "fire_left": return getUnitSpriteRegistryIndex(typeID, UNIT_STATE.FIRE, DIRECTION.WEST);
         default: return NO_DEFINITION;
     }
 }
@@ -234,8 +234,8 @@ SpriteRegistry.prototype.registerEntitySprites = function(gameContext, entityTyp
 
         //If move is not present then idle is used!
         for(let i = 0; i < DIRECTION._COUNT; i++) {
-            const idleIndex = getUnitSpriteRegistryIndex(typeID, BattalionEntity.STATE.IDLE, i);
-            const moveIndex = getUnitSpriteRegistryIndex(typeID, BattalionEntity.STATE.MOVE, i);
+            const idleIndex = getUnitSpriteRegistryIndex(typeID, UNIT_STATE.IDLE, i);
+            const moveIndex = getUnitSpriteRegistryIndex(typeID, UNIT_STATE.MOVE, i);
             const idleDefinitionID = this.unitSpriteDefinitionRegistry[idleIndex];
             
             if(this.unitSpriteDefinitionRegistry[moveIndex] === NO_DEFINITION) {
@@ -412,7 +412,7 @@ SpriteRegistry.prototype.updateEntitySprite = function(gameContext, entity) {
         spriteManager.updateSprite(spriteID, spriteTypeID, color);
     }
 
-    if(state === BattalionEntity.STATE.FIRE) {
+    if(state === UNIT_STATE.FIRE) {
         sprite.lock();
     } else {
         sprite.unlock();
@@ -427,7 +427,7 @@ SpriteRegistry.prototype.bufferEntityShades = function(gameContext, typeID) {
     const { spriteManager, textureLoader } = gameContext;
 
     for(let i = 0; i < DIRECTION._COUNT; i++) {
-        const idleIndex = getUnitSpriteRegistryIndex(typeID, BattalionEntity.STATE.IDLE, i);
+        const idleIndex = getUnitSpriteRegistryIndex(typeID, UNIT_STATE.IDLE, i);
         const idleID = this.unitSpriteDefinitionRegistry[idleIndex];
         const shade = this.shadeResources.get(idleID);
 
@@ -451,7 +451,7 @@ SpriteRegistry.prototype.bufferEntitySprites = function(gameContext, typeID, col
     if(colorID !== COLOR_TYPE.RED) {
         const { colorMap } = typeRegistry.getColorType(colorID);
         
-        for(let i = 0; i < BattalionEntity.STATE._COUNT; i++) {
+        for(let i = 0; i < UNIT_STATE._COUNT; i++) {
             for(let j = 0; j < DIRECTION._COUNT; j++) {
                 const spriteTypeID = this.getUnitSpriteDefinitionID(typeID, i, j);
                 const textureID = spriteManager.getTextureID(spriteTypeID);

@@ -2,8 +2,7 @@ import { Action } from "../../../engine/action/action.js";
 import { ActionIntent } from "../../../engine/action/actionIntent.js";
 import { FIXED_DELTA_TIME } from "../../../engine/engine_constants.js";
 import { EntityManager } from "../../../engine/entity/entityManager.js";
-import { BattalionEntity } from "../../entity/battalionEntity.js";
-import { ACTION_TYPE, HEAL_COMMAND_TYPE, SOUND_TYPE, TRAIT_TYPE } from "../../enums.js";
+import { ACTION_TYPE, HEAL_COMMAND_TYPE, SOUND_TYPE, TRAIT_TYPE, UNIT_STATE } from "../../enums.js";
 import { CombatSystem, CombatResolver, ResolutionSystem } from "../../systems/combat.js";
 import { getAnimationDuration, playHealEffect } from "../../systems/sprite.js";
 import { DeathActionVTable } from "./death.js";
@@ -122,7 +121,7 @@ HealAction.prototype.onStart = function(gameContext, data) {
     const target = entityManager.getEntity(targetID);
 
     entity.lookAt(target);
-    entity.setState(BattalionEntity.STATE.FIRE);
+    entity.setState(UNIT_STATE.FIRE);
     spriteRegistry.updateEntitySprite(gameContext, entity);
     soundRegistry.playUnitSound(gameContext, entity, SOUND_TYPE.HEAL);
 
@@ -145,7 +144,7 @@ HealAction.prototype.onEnd = function(gameContext, data) {
     const { entityID } = data;
     const entity = entityManager.getEntity(entityID);
 
-    entity.setState(BattalionEntity.STATE.IDLE);
+    entity.setState(UNIT_STATE.IDLE);
     spriteRegistry.updateEntitySprite(gameContext, entity);
 
     this.duration = 0;

@@ -4,7 +4,7 @@ import { FIXED_DELTA_TIME, TILE_HEIGHT, TILE_WIDTH } from "../../../engine/engin
 import { EntityManager } from "../../../engine/entity/entityManager.js";
 import { UNIT_UNCLOAK_FADE_RATE } from "../../constants.js";
 import { BattalionEntity } from "../../entity/battalionEntity.js";
-import { ACTION_TYPE, ATTACK_COMMAND_TYPE, HEAL_COMMAND_TYPE, MOVE_COMMAND, SOUND_TYPE, TEAM_STAT, TRAIT_TYPE } from "../../enums.js";
+import { ACTION_TYPE, ATTACK_COMMAND_TYPE, HEAL_COMMAND_TYPE, MOVE_COMMAND, SOUND_TYPE, TEAM_STAT, TRAIT_TYPE, UNIT_STATE } from "../../enums.js";
 import { InterceptSystem, PathfinderSystem } from "../../systems/pathfinder.js";
 import { createStep } from "../../systems/direction.js";
 import { playUncloakSound } from "../../systems/sound.js";
@@ -217,7 +217,7 @@ MoveAction.prototype.onStart = function(gameContext, data) {
     const worldMap = world.getWorldMap();
 
     entityManager.addHot(entity.getIndex());
-    entity.setState(BattalionEntity.STATE.MOVE);
+    entity.setState(UNIT_STATE.MOVE);
     spriteRegistry.updateEntitySprite(gameContext, entity);
     soundRegistry.playUnitSound(gameContext, entity, SOUND_TYPE.MOVE);
 
@@ -298,7 +298,7 @@ MoveAction.prototype.onEnd = function(gameContext, data) {
     const { world, spriteRegistry } = gameContext;
     const { entityManager } = world;
 
-    this.entity.setState(BattalionEntity.STATE.IDLE);
+    this.entity.setState(UNIT_STATE.IDLE);
     this.entity.clearOffset();
     
     entityManager.removeHot(this.entity.getIndex());

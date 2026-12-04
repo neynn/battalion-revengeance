@@ -35,8 +35,7 @@ export const createPlayCamera = function(gameContext) {
     const battalionRenderer = new BattalionRenderer2D();
     const context = contextManager.createContext();
 
-    battalionRenderer.flags |= BattalionRenderer2D.FLAG.USE_PERSPECTIVES;
-
+    battalionRenderer.usePerspectives = true;
     context.renderer = battalionRenderer;
     context.camera.bindViewport();
     context.camera.setTileSize(TILE_WIDTH, TILE_HEIGHT);

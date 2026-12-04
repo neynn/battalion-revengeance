@@ -261,13 +261,13 @@ BattalionMap.prototype.getBuilding = function(tileX, tileY) {
     return null;
 }
 
-BattalionMap.prototype.addJammer = function(tileX, tileY, entityID, teamID, jammerRange, jammerFlags) {
+BattalionMap.prototype.addJammer = function(entityX, entityY, entityID, teamID, jammerRange, jammerFlags) {
     const tileDeltas = JAMMER_TILES_WITH_NEIGHBORS[jammerRange];
 
     for(let i = 0; i < tileDeltas.length; i += 3) {
-        const targetX = tileX + tileDeltas[i];
-        const targetY = tileY + tileDeltas[i + 1];
-        const index = this.getIndex(targetX, targetY);
+        const tileX = entityX + tileDeltas[i];
+        const tileY = entityY + tileDeltas[i + 1];
+        const index = this.getIndex(tileX, tileY);
 
         if(index !== WorldMap.OUT_OF_BOUNDS) {
             const jammerTile = this.jammers.get(index);
@@ -285,13 +285,13 @@ BattalionMap.prototype.addJammer = function(tileX, tileY, entityID, teamID, jamm
     }
 }
 
-BattalionMap.prototype.removeJammer = function(tileX, tileY, entityID, teamID, jammerRange, jammerFlags) {
+BattalionMap.prototype.removeJammer = function(entityX, entityY, entityID, teamID, jammerRange, jammerFlags) {
     const tileDeltas = JAMMER_TILES_WITH_NEIGHBORS[jammerRange];
     
     for(let i = 0; i < tileDeltas.length; i += 3) {
-        const targetX = tileX + tileDeltas[i];
-        const targetY = tileY + tileDeltas[i + 1];
-        const index = this.getIndex(targetX, targetY);
+        const tileX = entityX + tileDeltas[i];
+        const tileY = entityY + tileDeltas[i + 1];
+        const index = this.getIndex(tileX, tileY);
         const jammerTile = this.jammers.get(index);
 
         if(jammerTile) {

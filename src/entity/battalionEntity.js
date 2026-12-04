@@ -3,7 +3,7 @@ import { EntityManager } from "../../engine/entity/entityManager.js";
 import { WorldMap } from "../../engine/map/worldMap.js";
 import { isRectangleRectangleIntersect } from "../../engine/math/math.js";
 import { DIRECTION_DELTA_X, DIRECTION_DELTA_Y, getDirectionByDelta, isDirectionValid } from "../systems/direction.js";
-import { TRAIT_CONFIG, ATTACK_TYPE, DIRECTION, PATH_FLAG, MORALE_TYPE, WEAPON_TYPE, MOVEMENT_TYPE, TRAIT_TYPE, ENTITY_CATEGORY, JAMMER_FLAG, ENTITY_TYPE, TILE_TYPE, SHOP_TYPE } from "../enums.js";
+import { TRAIT_CONFIG, ATTACK_TYPE, DIRECTION, PATH_FLAG, MORALE_TYPE, WEAPON_TYPE, MOVEMENT_TYPE, TRAIT_TYPE, ENTITY_CATEGORY, JAMMER_FLAG, ENTITY_TYPE, TILE_TYPE, SHOP_TYPE, UNIT_STATE } from "../enums.js";
 import { TeamManager } from "../team/teamManager.js";
 import { createEntitySnapshot } from "../snapshot/entitySnapshot.js";
 import { ScenarioModel } from "../scenario/scenarioModel.js";
@@ -36,7 +36,7 @@ export const BattalionEntity = function(id, config) {
     this.moraleType = MORALE_TYPE.NORMAL;
     this.moraleDelta = 0;
     this.direction = DIRECTION.EAST;
-    this.state = BattalionEntity.STATE.IDLE;
+    this.state = UNIT_STATE.IDLE;
     this.teamID = TeamManager.INVALID_ID;
     this.transportID = ENTITY_TYPE._INVALID;
     this.turns = 0;
@@ -75,13 +75,6 @@ BattalionEntity.FLAG = {
     ELUSIVE_TRIGGERED: 1 << 5,
     IS_DISABLED: 1 << 6,
     IS_REPAIRING: 1 << 7
-};
-
-BattalionEntity.STATE = {
-    IDLE: 0,
-    MOVE: 1,
-    FIRE: 2,
-    _COUNT: 3
 };
 
 BattalionEntity.prototype = Object.create(Entity.prototype);
@@ -950,13 +943,13 @@ BattalionEntity.prototype.syncRenderFlags = function() {
         this.renderFlags |= BattalionEntity.RENDER_FLAG.ACTED;
 
         if(this.flags & BattalionEntity.FLAG.IS_TURN) {
-            if(this.state === BattalionEntity.STATE.IDLE) {
+            if(this.state === UNIT_STATE.IDLE) {
                 this.renderFlags |= BattalionEntity.RENDER_FLAG.SHADED;
             }
         }
     }
 
-    if(this.state === BattalionEntity.STATE.IDLE) {
+    if(this.state === UNIT_STATE.IDLE) {
         if(!this.hasTrait(TRAIT_TYPE.NOT_SELECTABLE)) {
             this.renderFlags |= BattalionEntity.RENDER_FLAG.MARKABLE;
         }

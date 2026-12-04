@@ -5,7 +5,7 @@ import { SpriteManager } from "../../engine/sprite/spriteManager.js";
 import { drawShape, shadeScreen } from "../../engine/util/drawHelper.js";
 import { TILE_HEIGHT, TILE_WIDTH } from "../../engine/engine_constants.js";
 import { BattalionEntity } from "../entity/battalionEntity.js";
-import { DIRECTION, LAYER_TYPE, MORALE_TYPE, PATH_FLAG, PLAYER_PREFERENCE, RANGE_TYPE, TILE_ID } from "../enums.js";
+import { DIRECTION, LAYER_TYPE, MORALE_TYPE, PATH_FLAG, PLAYER_PREFERENCE, RANGE_TYPE, TILE_ID, UNIT_STATE } from "../enums.js";
 import { BattalionMap } from "../map/battalionMap.js";
 import { Mine } from "../entity/mine.js";
 import { TeamManager } from "../team/teamManager.js";
@@ -40,7 +40,6 @@ export const BattalionRenderer2D = function() {
     //Each tile has a minCost of 1, which means there will NEVER be more than MAX_MOVE_COST tiles.
     this.pathLayer = new SparseLayer(LAYER_DATA_TYPE.U16, UNIT_MAX_MOVE_COST);
     this.jammerLayer = new SparseLayer(LAYER_DATA_TYPE.U16, JAMMER_MAX_USED_TILES);
-    this.flags = BattalionRenderer2D.FLAG.NONE;
     this.deferred = new Int32Array(MAX_DEFERRED);
     this.deferredCount = 0;
 
@@ -48,12 +47,9 @@ export const BattalionRenderer2D = function() {
     this.isCurrentActor = false;
     this.pathfinderGeneration = 0;
     this.currentFrame = 0;
-}
 
-BattalionRenderer2D.FLAG = {
-    NONE: 0,
-    SHOW_ALL_JAMMERS: 1 << 0,
-    USE_PERSPECTIVES: 1 << 1
+    this.showAllJammers = true;
+    this.usePerspectives = false;
 }
 
 BattalionRenderer2D.STEALTH_THRESHOLD = 0.5;
@@ -95,7 +91,7 @@ BattalionRenderer2D.prototype.render = function(gameContext, camera, display) {
     buildings += this.drawBuildings(gameContext, camera, display, worldMap.buildings);
     tiles += this.drawMines(gameContext, camera, display, worldMap);
 
-    if(this.flags & BattalionRenderer2D.FLAG.SHOW_ALL_JAMMERS) {
+    if(this.showAllJammers) {
         tiles += this.drawJammers(camera, tileManager, display, worldMap);
     } else {
         overlays += this.drawSparseLayer(camera, tileManager, display, this.jammerLayer);
@@ -315,7 +311,7 @@ BattalionRenderer2D.prototype.drawEntity = function(gameContext, camera, display
     let alpha = opacity;
     let marker = TILE_ID.NONE;
 
-    if(this.flags & BattalionRenderer2D.FLAG.USE_PERSPECTIVES) {
+    if(this.usePerspectives) {
         //Is the entity visible to the viewer but below the alpha threshold.
         if(opacity < BattalionRenderer2D.STEALTH_THRESHOLD && (renderFlags & BattalionEntity.RENDER_FLAG.CLOAKED) && teamManager.isAlly(teamID, this.teamID)) {
             alpha = BattalionRenderer2D.STEALTH_THRESHOLD;
@@ -414,14 +410,14 @@ BattalionRenderer2D.prototype.drawEntities = function(gameContext, camera, displ
         if(spriteID !== SpriteManager.INVALID_ID) {
             const entity = entities[index];
 
-            if(this.flags & BattalionRenderer2D.FLAG.USE_PERSPECTIVES) {
+            if(this.usePerspectives) {
                 if(entity.isVisibleTo(gameContext, this.teamID)) {
-                    sprites[spriteID].lastFrame = currentFrame;
+                    sprites[spriteID].isDrawTime(currentFrame);
                     inspectedEntity = entity;
                     inspectedSpriteID = spriteID;
                 }
             } else {
-                sprites[spriteID].lastFrame = currentFrame;
+                sprites[spriteID].isDrawTime(currentFrame);
                 inspectedEntity = entity;
                 inspectedSpriteID = spriteID;
             }
@@ -438,17 +434,15 @@ BattalionRenderer2D.prototype.drawEntities = function(gameContext, camera, displ
             if(spriteID !== SpriteManager.INVALID_ID) {
                 const sprite = sprites[spriteID];
 
-                if(sprite.lastFrame < currentFrame) {
+                if(sprite.isDrawTime(currentFrame)) {
                     const entity = entities[eIndex];
 
-                    if(entity.state !== BattalionEntity.STATE.IDLE) {
+                    if(entity.state !== UNIT_STATE.IDLE) {
                         this.addDeferred(eIndex);
                     } else {
                         this.drawEntity(gameContext, camera, display, entity, sprite, realTime, deltaTime);
                         count++;
                     }
-
-                    sprite.lastFrame = currentFrame;
                 }
             }
 
@@ -466,9 +460,8 @@ BattalionRenderer2D.prototype.drawEntities = function(gameContext, camera, displ
             if(tileX >= startX && tileX <= endX && tileY >= startY && tileY <= endY) {
                 const sprite = sprites[spriteID];
 
-                if(sprite.lastFrame < currentFrame) {
+                if(sprite.isDrawTime(currentFrame)) {
                     this.addDeferred(eIndex);
-                    sprite.lastFrame = currentFrame;
                 }
             }
         }
@@ -553,7 +546,7 @@ BattalionRenderer2D.prototype.drawMines = function(gameContext, camera, display,
         let alpha = 1;
         let isDrawable = true;
 
-        if(this.flags & BattalionRenderer2D.FLAG.USE_PERSPECTIVES) {
+        if(this.usePerspectives) {
             if(opacity < BattalionRenderer2D.STEALTH_THRESHOLD && mine.isVisibleTo(gameContext, this.teamID)) {
                 alpha = BattalionRenderer2D.STEALTH_THRESHOLD;
             } else {

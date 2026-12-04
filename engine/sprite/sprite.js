@@ -128,6 +128,16 @@ Sprite.prototype.selectImageVariant = function(variantID) {
     this.imageResource = this.definition.texture.getImageVariant(variantID);
 }
 
+Sprite.prototype.isDrawTime = function(currentFrame) {
+    if(this.lastFrame < currentFrame) {
+        this.lastFrame = currentFrame;
+
+        return true;
+    }
+
+    return false;
+}
+
 Sprite.prototype.reset = function() {
     this.definition = Sprite.EMPTY_DEFINITION;
     this.imageResource = Texture.EMPTY_IMAGE;

@@ -57,6 +57,13 @@ export const LANGUAGE = {
     _COUNT: 3
 };
 
+export const UNIT_STATE = {
+    IDLE: 0,
+    MOVE: 1,
+    FIRE: 2,
+    _COUNT: 3
+};
+
 export const SOUND_TYPE = {
     HEAL: 0,
     MOVE: 1,

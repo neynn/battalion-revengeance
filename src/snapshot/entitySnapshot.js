@@ -1,5 +1,5 @@
 import { BattalionEntity } from "../entity/battalionEntity.js";
-import { DIRECTION, ENTITY_TYPE, MORALE_TYPE, SHOP_TYPE } from "../enums.js";
+import { DIRECTION, ENTITY_TYPE, MORALE_TYPE, SHOP_TYPE, UNIT_STATE } from "../enums.js";
 import { TextRegistry } from "../registry/textRegistry.js";
 import { ScenarioModel } from "../scenario/scenarioModel.js";
 import { TeamManager } from "../team/teamManager.js";
@@ -14,7 +14,7 @@ export const createEntitySnapshot = function() {
         "bonusMoves": 0, //UINT8
         "bonusActions": 0, //UINT8
         "direction": DIRECTION.EAST, //UINT8
-        "state": BattalionEntity.STATE.IDLE, //UINT8
+        "state": UNIT_STATE.IDLE, //UINT8
         "morale": MORALE_TYPE.NORMAL, //UINT8
         "moraleDelta": 0, //INT8
         "teamID": TeamManager.INVALID_ID, //INT8

@@ -3,7 +3,7 @@ import { ActionIntent } from "../../../engine/action/actionIntent.js";
 import { FIXED_DELTA_TIME } from "../../../engine/engine_constants.js";
 import { EntityManager } from "../../../engine/entity/entityManager.js";
 import { BattalionEntity } from "../../entity/battalionEntity.js";
-import { ACTION_TYPE, ATTACK_TYPE, ATTACK_COMMAND_TYPE, SOUND_TYPE, TEAM_STAT, TRAIT_TYPE } from "../../enums.js";
+import { ACTION_TYPE, ATTACK_TYPE, ATTACK_COMMAND_TYPE, SOUND_TYPE, TEAM_STAT, TRAIT_TYPE, UNIT_STATE } from "../../enums.js";
 import { CombatSystem, CombatResolver, ResolutionSystem } from "../../systems/combat.js";
 import { getAnimationDuration, playAttackEffect } from "../../systems/sprite.js";
 import { DeathActionVTable } from "./death.js";
@@ -177,7 +177,7 @@ AttackAction.prototype.onStart = function(gameContext, data) {
     const target = entityManager.getEntity(targetID);
 
     entity.lookAt(target);
-    entity.setState(BattalionEntity.STATE.FIRE);
+    entity.setState(UNIT_STATE.FIRE);
 
     if(flags & ATTACK_FLAG.COUNTER) {
         //TODO: Special counter anim!
@@ -209,7 +209,7 @@ AttackAction.prototype.onEnd = function(gameContext, data) {
     const { attackerID } = data;
     const entity = entityManager.getEntity(attackerID);
 
-    entity.setState(BattalionEntity.STATE.IDLE);
+    entity.setState(UNIT_STATE.IDLE);
     spriteRegistry.updateEntitySprite(gameContext, entity);
 
     this.duration = 0;
