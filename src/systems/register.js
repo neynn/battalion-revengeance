@@ -28,7 +28,8 @@ const TILE_TAG = {
     CANYON: 1 << 4,
     RAIL: 1 << 5,
     SHORE: 1 << 6,
-    SEA: 1 << 7
+    SEA: 1 << 7,
+    SEA_ELEMENT: 1 << 8
 };
 
 const PATH_VALUES = {
@@ -268,9 +269,9 @@ export const loadTiles = function(gameContext) {
     tileManager.registerTileGroup(TILE_ID.SEA_0, TILE_ID.SEA_47, TILE_TYPE.SEA, TILE_TAG.SEA);
 
     tileManager.registerTileGroup(TILE_ID.SHORE_0, TILE_ID.SHORE_11, TILE_TYPE.SHORE, TILE_TAG.SHORE);
-    tileManager.registerTileGroup(TILE_ID.ISLAND_1, TILE_ID.ISLAND_4, TILE_TYPE.ISLAND);
-    tileManager.registerTileGroup(TILE_ID.SWIRL_1, TILE_ID.SWIRL_4, TILE_TYPE.SWIRL);
-    tileManager.registerTileGroup(TILE_ID.ROCKS_1, TILE_ID.ROCKS_4, TILE_TYPE.ROCKS);
+    tileManager.registerTileGroup(TILE_ID.ISLAND_1, TILE_ID.ISLAND_4, TILE_TYPE.ISLAND, TILE_TAG.SEA_ELEMENT);
+    tileManager.registerTileGroup(TILE_ID.SWIRL_1, TILE_ID.SWIRL_4, TILE_TYPE.SWIRL, TILE_TAG.SEA_ELEMENT);
+    tileManager.registerTileGroup(TILE_ID.ROCKS_1, TILE_ID.ROCKS_4, TILE_TYPE.ROCKS, TILE_TAG.SEA_ELEMENT);
     tileManager.registerTileGroup(TILE_ID.PATH_0, TILE_ID.PATH_15, TILE_TYPE.PATH, TILE_TAG.PATH);
     tileManager.registerTile(TILE_ID.ORE_LEFT, TILE_TYPE.RICH_ORE);
     tileManager.registerTile(TILE_ID.ORE_RIGHT, TILE_TYPE.RICH_ORE);
@@ -300,8 +301,8 @@ export const loadTiles = function(gameContext) {
     tileManager.loadAutotiler(AUTOTILER_TYPE.ROAD, Autotiler.TYPE.MIN_4, TILE_TAG.ROAD);
     tileManager.loadAutotiler(AUTOTILER_TYPE.RAIL, Autotiler.TYPE.MIN_4, TILE_TAG.RAIL);
 
-    tileManager.loadAutotiler(AUTOTILER_TYPE.RIVER, Autotiler.TYPE.MIN_8, TILE_TAG.RIVER | TILE_TAG.SHORE);
-    tileManager.loadAutotiler(AUTOTILER_TYPE.SEA, Autotiler.TYPE.MIN_8, TILE_TAG.SEA | TILE_TAG.SHORE);
+    tileManager.loadAutotiler(AUTOTILER_TYPE.RIVER, Autotiler.TYPE.MIN_8, TILE_TAG.RIVER | TILE_TAG.SHORE | TILE_TAG.SEA_ELEMENT);
+    tileManager.loadAutotiler(AUTOTILER_TYPE.SEA, Autotiler.TYPE.MIN_8, TILE_TAG.SEA | TILE_TAG.SHORE | TILE_TAG.SEA_ELEMENT);
     
     tileManager.loadAutotiler(AUTOTILER_TYPE.CANYON, Autotiler.TYPE.MIN_8, TILE_TAG.CANYON);
 

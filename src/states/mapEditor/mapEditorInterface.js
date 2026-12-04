@@ -271,7 +271,7 @@ MapEditorInterface.prototype.registerBrushSizes = function() {
 }
 
 MapEditorInterface.prototype.drawTileEditor = function(gameContext, display) {
-    const { tileManager, gameWindow } = gameContext;
+    const { tileManager, gameWindow, typeRegistry } = gameContext;
     const { context } = display;
     const container = this.getElement("CONTAINER_TILES");
     const assetBrowser = this.tileSets.getValue();
@@ -305,6 +305,29 @@ MapEditorInterface.prototype.drawTileEditor = function(gameContext, display) {
                 if(tileID !== TileManager.TILE_ID.INVALID) {
                     this.editor.resetBrush();
                     this.editor.setBrush(tileID, `${tileID}`);
+
+                    const logicalID = tileManager.getLogicalID(tileID);
+                    const { zLevel } = typeRegistry.getTileType(logicalID);
+
+                    switch(zLevel) {
+                        case 0: {
+                            this.editor.setTargetLayer(BattalionMap.LAYER.BOTTOM);
+                            break;
+                        }
+                        case 1: {
+                            this.editor.setTargetLayer(BattalionMap.LAYER.MIDDLE);
+                            break;
+                        }
+                        case 2: {
+                            this.editor.setTargetLayer(BattalionMap.LAYER.TOP);
+                            break;
+                        }
+                        default: {
+                            this.editor.setTargetLayer(BattalionMap.LAYER.TOP);
+                            break;
+                        }
+                    }
+
                 } else {
                     this.editor.resetBrush();
                 }
@@ -392,7 +415,11 @@ MapEditorInterface.prototype.drawTileEditor = function(gameContext, display) {
     }
 
     if(eraserFlags & IM_FLAG.CLICKED) {
-        this.editor.toggleEraser();
+        const isErasing = this.editor.toggleEraser();
+
+        if(isErasing) {
+            this.editor.resetLayerStates();
+        }
     }
 
     if(randomFlags & IM_FLAG.CLICKED) {
@@ -419,7 +446,11 @@ MapEditorInterface.prototype.onImmediate = function(gameContext, display) {
     }
 
     if(router.isTriggered(INPUT_TRIGGER.TOGGLE_ERASER)) {
-        this.editor.toggleEraser();
+        const isErasing = this.editor.toggleEraser();
+
+        if(isErasing) {
+            this.editor.resetLayerStates();
+        }
     }
 
     if(router.isTriggered(INPUT_TRIGGER.TOGGLE_INVERSION)) {

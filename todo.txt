@@ -96,4 +96,3 @@ transport -> change jammers
 variation array! This determines, along with the type array what we are seeing!
 
 the editor has a specific selection and a regular selection. regular just has all tiles lined up neatly while specific has categories.
-

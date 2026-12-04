@@ -10,7 +10,8 @@ export const TileType = function(id) {
     this.allowedMines = [];
     this.passability = [];
     this.canExplode = false;
-
+    this.zLevel = 0;
+    
     for(let i = 0; i < MOVEMENT_TYPE._COUNT; i++) {
         this.passability[i] = -1;
     }
@@ -27,11 +28,13 @@ TileType.prototype.load = function(config, DEBUG_NAME) {
         passability = {},
         allowedMines = [],
         canExplode = false,
-        resources = 0
+        resources = 0,
+        zLevel = 0
     } = config;
 
     this.name = name;
     this.desc = desc;
+    this.zLevel = zLevel;
     this.climate = CLIMATE_TYPE[climate] ?? CLIMATE_TYPE.NONE;
     this.resources = Math.floor(resources);
     this.canExplode = canExplode;

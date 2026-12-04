@@ -49,6 +49,8 @@ Brush.prototype.toggleEraser = function() {
         this.recordPrevious();
         this.enableEraser();
     }
+
+    return this.id === TileManager.TILE_ID.EMPTY;
 }
 
 Brush.prototype.enableEraser = function() {

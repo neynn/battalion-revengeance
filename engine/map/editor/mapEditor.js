@@ -79,7 +79,32 @@ MapEditor.prototype.paint = function(gameContext, tileX, tileY) {
                             this.targetMap.setFlag(WorldMap.FLAG.TILE_PLACED_BY_HAND, j, i);
                         }
 
-                        this.updateAutotilers(gameContext, j, i);
+                        this.updateAutotilers(gameContext, tileID, j, i);
+                    }
+                }
+            }
+        }
+    }
+}
+
+MapEditor.prototype.updateAutotilers = function(gameContext, mainID, tileX, tileY) {
+    const { tileManager } = gameContext;
+
+    if(this.targetMap && (this.flags & MapEditor.FLAG.USE_AUTOTILER) !== 0) {
+        const startX = tileX - 1;
+        const startY = tileY - 1;
+        const endX = tileX + 1;
+        const endY = tileY + 1;
+        const isInverted = (this.flags & MapEditor.FLAG.INVERT_AUTOTILER) !== 0;
+
+        for(let i = startY; i <= endY; i++) {
+            for(let j = startX; j <= endX; j++) {
+                if(!this.targetMap.hasFlag(WorldMap.FLAG.TILE_PLACED_BY_HAND, j, i)) {
+                    const tileID = this.targetMap.getTile(this.targetLayer, j, i);
+                    const autotiler = tileManager.getAutotilerFromTile(tileID);
+
+                    if(autotiler) {
+                        this.targetMap.applyAutotiler(tileManager, autotiler, j, i, this.targetLayer, isInverted);
                     }
                 }
             }
@@ -138,31 +163,6 @@ MapEditor.prototype.undo = function(gameContext) {
     }
 }
 
-MapEditor.prototype.updateAutotilers = function(gameContext, tileX, tileY) {
-    const { tileManager } = gameContext;
-
-    if(this.targetMap && (this.flags & MapEditor.FLAG.USE_AUTOTILER) !== 0) {
-        const startX = tileX - 1;
-        const startY = tileY - 1;
-        const endX = tileX + 1;
-        const endY = tileY + 1;
-        const isInverted = (this.flags & MapEditor.FLAG.INVERT_AUTOTILER) !== 0;
-
-        for(let i = startY; i <= endY; i++) {
-            for(let j = startX; j <= endX; j++) {
-                if(!this.targetMap.hasFlag(WorldMap.FLAG.TILE_PLACED_BY_HAND, j, i)) {
-                    const tileID = this.targetMap.getTile(this.targetLayer, j, i);
-                    const autotiler = tileManager.getAutotilerFromTile(tileID);
-
-                    if(autotiler) {
-                        this.targetMap.applyAutotiler(tileManager, autotiler, j, i, this.targetLayer, isInverted);
-                    }
-                }
-            }
-        }
-    }
-}
-
 MapEditor.prototype.useAutotiler = function(tileManager, autotiler, tileX, tileY) {
     if(this.targetMap && (this.flags & MapEditor.FLAG.USE_AUTOTILER) !== 0) {
         const startX = tileX - 1;
@@ -214,6 +214,22 @@ MapEditor.prototype.getLayerAlpha = function(layerID) {
     }
 
     return this.layerAlpha[layerID];
+}
+
+MapEditor.prototype.setTargetLayer = function(layerID) {
+    if(layerID < 0 || layerID >= this.layerCount) {
+        this.resetLayerStates();
+        return;
+    }
+
+    for(let i = 0; i < this.layerCount; i++) {
+        this.layerAlpha[i] = 0.5;
+        this.layerStates[i] = MapEditor.LAYER_STATE.VISIBLE;
+    }
+
+    this.layerStates[layerID] = MapEditor.LAYER_STATE.EDIT;
+    this.layerAlpha[layerID] = 1;
+    this.targetLayer = layerID;
 }
 
 MapEditor.prototype.toggleLayerState = function(layerID) {
@@ -306,7 +322,7 @@ MapEditor.prototype.isErasing = function() {
 }
 
 MapEditor.prototype.toggleEraser = function() {
-    this.brush.toggleEraser();
+    return this.brush.toggleEraser();
 }
 
 MapEditor.prototype.setBrush = function(id, name) {

@@ -11,6 +11,7 @@
     "GRASS": {
         "name": "TILE_NAME_GRASS",
         "desc": "TILE_DESC_GRASS",
+        "zLevel": 0,
         "climate": "TEMPERATE",
         "terrain": ["UNEVEN", "COVER"],
         "allowedMines": ["LAND"],
@@ -25,6 +26,7 @@
     "BOREAL": {
         "name": "TILE_NAME_BOREAL",
         "desc": "TILE_DESC_BOREAL",
+        "zLevel": 0,
         "climate": "BOREAL",
         "terrain": ["UNEVEN"],
         "allowedMines": ["LAND"],
@@ -39,6 +41,7 @@
     "ARCTIC": {
         "name": "TILE_NAME_ARCTIC",
         "desc": "TILE_DESC_ARCTIC",
+        "zLevel": 0,
         "climate": "ARCTIC",
         "terrain": ["UNEVEN"],
         "allowedMines": ["LAND"],
@@ -53,6 +56,7 @@
     "FOREST": {
         "name": "TILE_NAME_FOREST",
         "desc": "TILE_DESC_FOREST",
+        "zLevel": 0,
         "climate": "TEMPERATE",
         "terrain": ["RUGGED", "CAMOUFLAGE"],
         "allowedMines": ["LAND"],
@@ -67,6 +71,7 @@
     "HILL": {
         "name": "TILE_NAME_HILL",
         "desc": "TILE_DESC_HILL",
+        "zLevel": 0,
         "climate": "TEMPERATE",
         "terrain": ["VANTAGE", "RUGGED", "CAMOUFLAGE"],
         "allowedMines": ["LAND"],
@@ -81,6 +86,7 @@
     "MOUNTAIN": {
         "name": "TILE_NAME_MOUNTAIN",
         "desc": "TILE_DESC_MOUNTAIN",
+        "zLevel": 0,
         "climate": "TEMPERATE",
         "terrain": ["PRECIPITOUS", "BUNKER"],
         "passability": {
@@ -92,6 +98,7 @@
     "CANYON": {
         "name": "TILE_NAME_CANYON",
         "desc": "TILE_DESC_CANYON",
+        "zLevel": 0,
         "climate": "TEMPERATE",
         "terrain": ["SHIELDED"],
         "passability": {
@@ -105,12 +112,14 @@
     "VOLCANO": {
         "name": "TILE_NAME_VOLCANO",
         "desc": "TILE_DESC_VOLCANO",
+        "zLevel": 2,
         "climate": "HELLISH",
         "terrain": ["IMPASSABLE"]
     },
     "RICH_ORE": {
         "name": "TILE_NAME_RICH_ORE",
         "desc": "TILE_DESC_RICH_ORE",
+        "zLevel": 1,
         "resources": 500,
         "climate": "NONE",
         "terrain": ["EXTRACTABLE"],
@@ -125,6 +134,7 @@
     "USED_ORE": {
         "name": "TILE_NAME_USED_ORE",
         "desc": "TILE_DESC_USED_ORE",
+        "zLevel": 1,
         "resources": 300,
         "climate": "NONE",
         "terrain": ["EXTRACTABLE"],
@@ -139,6 +149,7 @@
     "DEPLETED_ORE": {
         "name": "TILE_NAME_DEPLETED_ORE",
         "desc": "TILE_DESC_DEPLETED_ORE",
+        "zLevel": 1,
         "climate": "NONE",
         "terrain": [],
         "passability": {
@@ -152,6 +163,7 @@
     "ROAD": {
         "name": "TILE_NAME_ROAD",
         "desc": "TILE_DESC_ROAD",
+        "zLevel": 1,
         "climate": "NONE",
         "terrain": [],
         "canExplode": true,
@@ -167,6 +179,7 @@
     "BRIDGE": {
         "name": "TILE_NAME_BRIDGE",
         "desc": "TILE_DESC_BRIDGE",
+        "zLevel": 2,
         "climate": "NONE",
         "terrain": [],
         "canExplode": true,
@@ -180,6 +193,7 @@
     "RAIL": {
         "name": "TILE_NAME_RAIL",
         "desc": "TILE_DESC_RAIL",
+        "zLevel": 1,
         "climate": "NONE",
         "terrain": [],
         "canExplode": true,
@@ -196,6 +210,7 @@
     "SEA": {
         "name": "TILE_NAME_SEA",
         "desc": "TILE_DESC_SEA",
+        "zLevel": 1,
         "climate": "NONE",
         "terrain": [],
         "passability": {
@@ -206,6 +221,7 @@
     "RIVER": {
         "name": "TILE_NAME_RIVER",
         "desc": "TILE_DESC_RIVER",
+        "zLevel": 1,
         "climate": "NONE",
         "terrain": ["SHALLOW"],
         "passability": {
@@ -217,6 +233,7 @@
     "SHORE": {
         "name": "TILE_NAME_SHORE",
         "desc": "TILE_DESC_SHORE",
+        "zLevel": 1,
         "climate": "NONE", 
         "terrain": ["SHALLOW", "UNEVEN"],
         "allowBargePickup": true,
@@ -229,6 +246,7 @@
     "ISLAND": {
         "name": "TILE_NAME_ISLAND",
         "desc": "TILE_DESC_ISLAND",
+        "zLevel": 1,
         "climate": "TEMPERATE",
         "terrain": ["__REDUCED_MOBILITY", "NAVAL_CAMOUFLAGE"],
         "passability": {
@@ -239,6 +257,7 @@
     "SWIRL": {
         "name": "TILE_NAME_SWIRL",
         "desc": "TILE_DESC_SWIRL",
+        "zLevel": 1,
         "climate": "NONE",
         "terrain": ["TRICKY_WATERS", "COVER"],
         "passability": {
@@ -249,6 +268,7 @@
     "ROCKS": {
         "name": "TILE_NAME_ROCKS",
         "desc": "TILE_DESC_ROCKS",
+        "zLevel": 1,
         "climate": "NONE",
         "terrain": ["GARRISON", "DANGEROUS"],
         "passability": {
@@ -259,6 +279,7 @@
     "WASTELAND": {
         "name": "TILE_NAME_WASTELAND",
         "desc": "TILE_DESC_WASTELAND",
+        "zLevel": 0,
         "climate": "NONE",
         "terrain": ["GARRISON", "DANGEROUS"],
         "passability": {

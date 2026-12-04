@@ -1,5 +1,5 @@
 {
-	"SOMERTIN_C1_M1": { "name": "MISSION_NAME_SOMERTIN_C1_M1", "desc": "MISSION_DESC_SOMERTIN_C1_M1", "playlist": "LAMENTOSO", "scenario": "C1M1" },
+	"SOMERTIN_C1_M1": { "name": "MISSION_NAME_SOMERTIN_C1_M1", "desc": "MISSION_DESC_SOMERTIN_C1_M1", "playlist": "LAMENTOSO", "scenario": "MISSION_1" },
 	"SOMERTIN_C1_M2": { "name": "MISSION_NAME_SOMERTIN_C1_M2", "desc": "MISSION_DESC_SOMERTIN_C1_M2", "playlist": "LAMENTOSO", "scenario": "" },
 	"SOMERTIN_C1_M3": { "name": "MISSION_NAME_SOMERTIN_C1_M3", "desc": "MISSION_DESC_SOMERTIN_C1_M3", "playlist": "LAMENTOSO", "scenario": "" },
 	"SOMERTIN_C1_M4": { "name": "MISSION_NAME_SOMERTIN_C1_M4", "desc": "MISSION_DESC_SOMERTIN_C1_M4", "playlist": "LAMENTOSO", "scenario": "" },

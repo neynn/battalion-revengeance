@@ -8,6 +8,8 @@ import { TextureRegistry } from "../../../engine/resources/texture/textureRegist
 import { BuildingTool } from "./tools/buildingTool.js";
 import { MapEditor } from "../../../engine/map/editor/mapEditor.js";
 import { EDITOR_DEFAULT_TILE_COLUMNS, EDITOR_DEFAULT_TILE_ROWS, EDITOR_MAX_TILE_COLUMNS, EDITOR_MAX_TILE_ROWS } from "../../editor/editor_constants.js";
+import { TileManager } from "../../../engine/tile/tileManager.js";
+import { BattalionMap } from "../../map/battalionMap.js";
 
 /**
  * 
@@ -133,7 +135,29 @@ EditorController.prototype.scrollTool = function(gameContext, direction, gui) {
 EditorController.prototype.useTool = function(gameContext, tileX, tileY) {
     switch(this.currentTab) {
         case EditorController.TAB_TYPE.TILE: {
+            let oldTargetLayer = this.editor.targetLayer;
+
+            //If the eraser is enabled, then get the topmost tile!
+            if(this.editor.brush.id === TileManager.TILE_ID.EMPTY) {
+                let tileFound = false;
+
+                for(const layerId of BattalionMap.SEARCH_ORDER) {
+                    const tileID =  this.editor.targetMap.getTile(layerId, tileX, tileY);
+
+                    if(tileID !== TileManager.TILE_ID.EMPTY && tileID !== TileManager.TILE_ID.INVALID) {
+                        this.editor.setTargetLayer(layerId);
+                        tileFound = true;
+                        break;
+                    } 
+                }
+            }
+
             this.editor.paint(gameContext, tileX, tileY);
+
+            if(oldTargetLayer !== this.editor.targetLayer) {
+                this.editor.setTargetLayer(oldTargetLayer);
+            }
+
             break;
         }
         default: {

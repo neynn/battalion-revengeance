@@ -2,7 +2,7 @@
     "LARGE_HULL": {
         "name": "TRAIT_NAME_LARGE_HULL",
         "desc": "TRAIT_DESC_LARGE_HULL",
-        "icon": "NAVAL_TRANSPORT"
+        "icon": "TRAIT_LARGE_HULL"
     },
     "NOT_SELECTABLE": {
         "name": "TRAIT_NAME_NOT_SELECTABLE",
@@ -288,7 +288,7 @@
     "NAVAL_TRANSPORT": {
         "name": "TRAIT_NAME_NAVAL_TRANSPORT",
         "desc": "TRAIT_DESC_NAVAL_TRANSPORT",
-        "icon": "NAVAL_TRANSPORT",
+        "icon": "TRAIT_LARGE_HULL",
         "note": "This trait is purely cosmetic."
     },
     "AIR_TRANSPORT": {

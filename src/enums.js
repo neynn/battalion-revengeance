@@ -279,9 +279,9 @@ export const ICON_TYPE = {
     HEROIC: 112,
     INDOMITABLE: 113,
     FIXED: 114,
-    //115 is free!
+    __115: 115, //Nothing here!
     MARINES: 116,
-    NAVAL_TRANSPORT: 117, //TODO(neyn): This should be large hull!
+    TRAIT_LARGE_HULL: 117,
     TRAIT_ANNIHILATE_BULLDOZE: 118,
     SEABOUND: 119,
 

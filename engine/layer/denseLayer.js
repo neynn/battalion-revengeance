@@ -1,4 +1,4 @@
-import { copy_layer_buffer_2D, create_layer_buffer, MAX_LAYER_DATA_VALUES, MIN_LAYER_DATA_VALUES } from "./layerData.js";
+import { copy_layer_buffer_2D, create_layer_buffer, LAYER_DATA_TYPE, MAX_LAYER_DATA_VALUES, MIN_LAYER_DATA_VALUES } from "./layerData.js";
 
 export const DenseLayer = function(type, size) {
     this.type = type;
