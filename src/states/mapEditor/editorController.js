@@ -136,7 +136,7 @@ EditorController.prototype.useTool = function(gameContext, tileX, tileY) {
     switch(this.currentTab) {
         case EditorController.TAB_TYPE.TILE: {
             if(this.editor.isErasing()) {
-                this.editor.erase(gameContext, tileX, tileY, BattalionMap.SEARCH_ORDER);
+                this.editor.erase(gameContext, tileX, tileY);
             } else {
                 this.editor.paint(gameContext, tileX, tileY);
             }
