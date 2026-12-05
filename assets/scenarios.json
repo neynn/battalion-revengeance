@@ -194,7 +194,7 @@
             { "x": 3, "y": 5, "direction": "EAST", "type": "FLAK_TANK", "team": "BLUE" },
             { "x": 3, "y": 7, "direction": "EAST", "type": "TURRET", "team": "BLUE" },
 
-            { "x": 7, "y": 2, "direction": "WEST", "type": "ASEKARA_TANK", "team": "GREEN" },
+            { "x": 7, "y": 2, "direction": "WEST", "type": "C_HUNTER_SUPPORT", "team": "GREEN" },
             { "x": 8, "y": 3, "direction": "WEST", "type": "ASEKARA_TANK", "team": "GREEN" },
             { "x": 7, "y": 4, "direction": "WEST", "type": "ASEKARA_TANK", "team": "GREEN" },
             { "x": 7, "y": 5, "direction": "WEST", "type": "ASEKARA_TANK", "team": "GREEN" },

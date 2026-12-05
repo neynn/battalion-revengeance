@@ -1598,7 +1598,36 @@
             "fire_up": "heavy_commando_fire_up"
         }
     },
-    "C_SPARTAN": {},
+    "C_SPARTAN": {
+        "health": 220,
+        "damage": 90,
+        "movementRange": 5,
+        "cost": 250,
+        "weaponType": "MEDIUM",
+        "armorType": "LIGHT",
+        "movementType": "FOOT",
+        "name": "ENTITY_NAME_C_SPARTANS",
+        "desc": "ENTITY_DESC_C_SPARTANS",
+        "traits": ["INDOMITABLE"],
+        "sounds": {
+            "move": "infantry_move",
+            "fire": "guards_fire"
+        },
+        "sprites": {
+            "idle_right": "guards_idle_right",
+            "idle_left": "guards_idle_left",
+            "idle_down": "guards_idle_down",
+            "idle_up": "guards_idle_up",
+            "move_right": "guards_idle_right",
+            "move_left": "guards_idle_left",
+            "move_down": "guards_idle_down",
+            "move_up": "guards_idle_up",
+            "fire_right": "guards_fire_right",
+            "fire_left": "guards_fire_left",
+            "fire_down": "guards_fire_down",
+            "fire_up": "guards_fire_up"
+        }
+    },
     "C_MORTAR_TRUCK": {
         "health": 50,
         "damage": 48,
@@ -1862,7 +1891,32 @@
         }
     },
     "C_ALBATROSS_TRANSPORT": {},
-    "C_INTREPID": {},
+    "C_INTREPID": {
+        "health": 50,
+        "damage": 15,
+        "movementRange": 5,
+        "cost": 200,
+        "movementType": "RUDDER",
+        "weaponType": "LIGHT",
+        "armorType": "LIGHT",
+        "name": "ENTITY_NAME_C_INTREPID",
+        "desc": "ENTITY_DESC_C_INTREPID",
+        "traits": ["CONQUEROR", "SEABOUND"],
+        "sounds": {
+            "move": "rudder_move",
+            "fire": "turret_fire"
+        },
+        "sprites": {
+            "idle_right": "intrepid_idle_right",
+            "idle_left": "intrepid_idle_left",
+            "idle_down": "intrepid_idle_down",
+            "idle_up": "intrepid_idle_up",
+            "fire_right": "intrepid_fire_right",
+            "fire_left": "intrepid_fire_left",
+            "fire_down": "intrepid_fire_down",
+            "fire_up": "intrepid_fire_up"
+        }
+    },
     "C_CORVETTE_FIGHTER": {
         "health": 90,
         "damage": 45,
@@ -1889,8 +1943,60 @@
             "fire_up": "corvette_fighter_fire_up"
         }
     },
-    "C_HUNTER_SUPPORT": {},
-    "C_BATTLECRUISER": {},
+    "C_HUNTER_SUPPORT": {
+        "health": 90,
+        "damage": 17,
+        "movementRange": 5,
+        "cost": 450,
+        "weaponType": "LIGHT",
+        "armorType": "MEDIUM",
+        "movementType": "RUDDER",
+        "name": "ENTITY_NAME_C_HUNTER_SUPPORT",
+        "desc": "ENTITY_DESC_C_HUNTER_SUPPORT",
+        "traits": ["SKYSWEEPER", "DEPTH_CHARGE", "SEABOUND", "FLAK"],
+        "sounds": {
+            "move": "rudder_move",
+            "fire": "hunter_support_fire"
+        },
+        "sprites": {
+            "idle_right": "hunter_support_idle_right",
+            "idle_left": "hunter_support_idle_left",
+            "idle_down": "hunter_support_idle_down",
+            "idle_up": "hunter_support_idle_up",
+            "fire_right": "hunter_support_fire_right",
+            "fire_left": "hunter_support_fire_left",
+            "fire_down": "hunter_support_fire_down",
+            "fire_up": "hunter_support_fire_up"
+        }
+    },
+    "C_BATTLECRUISER": {
+        "health": 140,
+        "damage": 50,
+        "movementRange": 4,
+        "cost": 800,
+        "minRange": 3,
+        "maxRange": 6,
+        "weaponType": "HEAVY",
+        "armorType": "HEAVY",
+        "movementType": "RUDDER",
+        "name": "ENTITY_NAME_C_BATTLECRUISER",
+        "desc": "ENTITY_DESC_C_BATTLECRUISER",
+        "traits": ["COUNTER_BATTERY", "LARGE_HULL"],
+        "sounds": {
+            "move": "rudder_move",
+            "fire": "battleship_fire"
+        },
+        "sprites": {
+            "idle_right": "battle_cruiser_idle_right",
+            "idle_left": "battle_cruiser_idle_left",
+            "idle_down": "battle_cruiser_idle_down",
+            "idle_up": "battle_cruiser_idle_up",
+            "fire_right": "battle_cruiser_fire_right",
+            "fire_left": "battle_cruiser_fire_left",
+            "fire_down": "battle_cruiser_fire_down",
+            "fire_up": "battle_cruiser_fire_up"
+        }
+    },
     "C_LEVIATHAN_BARGE": {
         "health": 60,
         "damage": 0,
@@ -1914,7 +2020,32 @@
             "idle_up": "leviathan_barge_idle_up"
         }
     },
-    "C_U_BOAT": {},
+    "C_U_BOAT": {
+        "health": 25,
+        "damage": 35,
+        "movementRange": 4,
+        "cost": 475,
+        "weaponType": "HEAVY",
+        "armorType": "LIGHT",
+        "movementType": "RUDDER",
+        "name": "ENTITY_NAME_C_U_BOAT",
+        "desc": "ENTITY_DESC_C_U_BOAT",
+        "traits": ["STEALTH", "SUBMERGED", "DEPTH_CHARGE", "SEABOUND"],
+        "sounds": {
+            "move": "rudder_move",
+            "fire": "entwicklung_fire"
+        },
+        "sprites": {
+            "idle_right": "u_boat_idle_right",
+            "idle_left": "u_boat_idle_left",
+            "idle_down": "u_boat_idle_down",
+            "idle_up": "u_boat_idle_up",
+            "fire_right": "u_boat_fire_right",
+            "fire_left": "u_boat_fire_left",
+            "fire_down": "u_boat_fire_down",
+            "fire_up": "u_boat_fire_up"
+        }
+    },
     "C_TURRET": {
         "health": 100,
         "damage": 40,

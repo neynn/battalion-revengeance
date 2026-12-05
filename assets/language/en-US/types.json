@@ -149,7 +149,7 @@
     "ENTITY_NAME_PANZERHENKER": "Panzerhenker",
     "ENTITY_DESC_PANZERHENKER": "It henks panzers.",
 
-    "ENTITY_NAME_SPARTANS": "Spartans",
+    "ENTITY_NAME_SPARTANS": "Spartan",
     "ENTITY_DESC_SPARTANS": "Spartans like to kick ass.",
 
     "ENTITY_NAME_SUICIDE_BOMBER": "Suicide Bomber",
@@ -299,8 +299,8 @@
     "ENTITY_NAME_C_HEAVY_COMMANDO": "Heavy Commando",
     "ENTITY_DESC_C_HEAVY_COMMANDO": "Heavies like to engage tanks and capture properties.",
 
-    "ENTITY_NAME_C_SPARTAN": "",
-    "ENTITY_DESC_C_SPARTAN": "",
+    "ENTITY_NAME_C_SPARTANS": "Spartan",
+    "ENTITY_DESC_C_SPARTANS": "Spartans like to kick ass.",
 
     "ENTITY_NAME_C_MORTAR_TRUCK": "Mortar Truck",
     "ENTITY_DESC_C_MORTAR_TRUCK": "The Mortar Truck is a general purpose cost-effective medium range artillery unit.",
@@ -344,23 +344,23 @@
     "ENTITY_NAME_C_ALBATROSS_TRANSPORT": "",
     "ENTITY_DESC_C_ALBATROSS_TRANSPORT": "",
 
-    "ENTITY_NAME_C_INTREPID": "",
-    "ENTITY_DESC_C_INTREPID": "",
+    "ENTITY_NAME_C_INTREPID": "Intrepid",
+    "ENTITY_DESC_C_INTREPID": "Use the Intrepid to capture sea properties and warfactories along coast lines.",
 
     "ENTITY_NAME_C_CORVETTE_FIGHTER": "Corvette Fighter",
     "ENTITY_DESC_C_CORVETTE_FIGHTER": "The Corvette is the brawler of the seas, capable of engaging most enemy targets effectively.",
 
-    "ENTITY_NAME_C_HUNTER_SUPPORT": "",
-    "ENTITY_DESC_C_HUNTER_SUPPORT": "",
+    "ENTITY_NAME_C_HUNTER_SUPPORT": "Hunter Support",
+    "ENTITY_DESC_C_HUNTER_SUPPORT": "Hunters excel at keeping the oceans clear of enemy aircraft and U-boats.",
 
-    "ENTITY_NAME_C_BATTLECRUISER": "",
-    "ENTITY_DESC_C_BATTLECRUISER": "",
+    "ENTITY_NAME_C_BATTLECRUISER": "Battlecruiser",
+    "ENTITY_DESC_C_BATTLECRUISER": "The massive guns of the Battlecruiser can fire further than all other units.",
 
     "ENTITY_NAME_C_LEVIATHAN_BARGE": "Leviathan Barge",
     "ENTITY_DESC_C_LEVIATHAN_BARGE": "Leviathans transport ground units across the oceans.",
 
-    "ENTITY_NAME_C_U_BOAT": "",
-    "ENTITY_DESC_C_U_BOAT": "",
+    "ENTITY_NAME_C_U_BOAT": "U-Boat",
+    "ENTITY_DESC_C_U_BOAT": "The U-boat's cloak is useful for holding choke points and attacking an entrenched foe.",
 
     "ENTITY_NAME_C_TURRET": "Turret",
     "ENTITY_DESC_C_TURRET": "This immobile defensive unit helps deter both ground, sea and air invasions.",

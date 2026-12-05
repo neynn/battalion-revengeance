@@ -420,7 +420,10 @@ export const CombatSystem = {
     
         //Seabound entities can only attack SEA units.
         if(target.config.category !== ENTITY_CATEGORY.SEA && attacker.hasTrait(TRAIT_TYPE.SEABOUND)) {
-            return false;
+            //Special Hunter Support case: It has Skysweeper AND Seabound, so it CAN attack air units too!
+            if(!(target.config.category === ENTITY_CATEGORY.AIR && attacker.hasTrait(TRAIT_TYPE.SKYSWEEPER))) {
+                return false;
+            }
         }
     
         //Special submarine case. Submarines can only be targeted by DEPTH_CHARGE.
