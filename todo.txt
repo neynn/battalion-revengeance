@@ -78,8 +78,6 @@ Teams dont cache status. If it's an active team it gets recomputed. Only calcula
 Send TeamSnapshot along with EndTurn?
 EndTurn: Capture gets fired.
 
-Add Scavenge Trait
-
 Damage must be part of the unit.
 
 Tiles: Split the texture with the frameData. See TileManager line 178
@@ -97,3 +95,6 @@ variation array! This determines, along with the type array what we are seeing!
 
 the editor has a specific selection and a regular selection. regular just has all tiles lined up neatly while specific has categories.
 pre resolved tile representation
+
+Add SCAVENGE trait config!
+Add MAMMOTH trait config!

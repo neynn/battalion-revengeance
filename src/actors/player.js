@@ -204,7 +204,7 @@ Player.prototype.load = function(gameContext) {
         const entity = mapInspector.getLastEntity(gameContext);
 
         if(entity) {
-            this.addIntent(ProduceVTable.createIntent(entity.id, ENTITY_TYPE.ANNIHILATOR_TANK, DIRECTION.NORTH));
+            this.addIntent(ProduceVTable.createIntent(entity.id, ENTITY_TYPE.C_ANNIHILATOR_TANK, DIRECTION.NORTH));
         }  
     });
 

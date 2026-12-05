@@ -13,7 +13,8 @@ const ATTACK_FLAG = {
     INITIATE: 1 << 0,
     COUNTER: 1 << 1,
     UNCLOAK: 1 << 2,
-    BEWEGUNGSKRIEG: 1 << 3
+    BEWEGUNGSKRIEG: 1 << 3,
+    SCAVENGE: 1 << 4
 };
 
 const createAttackData = function() {
@@ -75,6 +76,10 @@ const executeAttack = function(gameContext, data) {
         if(flags & ATTACK_FLAG.BEWEGUNGSKRIEG) {
             entity.triggerBewegungskrieg();
         }
+
+        if(flags & ATTACK_FLAG.SCAVENGE) {
+            entity.triggerScavenge();
+        }
     }
 
     team.addStatistic(TEAM_STAT.UNITS_KILLED, killedUnits);
@@ -134,6 +139,10 @@ const fillAttackPlan = function(gameContext, executionPlan, actionIntent) {
             if(deadEntities.length !== 0) {
                 if(entity.hasTrait(TRAIT_TYPE.BEWEGUNGSKRIEG)) {
                     flags |= ATTACK_FLAG.BEWEGUNGSKRIEG;
+                }
+
+                if(entity.hasTrait(TRAIT_TYPE.SCAVENGE)) {
+                    flags |= ATTACK_FLAG.SCAVENGE;
                 }
             }
         }

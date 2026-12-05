@@ -203,6 +203,11 @@ const getAttackAmplifier = function(gameContext, attacker, target, flags) {
 
     //If it's not a counter it must be a normal attack.
     if(flags & COMBAT_FLAG.COUNTER) {
+        if(attacker.hasTrait(TRAIT_TYPE.MAMMOTH)) {
+            //Mammoth makes the counter do 10% less damage (*0.9)
+            otherFactor *= TRAIT_CONFIG.MAMMOTH_REDUCTION;
+        }
+
         if(attacker.hasTrait(TRAIT_TYPE.SLUGGER)) {
             healthFactor = 1;
         }

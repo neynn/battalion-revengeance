@@ -109,7 +109,8 @@ export const TRAIT_CONFIG = {
     EXECUTIONER_THRESHOLD: 0.5,
     EXECUTIONER_DAMAGE: 1.5,
     JUDGEMENT_DAMAGE: 10000,
-    STREAMLINED_REDUCTION: 0.5
+    STREAMLINED_REDUCTION: 0.5,
+    MAMMOTH_REDUCTION: 0.0
 };
 
 export const MP_SERVER_BINARY = {
@@ -391,7 +392,7 @@ export const TRAIT_TYPE = {
     EXECUTIONER: 4,
     TANK_POOPER: 5,
     LARGE_HULL: 6,
-    __7: 7, //REMOVED
+    SCAVENGE: 7,
     EXTRACTOR: 8,
     CONQUEROR: 9,
     HIGH_ALTITUDE: 10,
@@ -441,7 +442,7 @@ export const TRAIT_TYPE = {
     STREAMBLAST: 54,
     AIR_TRANSPORT: 55,
     NAVAL_TRANSPORT: 56,
-    __57: 57, //REMOVED
+    MAMMOTH: 57,
     __58: 58, //REMOVED
     __59: 59, //REMOVED
     CRAB: 60,
@@ -661,7 +662,7 @@ export const ENTITY_TYPE = {
     IMPERTERRITUS: 36,
     ROLAND: 37,
     STEALTH_TANK: 38,
-    ANNIHILATOR_TANK: 39,
+    __39: 39, //Annihilator Tank was moved to classic!
     BERTHA_BATTERY: 40,
     BRIMSTONE_BATTERY: 41,
     WARMACHINE: 42,
@@ -673,7 +674,7 @@ export const ENTITY_TYPE = {
     BATTLESHIP: 48,
     SUPER_BATTLESHIP: 49,
     RAPTOR_FIGHTER: 50,
-    VULTURE_DRONE: 51,
+    __51: 51, //Vulture Drone was moved to classic!
     EAGLE_STRIKER: 52,
     BLIMP: 53,
     CONDOR_BOMBER: 54,

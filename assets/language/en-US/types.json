@@ -221,9 +221,6 @@
     "ENTITY_NAME_STEALTH_TANK": "Stealth Tank",
     "ENTITY_DESC_STEALTH_TANK": "",
 
-    "ENTITY_NAME_ANNIHILATOR_TANK": "Annihilator Tank",
-    "ENTITY_DESC_ANNIHILATOR_TANK": "",
-
     "ENTITY_NAME_IMPERTERRITUS": "Imperterritus Tank",
     "ENTITY_DESC_IMPERTERRITUS": "The Imperterritus is as terrifying to face as it is invulnerable to most weapons.",
 
@@ -262,9 +259,6 @@
 
     "ENTITY_NAME_RAPTOR_FIGHTER": "Raptor Fighter",
     "ENTITY_DESC_RAPTOR_FIGHTER": "Fast and furious, specialized in hunting other enemy planes.",
-
-    "ENTITY_NAME_VULTURE_DRONE": "Vulture Drone",
-    "ENTITY_DESC_VULTURE_DRONE": "",
 
     "ENTITY_NAME_EAGLE_STRIKER": "Eagle Striker",
     "ENTITY_DESC_EAGLE_STRIKER": "Made with the specific purpose of trolling land units.",
@@ -344,8 +338,8 @@
     "ENTITY_NAME_C_SPIDER_TANK": "",
     "ENTITY_DESC_C_SPIDER_TANK": "",
 
-    "ENTITY_NAME_C_ANNIHILATOR_TANK": "",
-    "ENTITY_DESC_C_ANNIHILATOR_TANK": "",
+    "ENTITY_NAME_C_ANNIHILATOR_TANK": "Annihilator Tank",
+    "ENTITY_DESC_C_ANNIHILATOR_TANK": "The mammoth Annihilator packs a big punch and knows how to take a beating.",
 
     "ENTITY_NAME_C_LANCER_TANK": "",
     "ENTITY_DESC_C_LANCER_TANK": "",
@@ -359,11 +353,11 @@
     "ENTITY_NAME_C_RAPTOR_FIGHTER": "",
     "ENTITY_DESC_C_RAPTOR_FIGHTER": "",
 
-    "ENTITY_NAME_C_VULTURE_DRONE": "",
-    "ENTITY_DESC_C_VULTURE_DRONE": "",
+    "ENTITY_NAME_C_VULTURE_DRONE": "Vulture Drone",
+    "ENTITY_DESC_C_VULTURE_DRONE": "A specialized scavenger that can move and attack again, if it kills its target.",
 
-    "ENTITY_NAME_C_CONDOR_BOMBER": "",
-    "ENTITY_DESC_C_CONDOR_BOMBER": "",
+    "ENTITY_NAME_C_CONDOR_BOMBER": "Condor Bomber",
+    "ENTITY_DESC_C_CONDOR_BOMBER": "The Condor Bomber is as hardy as it is powerful. It fears only the enemy Raptor.",
 
     "ENTITY_NAME_C_ALBATROSS_TRANSPORT": "",
     "ENTITY_DESC_C_ALBATROSS_TRANSPORT": "",
@@ -371,8 +365,8 @@
     "ENTITY_NAME_C_INTREPID": "",
     "ENTITY_DESC_C_INTREPID": "",
 
-    "ENTITY_NAME_C_CORVETTE_FIGHTER": "",
-    "ENTITY_DESC_C_CORVETTE_FIGHTER": "",
+    "ENTITY_NAME_C_CORVETTE_FIGHTER": "Corvette Fighter",
+    "ENTITY_DESC_C_CORVETTE_FIGHTER": "The Corvette is the brawler of the seas, capable of engaging most enemy targets effectively.",
 
     "ENTITY_NAME_C_HUNTER_SUPPORT": "",
     "ENTITY_DESC_C_HUNTER_SUPPORT": "",

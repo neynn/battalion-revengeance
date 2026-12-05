@@ -1002,32 +1002,6 @@
             "fire_up": "stealth_tank_fire_up"
         }
     },
-    "ANNIHILATOR_TANK": {
-        "health": 140,
-        "damage": 50,
-        "weaponType": "HEAVY",
-        "armorType": "HEAVY",
-        "movementRange": 4,
-        "cost": 400,
-        "movementType": "TRACKED",
-        "name": "ENTITY_NAME_ANNIHILATOR_TANK",
-        "desc": "ENTITY_DESC_ANNIHILATOR_TANK",
-        "traits": [],
-        "sounds": {
-            "move": ["massive_tank_move_1", "massive_tank_move_2", "massive_tank_move_3"],
-            "fire": "imperterritus_fire"
-        },
-        "sprites": {
-            "idle_right": "annihilator_tank_idle_right",
-            "idle_left": "annihilator_tank_idle_left",
-            "idle_down": "annihilator_tank_idle_down",
-            "idle_up": "annihilator_tank_idle_up",
-            "fire_right": "annihilator_tank_fire_right",
-            "fire_left": "annihilator_tank_fire_left",
-            "fire_down": "annihilator_tank_fire_down",
-            "fire_up": "annihilator_tank_fire_up"
-        }
-    },
     "BERTHA_BATTERY": {
         "health": 80,
         "damage": 45,
@@ -1296,27 +1270,6 @@
             "fire_left": "raptor_fighter_fire_left",
             "fire_down": "raptor_fighter_fire_down",
             "fire_up": "raptor_fighter_fire_up"
-        }
-    },
-    "VULTURE_DRONE": {
-        "health": 55,
-        "damage": 30,
-        "weaponType": "MEDIUM",
-        "armorType": "LIGHT",
-        "movementRange": 5,
-        "movementType": "FLIGHT",
-        "name": "ENTITY_NAME_VULTURE_DRONE",
-        "desc": "ENTITY_DESC_VULTURE_DRONE",
-        "traits": ["BEWEGUNGSKRIEG"],
-        "sprites": {
-            "idle_right": "vulture_drone_idle_right",
-            "idle_left": "vulture_drone_idle_left",
-            "idle_down": "vulture_drone_idle_down",
-            "idle_up": "vulture_drone_idle_up",
-            "fire_right": "vulture_drone_fire_right",
-            "fire_left": "vulture_drone_fire_left",
-            "fire_down": "vulture_drone_fire_down",
-            "fire_up": "vulture_drone_fire_up"
         }
     },
     "EAGLE_STRIKER": {
@@ -1740,22 +1693,118 @@
     "C_MORTAR_TRUCK": {},
     "C_JAMMER_TRUCK": {},
     "C_ROCKET_TRUCK": {},
-    
+
     "C_SCORPION_TANK": {},
     "C_FLAK_TANK": {},
     "C_SPIDER_TANK": {},
-    "C_ANNIHILATOR_TANK": {},
+    "C_ANNIHILATOR_TANK": {
+        "health": 140,
+        "damage": 70,
+        "movementRange": 4,
+        "cost": 525,
+        "weaponType": "HEAVY",
+        "armorType": "HEAVY",
+        "movementType": "TRACKED",
+        "name": "ENTITY_NAME_C_ANNIHILATOR_TANK",
+        "desc": "ENTITY_DESC_C_ANNIHILATOR_TANK",
+        "traits": ["MAMMOTH"],
+        "sounds": {
+            "move": ["massive_tank_move_1", "massive_tank_move_2", "massive_tank_move_3"],
+            "fire": "imperterritus_fire"
+        },
+        "sprites": {
+            "idle_right": "annihilator_tank_idle_right",
+            "idle_left": "annihilator_tank_idle_left",
+            "idle_down": "annihilator_tank_idle_down",
+            "idle_up": "annihilator_tank_idle_up",
+            "fire_right": "annihilator_tank_fire_right",
+            "fire_left": "annihilator_tank_fire_left",
+            "fire_down": "annihilator_tank_fire_down",
+            "fire_up": "annihilator_tank_fire_up"
+        }
+    },
     "C_LANCER_TANK": {},
     "C_STEALTH_TANK": {},
     "C_WARMACHINE": {},
 
     "C_RAPTOR_FIGHTER": {},
-    "C_VULTURE_DRONE": {},
-    "C_CONDOR_BOMBER": {},
+    "C_VULTURE_DRONE": {
+        "health": 55,
+        "damage": 30,
+        "movementRange": 5,
+        "cost": 550,
+        "weaponType": "MEDIUM",
+        "armorType": "LIGHT",
+        "movementType": "FLIGHT",
+        "name": "ENTITY_NAME_C_VULTURE_DRONE",
+        "desc": "ENTITY_DESC_C_VULTURE_DRONE",
+        "traits": ["SCAVENGE"],
+        "sprites": {
+            "idle_right": "vulture_drone_idle_right",
+            "idle_left": "vulture_drone_idle_left",
+            "idle_down": "vulture_drone_idle_down",
+            "idle_up": "vulture_drone_idle_up",
+            "fire_right": "vulture_drone_fire_right",
+            "fire_left": "vulture_drone_fire_left",
+            "fire_down": "vulture_drone_fire_down",
+            "fire_up": "vulture_drone_fire_up"
+        }
+    },
+    "C_CONDOR_BOMBER": {
+        "health": 72,
+        "damage": 70,
+        "movementRange": 3,
+        "cost": 600,
+        "movementType": "FLIGHT",
+        "weaponType": "HEAVY",
+        "armorType": "LIGHT",
+        "name": "ENTITY_NAME_C_CONDOR_BOMBER",
+        "desc": "ENTITY_DESC_C_CONDOR_BOMBER",
+        "traits": ["DEPTH_CHARGE", "BLIND_SPOT"],
+        "sounds": {
+            "move": "bomber_move",
+            "fire": "bomber_fire"
+        },
+        "sprites": {
+            "idle_right": "blimp_idle_right",
+            "idle_left": "blimp_idle_left",
+            "idle_down": "blimp_idle_down",
+            "idle_up": "blimp_idle_up",
+            "fire_right": "blimp_fire_right",
+            "fire_left": "blimp_fire_left",
+            "fire_down": "blimp_fire_down",
+            "fire_up": "blimp_fire_up"
+        }
+    },
     "C_ALBATROSS_TRANSPORT": {},
 
     "C_INTREPID": {},
-    "C_CORVETTE_FIGHTER": {},
+    "C_CORVETTE_FIGHTER": {
+        "health": 90,
+        "damage": 45,
+        "movementRange": 5,
+        "cost": 500,
+        "movementType": "RUDDER",
+        "weaponType": "MEDIUM",
+        "armorType": "MEDIUM",
+        "name": "ENTITY_NAME_C_CORVETTE_FIGHTER",
+        "desc": "ENTITY_DESC_C_CORVETTE_FIGHTER",
+        "traits": ["LARGE_HULL", "BLITZ"],
+        "sounds": {
+            "move": "rudder_move",
+            "fire": "turret_fire"
+        },
+        "sprites": {
+            "idle_right": "corvette_fighter_idle_right",
+            "idle_left": "corvette_fighter_idle_left",
+            "idle_down": "corvette_fighter_idle_down",
+            "idle_up": "corvette_fighter_idle_up",
+            "fire_right": "corvette_fighter_fire_right",
+            "fire_left": "corvette_fighter_fire_left",
+            "fire_down": "corvette_fighter_fire_down",
+            "fire_up": "corvette_fighter_fire_up"
+        }
+    },
     "C_HUNTER_SUPPORT": {},
     "C_BATTLECRUISER": {},
     "C_LEVIATHAN_BARGE": {},

@@ -1,4 +1,14 @@
 {
+    "MAMMOTH": {
+        "name": "TRAIT_NAME_MAMMOTH",
+        "desc": "TRAIT_DESC_MAMMOTH",
+        "icon": null
+    },
+    "SCAVENGE": {
+        "name": "TRAIT_NAME_SCAVENGE",
+        "desc": "TRAIT_DESC_SCAVENGE",
+        "icon": null
+    },
     "LARGE_HULL": {
         "name": "TRAIT_NAME_LARGE_HULL",
         "desc": "TRAIT_DESC_LARGE_HULL",
