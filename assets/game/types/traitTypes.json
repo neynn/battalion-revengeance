@@ -1,4 +1,12 @@
 {
+    "FLAK": {
+        "name": "TRAIT_NAME_FLAK",
+        "desc": "TRAIT_DESC_FLAK",
+        "icon": null,
+        "armorDamage": {
+            "LIGHT": 2
+        }
+    },
     "MAMMOTH": {
         "name": "TRAIT_NAME_MAMMOTH",
         "desc": "TRAIT_DESC_MAMMOTH",

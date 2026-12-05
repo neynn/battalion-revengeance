@@ -98,3 +98,4 @@ pre resolved tile representation
 
 Add SCAVENGE trait config!
 Add MAMMOTH trait config!
+Add SPIDER_TANK move sounds!

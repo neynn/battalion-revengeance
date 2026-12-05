@@ -371,27 +371,6 @@
             "fire_up": "heavy_commando_fire_up"
         }
     },
-    "SPIDER_TANK": {
-        "health": 32,
-        "damage": 55,
-        "weaponType": "LIGHT",
-        "armorType": "LIGHT",
-        "movementRange": 4,
-        "movementType": "FOOT",
-        "name": "ENTITY_NAME_SPIDER_TANK",
-        "desc": "ENTITY_DESC_SPIDER_TANK",
-        "traits": ["STUN"],
-        "sprites": {
-            "idle_right": "spider_tank_idle_right",
-            "idle_left": "spider_tank_idle_left",
-            "idle_down": "spider_tank_idle_down",
-            "idle_up": "spider_tank_idle_up",
-            "fire_right": "spider_tank_fire_right",
-            "fire_left": "spider_tank_fire_left",
-            "fire_down": "spider_tank_fire_down",
-            "fire_up": "spider_tank_fire_up"
-        }
-    },
     "SUICIDE_BOMBER": {
         "health": 50,
         "damage": 23,
@@ -492,29 +471,6 @@
             "fire_left": "infantry_truck_fire_left",
             "fire_down": "infantry_truck_fire_down",
             "fire_up": "infantry_truck_fire_up"
-        }
-    },
-    "MORTAR_TRUCK": {
-        "health": 50,
-        "damage": 50,
-        "weaponType": "MEDIUM",
-        "armorType": "LIGHT",
-        "movementRange": 5,
-        "movementType": "WHEELED",
-        "minRange": 2,
-        "maxRange": 3,
-        "name": "ENTITY_NAME_MORTAR_TRUCK",
-        "desc": "ENTITY_DESC_MORTAR_TRUCK",
-        "traits": [],
-        "sprites": {
-            "idle_right": "mortar_truck_idle_right",
-            "idle_left": "mortar_truck_idle_left",
-            "idle_down": "mortar_truck_idle_down",
-            "idle_up": "mortar_truck_idle_up",
-            "fire_right": "mortar_truck_fire_right",
-            "fire_left": "mortar_truck_fire_left",
-            "fire_down": "mortar_truck_fire_down",
-            "fire_up": "mortar_truck_fire_up"
         }
     },
     "ROCKET_TRUCK": {
@@ -1690,13 +1646,89 @@
     "C_HEAVY_COMMANDO": {},
     "C_SPARTAN": {},
 
-    "C_MORTAR_TRUCK": {},
+    "C_MORTAR_TRUCK": {
+        "health": 50,
+        "damage": 48,
+        "movementRange": 5,
+        "cost": 285,
+        "minRange": 2,
+        "maxRange": 3,
+        "weaponType": "MEDIUM",
+        "armorType": "LIGHT",
+        "movementType": "WHEELED",
+        "name": "ENTITY_NAME_C_MORTAR_TRUCK",
+        "desc": "ENTITY_DESC_C_MORTAR_TRUCK",
+        "traits": ["COUNTER_BATTERY"],
+        "sounds": {
+            "move": "truck_move",
+            "fire": "tank_fire"
+        },
+        "sprites": {
+            "idle_right": "mortar_truck_idle_right",
+            "idle_left": "mortar_truck_idle_left",
+            "idle_down": "mortar_truck_idle_down",
+            "idle_up": "mortar_truck_idle_up",
+            "fire_right": "mortar_truck_fire_right",
+            "fire_left": "mortar_truck_fire_left",
+            "fire_down": "mortar_truck_fire_down",
+            "fire_up": "mortar_truck_fire_up"
+        }
+    },
     "C_JAMMER_TRUCK": {},
     "C_ROCKET_TRUCK": {},
 
     "C_SCORPION_TANK": {},
-    "C_FLAK_TANK": {},
-    "C_SPIDER_TANK": {},
+    "C_FLAK_TANK": {
+        "health": 70,
+        "damage": 17,
+        "movementRange": 5,
+        "cost": 240,
+        "weaponType": "LIGHT",
+        "armorType": "MEDIUM",
+        "movementType": "TRACKED",
+        "name": "ENTITY_NAME_C_FLAK_TANK",
+        "desc": "ENTITY_DESC_C_FLAK_TANK",
+        "traits": ["FLAK", "SKYSWEEPER"],
+        "sounds": {
+            "move": "truck_move",
+            "fire": "flak_fire"
+        },
+        "sprites": {
+            "idle_right": "flak_tank_idle_right",
+            "idle_left": "flak_tank_idle_left",
+            "idle_down": "flak_tank_idle_down",
+            "idle_up": "flak_tank_idle_up",
+            "fire_right": "flak_tank_fire_right",
+            "fire_left": "flak_tank_fire_left",
+            "fire_down": "flak_tank_fire_down",
+            "fire_up": "flak_tank_fire_up"
+        }
+    },
+    "C_SPIDER_TANK": {
+        "health": 32,
+        "damage": 55,
+        "movementRange": 4,
+        "cost": 250,
+        "weaponType": "LIGHT",
+        "armorType": "LIGHT",
+        "movementType": "FOOT",
+        "name": "ENTITY_NAME_C_SPIDER_TANK",
+        "desc": "ENTITY_DESC_C_SPIDER_TANK",
+        "traits": ["STUN"],
+        "sounds": {
+            "fire": "infantry_fire"
+        },
+        "sprites": {
+            "idle_right": "spider_tank_idle_right",
+            "idle_left": "spider_tank_idle_left",
+            "idle_down": "spider_tank_idle_down",
+            "idle_up": "spider_tank_idle_up",
+            "fire_right": "spider_tank_fire_right",
+            "fire_left": "spider_tank_fire_left",
+            "fire_down": "spider_tank_fire_down",
+            "fire_up": "spider_tank_fire_up"
+        }
+    },
     "C_ANNIHILATOR_TANK": {
         "health": 140,
         "damage": 70,
@@ -1739,6 +1771,10 @@
         "name": "ENTITY_NAME_C_VULTURE_DRONE",
         "desc": "ENTITY_DESC_C_VULTURE_DRONE",
         "traits": ["SCAVENGE"],
+        "sounds": {
+            "fire": "raptor_fire",
+            "move": "raptor_move"
+        },
         "sprites": {
             "idle_right": "vulture_drone_idle_right",
             "idle_left": "vulture_drone_idle_left",

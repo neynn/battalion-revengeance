@@ -443,7 +443,7 @@ export const TRAIT_TYPE = {
     AIR_TRANSPORT: 55,
     NAVAL_TRANSPORT: 56,
     MAMMOTH: 57,
-    __58: 58, //REMOVED
+    FLAK: 58,
     __59: 59, //REMOVED
     CRAB: 60,
     UNBUILT: 61,
@@ -637,12 +637,12 @@ export const ENTITY_TYPE = {
     SPARTANS: 11,
     STRIKE_COMMANDO: 12,
     HEAVY_COMMANDO: 13,
-    SPIDER_TANK: 14,
+    __14: 14, //Spider Tank was moved to classic!
     SUICIDE_BOMBER: 15,
     PROFESSIONAL_TERRORIST: 16,
     ANTI_TANK: 17,
     INFANTRY_TRUCK: 18,
-    MORTAR_TRUCK: 19,
+    __19: 19, //Mortar Truck was moved to classic!
     ROCKET_TRUCK: 20,
     PULA: 21,
     SUPPLY_TRUCK: 22,

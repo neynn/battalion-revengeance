@@ -158,9 +158,6 @@
     "ENTITY_NAME_HEAVY_COMMANDO": "Heavy Commando",
     "ENTITY_DESC_HEAVY_COMMANDO": "Heavies like to engage tanks and capture properties.",
 
-    "ENTITY_NAME_SPIDER_TANK": "Spider Tank",
-    "ENTITY_DESC_SPIDER_TANK": "The Spider Tank stuns its target to avoid counter attacks.",
-
     "ENTITY_NAME_SUICIDE_BOMBER": "Suicide Bomber",
     "ENTITY_DESC_SUICIDE_BOMBER": "These men literally throw lives away to thwart heavy tanks. Desperate, but efficient.",
     
@@ -169,9 +166,6 @@
 
     "ENTITY_NAME_INFANTRY_TRUCK": "Motorized Infantry",
     "ENTITY_DESC_INFANTRY_TRUCK": "Much faster than normal infantrymen, they are good if you want to occupy a lot of structures quickly.",
-
-    "ENTITY_NAME_MORTAR_TRUCK": "Mortar Truck",
-    "ENTITY_DESC_MORTAR_TRUCK": "",
 
     "ENTITY_NAME_ROCKET_TRUCK": "Rocket Truck",
     "ENTITY_DESC_ROCKET_TRUCK": "",
@@ -320,8 +314,8 @@
     "ENTITY_NAME_C_SPARTAN": "",
     "ENTITY_DESC_C_SPARTAN": "",
 
-    "ENTITY_NAME_C_MORTAR_TRUCK": "",
-    "ENTITY_DESC_C_MORTAR_TRUCK": "",
+    "ENTITY_NAME_C_MORTAR_TRUCK": "Mortar Truck",
+    "ENTITY_DESC_C_MORTAR_TRUCK": "The Mortar Truck is a general purpose cost-effective medium range artillery unit.",
 
     "ENTITY_NAME_C_JAMMER_TRUCK": "",
     "ENTITY_DESC_C_JAMMER_TRUCK": "",
@@ -332,11 +326,11 @@
     "ENTITY_NAME_C_SCORPION_TANK": "",
     "ENTITY_DESC_C_SCORPION_TANK": "",
 
-    "ENTITY_NAME_C_FLAK_TANK": "",
-    "ENTITY_DESC_C_FLAK_TANK": "",
+    "ENTITY_NAME_C_FLAK_TANK": "Flak Tank",
+    "ENTITY_DESC_C_FLAK_TANK": "The Flak Tank's cannon shreds aircraft and lightly armored units to pieces.",
 
-    "ENTITY_NAME_C_SPIDER_TANK": "",
-    "ENTITY_DESC_C_SPIDER_TANK": "",
+    "ENTITY_NAME_C_SPIDER_TANK": "Spider Tank",
+    "ENTITY_DESC_C_SPIDER_TANK": "The Spider Tank stuns its target to avoid counter attacks.",
 
     "ENTITY_NAME_C_ANNIHILATOR_TANK": "Annihilator Tank",
     "ENTITY_DESC_C_ANNIHILATOR_TANK": "The mammoth Annihilator packs a big punch and knows how to take a beating.",
@@ -410,6 +404,9 @@
     "BUILDING_TRAIT_NAME_AIR_PROFICIENCY": "Air Proficiency",
     "BUILDING_TRAIT_DESC_AIR_PROFICIENCY": "Reduces the cost of all air units by 5%.",
 
+    "TRAIT_NAME_FLAK": "Flak",
+    "TRAIT_DESC_FLAK": "Does 2x damage to light armor.",
+
     "TRAIT_NAME_LARGE_HULL": "Large Hull",
     "TRAIT_DESC_LARGE_HULL": "This unit cannot enter shallow waters.",
 
@@ -480,10 +477,10 @@
     "TRAIT_DESC_CONQUEROR": "This unit can capture buildings.",
 
     "TRAIT_NAME_SKYSWEEPER": "Sky Sweeper",
-    "TRAIT_DESC_SKYSWEEPER": "This unit can attack aircraft.",
+    "TRAIT_DESC_SKYSWEEPER": "This unit can engage aircraft.",
 
     "TRAIT_NAME_DEPTH_CHARGE": "Depth Charge",
-    "TRAIT_DESC_DEPTH_CHARGE": "This unit can attack submarines.",
+    "TRAIT_DESC_DEPTH_CHARGE": "This unit can engage submarines.",
 
     "TRAIT_NAME_SONAR": "Sonar",
     "TRAIT_DESC_SONAR": "This unit uncovers submarines.",
