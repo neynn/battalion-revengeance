@@ -184,6 +184,18 @@ const SEA_VALUES = {
     47: TILE_ID.SEA_0 + 26
 };
 
+const registerVariantGroup = function(gameContext, beginId, endId) {
+    const { tileManager } = gameContext;
+
+    for(let i = beginId; i <= endId; i++) {
+        const tileDefinition = tileManager.getDefinition(i);
+
+        for(let j = beginId; j <= endId; j++) {
+            tileDefinition.addPermutation(j);
+        }
+    }
+}
+
 export const loadVisualTiles = function(gameContext) {
     const { tileManager } = gameContext;
 
@@ -322,9 +334,6 @@ export const loadTiles = function(gameContext) {
     tileManager.registerAutotilerGroup(TILE_ID.RAIL_0, TILE_ID.RAIL_15, AUTOTILER_TYPE.RAIL);
     tileManager.registerAutotilerGroup(TILE_ID.BRIDGE_0, TILE_ID.BRIDGE_3, AUTOTILER_TYPE.BRIDGE_VERTICAL);
     tileManager.registerAutotilerGroup(TILE_ID.BRIDGE_4, TILE_ID.BRIDGE_7, AUTOTILER_TYPE.BRIDGE_HORIZONTAL);
-    //tileManager.registerAutotilerGroup(TILE_ID.HIGH_BRIDGE_0, TILE_ID.HIGH_BRIDGE_0, AUTOTILER_TYPE.BRIDGE_VERTICAL);
-    //tileManager.registerAutotilerGroup(TILE_ID.HIGH_BRIDGE_1, TILE_ID.HIGH_BRIDGE_1, AUTOTILER_TYPE.BRIDGE_HORIZONTAL);
-
     //TODO(neyn): Add boreal tiles!
 
     tileManager.loadAutotiler(AUTOTILER_TYPE.PATH, Autotiler.TYPE.MIN_4, TILE_TAG.PATH);
@@ -356,6 +365,27 @@ export const loadTiles = function(gameContext) {
         2: TILE_ID.BRIDGE_6,
         3: TILE_ID.BRIDGE_5
     });
+
+    //VARIANTS
+    registerVariantGroup(gameContext, TILE_ID.ISLAND_1, TILE_ID.ISLAND_4);
+    registerVariantGroup(gameContext, TILE_ID.SWIRL_1, TILE_ID.SWIRL_4);
+    registerVariantGroup(gameContext, TILE_ID.ROCKS_1, TILE_ID.ROCKS_4);
+
+    registerVariantGroup(gameContext, TILE_ID.PLAINS_GROUND_1, TILE_ID.PLAINS_GROUND_8);
+    registerVariantGroup(gameContext, TILE_ID.PLAINS_SHRUB_1, TILE_ID.PLAINS_SHRUB_5);
+    registerVariantGroup(gameContext, TILE_ID.PLAINS_FOREST_1, TILE_ID.PLAINS_FOREST_4);
+    registerVariantGroup(gameContext, TILE_ID.PLAINS_MOUNTAIN_1, TILE_ID.PLAINS_MOUNTAIN_5);
+    registerVariantGroup(gameContext, TILE_ID.PLAINS_HILLS_1, TILE_ID.PLAINS_HILLS_4);
+
+    registerVariantGroup(gameContext, TILE_ID.BOREAL_GROUND_1, TILE_ID.BOREAL_GROUND_8);
+    registerVariantGroup(gameContext, TILE_ID.BOREAL_FOREST_1, TILE_ID.BOREAL_FOREST_4);
+    registerVariantGroup(gameContext, TILE_ID.BOREAL_MOUNTAIN_1, TILE_ID.BOREAL_MOUNTAIN_5);
+    registerVariantGroup(gameContext, TILE_ID.BOREAL_HILLS_1, TILE_ID.BOREAL_HILLS_4);
+
+    registerVariantGroup(gameContext, TILE_ID.ARCTIC_GROUND_1, TILE_ID.ARCTIC_GROUND_8);
+    registerVariantGroup(gameContext, TILE_ID.ARCTIC_FOREST_1, TILE_ID.ARCTIC_FOREST_4);
+    registerVariantGroup(gameContext, TILE_ID.ARCTIC_MOUNTAIN_1, TILE_ID.ARCTIC_MOUNTAIN_5);
+    registerVariantGroup(gameContext, TILE_ID.ARCTIC_HILLS_1, TILE_ID.ARCTIC_HILLS_4);
 }
 
 export const registerActionVTables = function(gameContext) {

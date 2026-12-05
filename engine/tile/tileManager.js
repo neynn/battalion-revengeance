@@ -2,30 +2,41 @@ import { TileAnimation } from "./tileAnimation.js";
 import { Autotiler } from "./autotiler.js";
 import { TextureRegistry } from "../resources/texture/textureRegistry.js";
 import { MAX_TILES } from "../engine_constants.js";
+import { TileDefinition } from "./tileDefinition.js";
 
 const VISUAL_IDENTIFIER = "::";
+const EMPTY_DEFINITION = new TileDefinition(-1);
 
 export const TileManager = function() {
     this.typeTable = new Uint16Array(MAX_TILES);
     this.tagTable = new Uint16Array(MAX_TILES);
     this.visualTable = new Uint16Array(MAX_TILES);
-    this.autotilerTable = new Int16Array(MAX_TILES);
     
     this.visualCount = 1;
     this.visuals = [new TileAnimation(0)];
     this.activeVisuals = [];
     this.animationMap = new Map();
 
-    this.autotilerCount = 0;
     this.autotilers = [];
-    this.autotilerTable.fill(-1);
+    this.definitions = [];
 
+    for(let i = 0; i < MAX_TILES; i++) {
+        this.definitions[i] = new TileDefinition(i);
+    }
 }
 
 TileManager.TILE_ID = {
     EMPTY: 0,
     INVALID: -1
 };
+
+TileManager.prototype.getDefinition = function(tileID) {
+    if(tileID < 0 || tileID >= MAX_TILES) {
+        return EMPTY_DEFINITION;
+    }
+
+    return this.definitions[tileID];
+}
 
 TileManager.prototype.update = function(gameContext) {
     const { timer } = gameContext;
@@ -42,7 +53,7 @@ TileManager.prototype.registerAutotilerGroup = function(beginID, endID, autotile
     }
 
     for(let i = beginID; i <= endID; i++) {
-        this.autotilerTable[i] = autotilerID;
+        this.definitions[i].autotiler = autotilerID;
     }
 }
 
@@ -70,8 +81,6 @@ TileManager.prototype.createAutotilers = function(count) {
     for(let i = 0; i < count; i++) {
         this.autotilers[i] = new Autotiler(i, TileManager.TILE_ID.EMPTY);
     }
-
-    this.autotilerCount = count;
 }
 
 TileManager.prototype.loadAutotiler = function(autotilerID, typeID, tags) {
@@ -353,5 +362,5 @@ TileManager.prototype.getAutotilerFromTile = function(tileID) {
         return null;
     }
 
-    return this.getAutotiler(this.autotilerTable[tileID]);
+    return this.getAutotiler(this.definitions[tileID].autotiler);
 }

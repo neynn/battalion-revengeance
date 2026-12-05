@@ -29,41 +29,16 @@ const createEditContext = function(gameContext, renderer) {
 export const MapEditorState = function() {
     this.mapEditor = new MapEditor();
     this.mapEditor.registerFill(BattalionMap.LAYER.BOTTOM, TILE_ID.GRASS);
-    this.mapEditor.initVariantTable(TILE_ID._COUNT);
 
     this.controller = new EditorController(this.mapEditor);
     this.renderer = new EditRenderer2D(this.controller);
 
     this.interfaceID = -1;
     this.contextID = -1;
-
-    this.initMapEditor();
 }
 
 MapEditorState.prototype = Object.create(State.prototype);
 MapEditorState.prototype.constructor = MapEditorState;
-
-MapEditorState.prototype.initMapEditor = function() {
-    this.mapEditor.registerVariantFamily(TILE_ID.ISLAND_1, TILE_ID.ISLAND_4);
-    this.mapEditor.registerVariantFamily(TILE_ID.SWIRL_1, TILE_ID.SWIRL_4);
-    this.mapEditor.registerVariantFamily(TILE_ID.ROCKS_1, TILE_ID.ROCKS_4);
-
-    this.mapEditor.registerVariantFamily(TILE_ID.PLAINS_GROUND_1, TILE_ID.PLAINS_GROUND_8);
-    this.mapEditor.registerVariantFamily(TILE_ID.PLAINS_SHRUB_1, TILE_ID.PLAINS_SHRUB_5);
-    this.mapEditor.registerVariantFamily(TILE_ID.PLAINS_FOREST_1, TILE_ID.PLAINS_FOREST_4);
-    this.mapEditor.registerVariantFamily(TILE_ID.PLAINS_MOUNTAIN_1, TILE_ID.PLAINS_MOUNTAIN_5);
-    this.mapEditor.registerVariantFamily(TILE_ID.PLAINS_HILLS_1, TILE_ID.PLAINS_HILLS_4);
-
-    this.mapEditor.registerVariantFamily(TILE_ID.BOREAL_GROUND_1, TILE_ID.BOREAL_GROUND_8);
-    this.mapEditor.registerVariantFamily(TILE_ID.BOREAL_FOREST_1, TILE_ID.BOREAL_FOREST_4);
-    this.mapEditor.registerVariantFamily(TILE_ID.BOREAL_MOUNTAIN_1, TILE_ID.BOREAL_MOUNTAIN_5);
-    this.mapEditor.registerVariantFamily(TILE_ID.BOREAL_HILLS_1, TILE_ID.BOREAL_HILLS_4);
-
-    this.mapEditor.registerVariantFamily(TILE_ID.ARCTIC_GROUND_1, TILE_ID.ARCTIC_GROUND_8);
-    this.mapEditor.registerVariantFamily(TILE_ID.ARCTIC_FOREST_1, TILE_ID.ARCTIC_FOREST_4);
-    this.mapEditor.registerVariantFamily(TILE_ID.ARCTIC_MOUNTAIN_1, TILE_ID.ARCTIC_MOUNTAIN_5);
-    this.mapEditor.registerVariantFamily(TILE_ID.ARCTIC_HILLS_1, TILE_ID.ARCTIC_HILLS_4);
-}
 
 MapEditorState.prototype.onEnter = function(gameContext, stateMachine) {
     const { states } = gameContext;

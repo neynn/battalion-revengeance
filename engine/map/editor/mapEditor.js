@@ -28,18 +28,12 @@ export const MapEditor = function() {
     this.layerCount = 0;
     this.layerStates = [];
     this.layerAlpha = [];
-
     this.targetMap = null;
-
-    this.variantFamilies = [];
-    this.variantTable = [];
 
     this.isAutotiling = false;
     this.isInvertingOutOfBounds = false;
     this.isUsingPermutations = false;
 }
-
-MapEditor.INVALID_FAMILY_ID = -1;
 
 MapEditor.LAYER_STATE = {
     VISIBLE: 0,
@@ -92,7 +86,7 @@ MapEditor.prototype.paint = function(gameContext, tileX, tileY) {
                 continue;
             }
 
-            const tileID = this.getBrushTile(id);
+            const tileID = this.getBrushTile(tileManager, id);
 
             if(tileManager.hasVisual(tileID)) {
                 this.targetMap.setTile(tileID, this.targetLayer, j, i);
@@ -143,40 +137,11 @@ MapEditor.prototype.updateAutotilers = function(gameContext, mainId, layerId, ti
     }
 }
 
-MapEditor.prototype.initVariantTable = function(count) {
-    this.variantTable.length = 0;
-
-    for(let i = 0; i < count; i++) {
-        this.variantTable[i] = MapEditor.INVALID_FAMILY_ID;
-    }
-}
-
-MapEditor.prototype.registerVariantFamily = function(begin, end) {
-    if(begin < 0 || end < begin || end >= this.variantTable.length) {
-        return;
-    }
-
-    const familyID = this.variantFamilies.length;
-    const family = [];
-
-    for(let i = begin; i <= end; i++) {
-        this.variantTable[i] = familyID;
-
-        family.push(i);
-    }
-
-    this.variantFamilies[familyID] = family;
-}
-
-MapEditor.prototype.getBrushTile = function(tileID) {
+MapEditor.prototype.getBrushTile = function(tileManager, tileID) {
     if(this.isUsingPermutations) {
-        if(tileID >= 0 && tileID < this.variantTable.length) {
-            const familyID = this.variantTable[tileID];
-
-            if(familyID !== MapEditor.INVALID_FAMILY_ID) {
-                return getRandomElement(this.variantFamilies[this.variantTable[tileID]]);
-            }
-        }
+        const definition = tileManager.getDefinition(tileID);
+        
+        return definition.getRandomVariant();
     }
 
     return tileID;

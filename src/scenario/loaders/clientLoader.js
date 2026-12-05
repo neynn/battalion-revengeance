@@ -138,7 +138,7 @@ ClientScenarioLoader.prototype.createServerMatch = function(gameContext, snapsho
 ClientScenarioLoader.prototype.createSavedMatch = function(gameContext, snapshot, overrides) {
     const { world, dialogueHandler, teamManager, eventRegistry } = gameContext;
     const { entityManager } = world;
-    const { turn, events, data, entities, teams, mines, buildings, flags, climate } = snapshot;
+    const { turn, events, data, entities, teams, mines, buildings, climate } = snapshot;
 
     this.rules |= LOADER_RULE.FIXED_ALLIES;
     this.rules |= LOADER_RULE.LOAD_OBJECTIVES;
@@ -146,7 +146,6 @@ ClientScenarioLoader.prototype.createSavedMatch = function(gameContext, snapshot
     this.rules |= LOADER_RULE.CREATE_EVENT_EFFECTS;
     this.rules |= LOADER_RULE.CREATE_EVENT_SIMULATION;
 
-    this.worldMap.flags = flags;
     this.worldMap.climate = climate;
     this.worldMap.decodeLayers(data);
 
@@ -199,6 +198,8 @@ ClientScenarioLoader.prototype.createDefaultMatch = function(gameContext, overri
     this.rules |= LOADER_RULE.CUSTOM_COLOR;
     this.rules |= LOADER_RULE.CREATE_EVENT_EFFECTS;
     this.rules |= LOADER_RULE.CREATE_EVENT_SIMULATION;
+
+    this.worldMap.shuffleTiles(gameContext);
 
     this.createDefaultTeams(gameContext, overrides);
     this.createActors(gameContext);

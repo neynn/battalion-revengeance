@@ -327,6 +327,21 @@ BattalionMap.prototype.decodeLayers = function(data) {
     this.getLayer(BattalionMap.LAYER.TOP).decode(data, topWidth, ptr + bottomWidth + middleWidth);
 }
 
+BattalionMap.prototype.shuffleTiles = function(gameContext) {
+    const { tileManager } = gameContext;
+
+    for(let i = 0; i < this.height; i++) {
+        for(let j = 0; j < this.width; j++) {
+            for(const layerId of BattalionMap.SEARCH_ORDER) {
+                const tileId = this.getTile(layerId, j, i);
+                const tileDefinition = tileManager.getDefinition(tileId);
+
+                this.setTile(tileDefinition.getRandomVariant(), layerId, j, i);
+            }
+        }
+    }
+}
+
 BattalionMap.prototype.encodeLayers = function() {
     const bottomLayer = this.getLayer(BattalionMap.LAYER.BOTTOM).encode();
     const middleLayer = this.getLayer(BattalionMap.LAYER.MIDDLE).encode();
