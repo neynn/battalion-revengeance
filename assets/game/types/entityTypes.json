@@ -933,31 +933,6 @@
             "fire_up": "imper_fire_up"
         }
     },
-    "STEALTH_TANK": {
-        "health": 70,
-        "damage": 35,
-        "weaponType": "MEDIUM",
-        "armorType": "MEDIUM",
-        "movementRange": 5,
-        "movementType": "TRACKED",
-        "name": "ENTITY_NAME_STEALTH_TANK",
-        "desc": "ENTITY_DESC_STEALTH_TANK",
-        "traits": ["STEALTH"],
-        "sounds": {
-            "move": "tracked_move",
-            "fire": "stealth_tank_fire"
-        },
-        "sprites": {
-            "idle_right": "stealth_tank_idle_right",
-            "idle_left": "stealth_tank_idle_left",
-            "idle_down": "stealth_tank_idle_down",
-            "idle_up": "stealth_tank_idle_up",
-            "fire_right": "stealth_tank_fire_right",
-            "fire_left": "stealth_tank_fire_left",
-            "fire_down": "stealth_tank_fire_down",
-            "fire_up": "stealth_tank_fire_up"
-        }
-    },
     "BERTHA_BATTERY": {
         "health": 80,
         "damage": 45,
@@ -1756,10 +1731,60 @@
         }
     },
     "C_LANCER_TANK": {},
-    "C_STEALTH_TANK": {},
+    "C_STEALTH_TANK": {
+        "health": 40,
+        "damage": 30,
+        "movementRange": 5,
+        "cost": 340,
+        "weaponType": "MEDIUM",
+        "armorType": "MEDIUM",
+        "movementType": "TRACKED",
+        "name": "ENTITY_NAME_C_STEALTH_TANK",
+        "desc": "ENTITY_DESC_C_STEALTH_TANK",
+        "traits": ["STEALTH"],
+        "sounds": {
+            "move": "tracked_move",
+            "fire": "stealth_tank_fire"
+        },
+        "sprites": {
+            "idle_right": "stealth_tank_idle_right",
+            "idle_left": "stealth_tank_idle_left",
+            "idle_down": "stealth_tank_idle_down",
+            "idle_up": "stealth_tank_idle_up",
+            "fire_right": "stealth_tank_fire_right",
+            "fire_left": "stealth_tank_fire_left",
+            "fire_down": "stealth_tank_fire_down",
+            "fire_up": "stealth_tank_fire_up"
+        }
+    },
     "C_WARMACHINE": {},
 
-    "C_RAPTOR_FIGHTER": {},
+    "C_RAPTOR_FIGHTER": {
+        "health": 50,
+        "damage": 25,
+        "movementRange": 7,
+        "cost": 400,
+        "movementType": "FLIGHT",
+        "weaponType": "LIGHT",
+        "armorType": "LIGHT",
+        "name": "ENTITY_NAME_C_RAPTOR_FIGHTER",
+        "desc": "ENTITY_DESC_C_RAPTOR_FIGHTER",
+        "traits": ["SKYSWEEPER", "IRREPARABLE"],
+        "sounds": {
+            "move": "raptor_move",
+            "fire": "raptor_fire"
+        },
+        "sprites": {
+            "idle_right": "raptor_fighter_idle_right",
+            "idle_left": "raptor_fighter_idle_left",
+            "idle_down": "raptor_fighter_idle_down",
+            "idle_up": "raptor_fighter_idle_up",
+            "fire_right": "raptor_fighter_fire_right",
+            "fire_left": "raptor_fighter_fire_left",
+            "fire_down": "raptor_fighter_fire_down",
+            "fire_up": "raptor_fighter_fire_up"
+        }
+    },
     "C_VULTURE_DRONE": {
         "health": 55,
         "damage": 30,
@@ -1843,7 +1868,29 @@
     },
     "C_HUNTER_SUPPORT": {},
     "C_BATTLECRUISER": {},
-    "C_LEVIATHAN_BARGE": {},
+    "C_LEVIATHAN_BARGE": {
+        "health": 60,
+        "damage": 0,
+        "movementRange": 4,
+        "cost": 35,
+        "minRange": 0,
+        "maxRange": 0,
+        "movementType": "RUDDER",
+        "weaponType": "NONE",
+        "armorType": "MEDIUM",
+        "name": "ENTITY_NAME_C_LEVIATHAN_BARGE",
+        "desc": "ENTITY_DESC_C_LEVIATHAN_BARGE",
+        "traits": [],
+        "sounds": {
+            "move": "rudder_move"
+        },
+        "sprites": {
+            "idle_right": "leviathan_barge_idle_right",
+            "idle_left": "leviathan_barge_idle_left",
+            "idle_down": "leviathan_barge_idle_down",
+            "idle_up": "leviathan_barge_idle_up"
+        }
+    },
     "C_U_BOAT": {},
 
     "C_TURRET": {},

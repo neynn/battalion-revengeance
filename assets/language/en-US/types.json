@@ -212,9 +212,6 @@
     "ENTITY_NAME_ENTWICKLUNG_MK2": "Entwicklung MK2",
     "ENTITY_DESC_ENTWICKLUNG_MK2": "Forbidden prototype. This tank deals massive damage but overheats easily.",
 
-    "ENTITY_NAME_STEALTH_TANK": "Stealth Tank",
-    "ENTITY_DESC_STEALTH_TANK": "",
-
     "ENTITY_NAME_IMPERTERRITUS": "Imperterritus Tank",
     "ENTITY_DESC_IMPERTERRITUS": "The Imperterritus is as terrifying to face as it is invulnerable to most weapons.",
 
@@ -338,14 +335,14 @@
     "ENTITY_NAME_C_LANCER_TANK": "",
     "ENTITY_DESC_C_LANCER_TANK": "",
 
-    "ENTITY_NAME_C_STEALTH_TANK": "",
-    "ENTITY_DESC_C_STEALTH_TANK": "",
+    "ENTITY_NAME_C_STEALTH_TANK": "Stealth Tank",
+    "ENTITY_DESC_C_STEALTH_TANK": "Stealth attack bonuses make this a powerful weapon in the hands of a capable general.",
 
     "ENTITY_NAME_C_WARMACHINE": "",
     "ENTITY_DESC_C_WARMACHINE": "",
 
-    "ENTITY_NAME_C_RAPTOR_FIGHTER": "",
-    "ENTITY_DESC_C_RAPTOR_FIGHTER": "",
+    "ENTITY_NAME_C_RAPTOR_FIGHTER": "Raptor Fighter",
+    "ENTITY_DESC_C_RAPTOR_FIGHTER": "Effective at engaging air, sea and ground targets.",
 
     "ENTITY_NAME_C_VULTURE_DRONE": "Vulture Drone",
     "ENTITY_DESC_C_VULTURE_DRONE": "A specialized scavenger that can move and attack again, if it kills its target.",
@@ -368,8 +365,8 @@
     "ENTITY_NAME_C_BATTLECRUISER": "",
     "ENTITY_DESC_C_BATTLECRUISER": "",
 
-    "ENTITY_NAME_C_LEVIATHAN_BARGE": "",
-    "ENTITY_DESC_C_LEVIATHAN_BARGE": "",
+    "ENTITY_NAME_C_LEVIATHAN_BARGE": "Leviathan Barge",
+    "ENTITY_DESC_C_LEVIATHAN_BARGE": "Leviathans transport ground units across the oceans.",
 
     "ENTITY_NAME_C_U_BOAT": "",
     "ENTITY_DESC_C_U_BOAT": "",

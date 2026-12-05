@@ -18,7 +18,8 @@ const getRangeType = function(minRange, maxRange) {
         return RANGE_TYPE.MELEE;
     }
 
-    return RANGE_TYPE.NONE;
+    //Used to be NONE, but 0 range gets treated as melee now!
+    return RANGE_TYPE.MELEE;
 }
 
 export const EntityType = function(id) {

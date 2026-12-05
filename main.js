@@ -14,6 +14,9 @@ const gameTimer = new Timer();
 const gameWindow = new GameWindow();
 const gameContext = new BattalionContext(gameTimer, gameWindow);
 
+window.setFPS = (target) => gameTimer.setTarget(target);
+window.shuffleMap = () => gameContext.world.worldMap?.shuffleTiles(gameContext);
+
 const gameLoop = function(timestamp) {
     gameTimer.beginFrame(timestamp);
 

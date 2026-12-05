@@ -661,7 +661,7 @@ export const ENTITY_TYPE = {
     ENTWICKLUNG_MK2: 35,
     IMPERTERRITUS: 36,
     ROLAND: 37,
-    STEALTH_TANK: 38,
+    __38: 38, //Stealth Tank was moved to classic!
     __39: 39, //Annihilator Tank was moved to classic!
     BERTHA_BATTERY: 40,
     BRIMSTONE_BATTERY: 41,
@@ -1004,10 +1004,9 @@ export const DIRECTION = {
 };
 
 export const RANGE_TYPE = {
-    NONE: 0,
-    MELEE: 1,
-    RANGE: 2,
-    HYBRID: 3
+    MELEE: 0,
+    RANGE: 1,
+    HYBRID: 2
 };
 
 export const PATH_FLAG = {

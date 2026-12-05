@@ -51,7 +51,7 @@
             { "x": 8, "y": 0, "direction": "SOUTH", "type": "AMPAC", "team": "SOMERTIN" },
             { "x": 9, "y": 0, "direction": "SOUTH", "type": "TURRET", "team": "SOMERTIN" },
             { "x": 0, "y": 1, "direction": "SOUTH", "type": "ENTWICKLUNG", "team": "SOMERTIN" },
-            { "x": 1, "y": 1, "stealth": true, "type": "STEALTH_TANK", "team": "SOMERTIN" },
+            { "x": 1, "y": 1, "stealth": true, "type": "C_STEALTH_TANK", "team": "SOMERTIN" },
             { "x": 2, "y": 1, "type": "HEAVY_COMMANDO", "team": "SOMERTIN" },
             { "x": 3, "y": 1, "type": "AYIN", "team": "SOMERTIN" },
             { "x": 4, "y": 1, "type": "GORLITZ_TANK", "team": "SOMERTIN" },
@@ -79,7 +79,7 @@
             { "x": 2, "y": 4, "type": "HEAVY_SNIPER", "team": "SOMERTIN" },
             { "x": 2, "y": 3, "cash": 1000, "type": "WARMACHINE", "team": "SOMERTIN" },
 
-            { "x": 3, "y": 6, "stealth": true, "type": "STEALTH_TANK", "team": "TRANSKAL" },
+            { "x": 3, "y": 6, "stealth": true, "type": "C_STEALTH_TANK", "team": "TRANSKAL" },
             { "x": 3, "y": 7, "type": "C_ANNIHILATOR_TANK", "team": "TRANSKAL" },
             { "x": 5, "y": 4, "direction":"SOUTH", "type": "AKONTIO", "team": "SOMERTIN" },
             { "x": 8, "y": 4, "direction":"SOUTH", "type": "U_BOAT", "team": "SOMERTIN" },
@@ -87,8 +87,8 @@
             { "x": 4, "y": 4, "stealth": true, "direction":"SOUTH", "type": "U_BOAT", "team": "TRANSKAL" },
             { "x": 3, "y": 3, "direction":"SOUTH", "type": "HUNTER_SUPPORT", "team": "SOMERTIN" },
             { "x": 3, "y": 4, "direction":"SOUTH", "type": "SUPER_BATTLESHIP", "team": "SOMERTIN" },
-            { "x": 6, "y": 2, "stealth": true, "type": "STEALTH_TANK", "team": "TRANSKAL" },
-            { "x": 4, "y": 6, "stealth": true, "type": "STEALTH_TANK", "team": "TRANSKAL" },
+            { "x": 6, "y": 2, "stealth": true, "type": "C_STEALTH_TANK", "team": "TRANSKAL" },
+            { "x": 4, "y": 6, "stealth": true, "type": "C_STEALTH_TANK", "team": "TRANSKAL" },
             { "x": 5, "y": 2, "type": "TANK_HUNTER", "team": "TRANSKAL", "direction": "WEST" },
             { "x": 6, "y": 7, "type": "JAMMER_TRUCK", "team": "SOMERTIN", "direction": "WEST" },
             { "x": 6, "y": 8, "type": "ANTI_TANK", "team": "SOMERTIN", "direction": "WEST" },
@@ -99,7 +99,7 @@
             { "x": 3, "y": 9, "type": "EAGLE_STRIKER", "team": "SOMERTIN", "direction": "WEST" },
             { "x": 7, "y": 3, "health": 100, "type": "JAMMER_TRUCK", "team": "TRANSKAL", "direction": "WEST" },
             { "x": 7, "y": 5, "type": "JAMMER_TRUCK", "team": "DRAGOON", "direction": "WEST" },
-            { "x": 8, "y": 5, "stealth": true, "type": "STEALTH_TANK", "team": "DRAGOON" },
+            { "x": 8, "y": 5, "stealth": true, "type": "C_STEALTH_TANK", "team": "DRAGOON" },
             { "x": 8, "y": 6, "type": "DEPOT", "team": "SOMERTIN" },
             { "x": 9, "y": 6, "type": "BLOCKADE", "team": "SOMERTIN" }
         ],
@@ -174,7 +174,7 @@
                 "turn": 2,
                 "requires": ["DESTROY_BRIDGE_DIALOGUE"],
                 "simulation": [
-                    { "type": "SPAWN_ENTITY", "entity": { "x": 2, "y": 9, "type": "STEALTH_TANK", "team": "SOMERTIN" } }
+                    { "type": "SPAWN_ENTITY", "entity": { "x": 2, "y": 9, "type": "C_STEALTH_TANK", "team": "SOMERTIN" } }
                 ],
                 "effects": [
                     { "type": "PLAY_SOUND", "sound": "uncloak" },
@@ -194,7 +194,7 @@
             { "x": 3, "y": 5, "direction": "EAST", "type": "FLAK_TANK", "team": "BLUE" },
             { "x": 3, "y": 7, "direction": "EAST", "type": "TURRET", "team": "BLUE" },
 
-            { "x": 7, "y": 2, "direction": "WEST", "type": "C_CONDOR_BOMBER", "team": "GREEN" },
+            { "x": 7, "y": 2, "direction": "WEST", "type": "C_STEALTH_TANK", "team": "GREEN" },
             { "x": 8, "y": 3, "direction": "WEST", "type": "ASEKARA_TANK", "team": "GREEN" },
             { "x": 7, "y": 4, "direction": "WEST", "type": "ASEKARA_TANK", "team": "GREEN" },
             { "x": 7, "y": 5, "direction": "WEST", "type": "ASEKARA_TANK", "team": "GREEN" },
