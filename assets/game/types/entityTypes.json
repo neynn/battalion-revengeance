@@ -1733,13 +1733,42 @@
             "fire_up": "cockroach_fire_up"
         }
     },
-    "VANILLA_BLOCKADE": {
+    "C_STRIKE_COMMANDO": {},
+    "C_HEAVY_COMMANDO": {},
+    "C_SPARTAN": {},
+
+    "C_MORTAR_TRUCK": {},
+    "C_JAMMER_TRUCK": {},
+    "C_ROCKET_TRUCK": {},
+    
+    "C_SCORPION_TANK": {},
+    "C_FLAK_TANK": {},
+    "C_SPIDER_TANK": {},
+    "C_ANNIHILATOR_TANK": {},
+    "C_LANCER_TANK": {},
+    "C_STEALTH_TANK": {},
+    "C_WARMACHINE": {},
+
+    "C_RAPTOR_FIGHTER": {},
+    "C_VULTURE_DRONE": {},
+    "C_CONDOR_BOMBER": {},
+    "C_ALBATROSS_TRANSPORT": {},
+
+    "C_INTREPID": {},
+    "C_CORVETTE_FIGHTER": {},
+    "C_HUNTER_SUPPORT": {},
+    "C_BATTLECRUISER": {},
+    "C_LEVIATHAN_BARGE": {},
+    "C_U_BOAT": {},
+
+    "C_TURRET": {},
+    "C_BLOCKADE": {
         "health": 70,
         "weaponType": "NONE",
         "armorType": "MEDIUM",
         "movementType": "STATIONARY",
-        "name": "ENTITY_NAME_VANILLA_BLOCKADE",
-        "desc": "ENTITY_DESC_VANILLA_BLOCKADE",
+        "name": "ENTITY_NAME_C_BLOCKADE",
+        "desc": "ENTITY_DESC_C_BLOCKADE",
         "traits": ["FIXED", "IRREPARABLE", "NOT_SELECTABLE"],
         "sprites": {
             "idle_right": "blockade_idle_right",

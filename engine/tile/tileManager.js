@@ -30,6 +30,16 @@ TileManager.TILE_ID = {
     INVALID: -1
 };
 
+TileManager.prototype.registerVariantGroup = function(beginId, endId) {
+    for(let i = beginId; i <= endId; i++) {
+        const tileDefinition = this.getDefinition(i);
+
+        for(let j = beginId; j <= endId; j++) {
+            tileDefinition.addPermutation(j);
+        }
+    }
+}
+
 TileManager.prototype.getDefinition = function(tileID) {
     if(tileID < 0 || tileID >= MAX_TILES) {
         return EMPTY_DEFINITION;
