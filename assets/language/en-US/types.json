@@ -161,9 +161,6 @@
     "ENTITY_NAME_INFANTRY_TRUCK": "Motorized Infantry",
     "ENTITY_DESC_INFANTRY_TRUCK": "Much faster than normal infantrymen, they are good if you want to occupy a lot of structures quickly.",
 
-    "ENTITY_NAME_ROCKET_TRUCK": "Rocket Truck",
-    "ENTITY_DESC_ROCKET_TRUCK": "",
-
     "ENTITY_NAME_SUPPLY_TRUCK": "Supply Truck",
     "ENTITY_DESC_SUPPLY_TRUCK": "As if anyone had a doubt logistics win wars, this little fella is deceptively terrifying in the hands of a competent commander",
 
@@ -308,11 +305,11 @@
     "ENTITY_NAME_C_JAMMER_TRUCK": "Jammer Truck",
     "ENTITY_DESC_C_JAMMER_TRUCK": "The Jammer is effective at neutralizing cloak bonuses and air raids.",
 
-    "ENTITY_NAME_C_ROCKET_TRUCK": "",
-    "ENTITY_DESC_C_ROCKET_TRUCK": "",
+    "ENTITY_NAME_C_ROCKET_TRUCK": "Rocket Truck",
+    "ENTITY_DESC_C_ROCKET_TRUCK": "Specialized long range unit that can fire on enemy aircraft and tanks.",
 
-    "ENTITY_NAME_C_SCORPION_TANK": "",
-    "ENTITY_DESC_C_SCORPION_TANK": "",
+    "ENTITY_NAME_C_SCORPION_TANK": "Scorpion Tank",
+    "ENTITY_DESC_C_SCORPION_TANK": "The versatile Scorpion Tank is the back bone of most armed forces.",
 
     "ENTITY_NAME_C_FLAK_TANK": "Flak Tank",
     "ENTITY_DESC_C_FLAK_TANK": "The Flak Tank's cannon shreds aircraft and lightly armored units to pieces.",
@@ -341,8 +338,8 @@
     "ENTITY_NAME_C_CONDOR_BOMBER": "Condor Bomber",
     "ENTITY_DESC_C_CONDOR_BOMBER": "The Condor Bomber is as hardy as it is powerful. It fears only the enemy Raptor.",
 
-    "ENTITY_NAME_C_ALBATROSS_TRANSPORT": "",
-    "ENTITY_DESC_C_ALBATROSS_TRANSPORT": "",
+    "ENTITY_NAME_C_ALBATROSS_TRANSPORT": "Albatross Transport",
+    "ENTITY_DESC_C_ALBATROSS_TRANSPORT": "The Albatross is the fastest way to move Commandos around the map.",
 
     "ENTITY_NAME_C_INTREPID": "Intrepid",
     "ENTITY_DESC_C_INTREPID": "Use the Intrepid to capture sea properties and warfactories along coast lines.",

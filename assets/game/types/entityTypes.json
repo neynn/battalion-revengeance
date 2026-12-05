@@ -423,29 +423,6 @@
             "fire_up": "infantry_truck_fire_up"
         }
     },
-    "ROCKET_TRUCK": {
-        "health": 40,
-        "damage": 40,
-        "weaponType": "HEAVY",
-        "armorType": "LIGHT",
-        "movementRange": 4,
-        "movementType": "WHEELED",
-        "minRange": 3,
-        "maxRange": 5,
-        "name": "ENTITY_NAME_ROCKET_TRUCK",
-        "desc": "ENTITY_DESC_ROCKET_TRUCK",
-        "traits": ["COUNTER_BATTERY", "SKYSWEEPER", "DEPTH_CHARGE"],
-        "sprites": {
-            "idle_right": "rocket_truck_idle_right",
-            "idle_left": "rocket_truck_idle_left",
-            "idle_down": "rocket_truck_idle_down",
-            "idle_up": "rocket_truck_idle_up",
-            "fire_right": "rocket_truck_fire_right",
-            "fire_left": "rocket_truck_fire_left",
-            "fire_down": "rocket_truck_fire_down",
-            "fire_up": "rocket_truck_fire_up"
-        }
-    },
     "PULA": {
         "health": 60,
         "damage": 20,
@@ -1680,8 +1657,60 @@
             "idle_up": "jammer_truck_idle_up"
         }
     },
-    "C_ROCKET_TRUCK": {},
-    "C_SCORPION_TANK": {},
+    "C_ROCKET_TRUCK": {
+        "health": 40,
+        "damage": 40,
+        "movementRange": 4,
+        "cost": 470,
+        "minRange": 3,
+        "maxRange": 5,
+        "weaponType": "HEAVY",
+        "armorType": "LIGHT",
+        "movementType": "WHEELED",
+        "name": "ENTITY_NAME_C_ROCKET_TRUCK",
+        "desc": "ENTITY_DESC_C_ROCKET_TRUCK",
+        "traits": ["COUNTER_BATTERY", "SKYSWEEPER", "DEPTH_CHARGE"],
+        "sounds": {
+            "move": "truck_move",
+            "fire": "hunter_support_fire"
+        },
+        "sprites": {
+            "idle_right": "rocket_truck_idle_right",
+            "idle_left": "rocket_truck_idle_left",
+            "idle_down": "rocket_truck_idle_down",
+            "idle_up": "rocket_truck_idle_up",
+            "fire_right": "rocket_truck_fire_right",
+            "fire_left": "rocket_truck_fire_left",
+            "fire_down": "rocket_truck_fire_down",
+            "fire_up": "rocket_truck_fire_up"
+        }
+    },
+    "C_SCORPION_TANK": {
+        "health": 70,
+        "damage": 35,
+        "movementRange": 6,
+        "cost": 270,
+        "weaponType": "MEDIUM",
+        "armorType": "MEDIUM",
+        "movementType": "TRACKED",
+        "name": "ENTITY_NAME_C_SCORPION_TANK",
+        "desc": "ENTITY_DESC_C_SCORPION_TANK",
+        "traits": ["BLITZ"],
+        "sounds": {
+            "move": "tracked_move",
+            "fire": "tank_fire"
+        },
+        "sprites": {
+            "idle_right": "scorpion_tank_idle_right",
+            "idle_left": "scorpion_tank_idle_left",
+            "idle_down": "scorpion_tank_idle_down",
+            "idle_up": "scorpion_tank_idle_up",
+            "fire_right": "scorpion_tank_fire_right",
+            "fire_left": "scorpion_tank_fire_left",
+            "fire_down": "scorpion_tank_fire_down",
+            "fire_up": "scorpion_tank_fire_up"
+        }
+    },
     "C_FLAK_TANK": {
         "health": 70,
         "damage": 17,
@@ -1890,7 +1919,25 @@
             "fire_up": "blimp_fire_up"
         }
     },
-    "C_ALBATROSS_TRANSPORT": {},
+    "C_ALBATROSS_TRANSPORT": {
+        "health": 50,
+        "movementRange": 6,
+        "cost": 20,
+        "minRange": 0,
+        "maxRange": 0,
+        "weaponType": "NONE",
+        "armorType": "LIGHT",
+        "movementType": "FLIGHT",
+        "name": "ENTITY_NAME_C_ALBATROSS_TRANSPORT",
+        "desc": "ENTITY_DESC_C_ALBATROSS_TRANSPORT",
+        "traits": [],
+        "sprites": {
+            "idle_right": "albatross_transport_idle_right",
+            "idle_left": "albatross_transport_idle_left",
+            "idle_down": "albatross_transport_idle_down",
+            "idle_up": "albatross_transport_idle_up"
+        }
+    },
     "C_INTREPID": {
         "health": 50,
         "damage": 15,

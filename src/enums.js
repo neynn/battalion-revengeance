@@ -643,7 +643,7 @@ export const ENTITY_TYPE = {
     ANTI_TANK: 17,
     INFANTRY_TRUCK: 18,
     __19: 19, //Mortar Truck was moved to classic!
-    ROCKET_TRUCK: 20,
+    __20: 20, //Rocket Truck was moved to classic!
     PULA: 21,
     SUPPLY_TRUCK: 22,
     __23: 23, //Jammer Truck was moved to classic!
