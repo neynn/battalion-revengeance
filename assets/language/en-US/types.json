@@ -152,12 +152,6 @@
     "ENTITY_NAME_SPARTANS": "Spartans",
     "ENTITY_DESC_SPARTANS": "Spartans like to kick ass.",
 
-    "ENTITY_NAME_STRIKE_COMMANDO": "Strike Commando",
-    "ENTITY_DESC_STRIKE_COMMANDO": "Enemy Commandos and Trucks fear the property-capturing Strike Commando.",
-
-    "ENTITY_NAME_HEAVY_COMMANDO": "Heavy Commando",
-    "ENTITY_DESC_HEAVY_COMMANDO": "Heavies like to engage tanks and capture properties.",
-
     "ENTITY_NAME_SUICIDE_BOMBER": "Suicide Bomber",
     "ENTITY_DESC_SUICIDE_BOMBER": "These men literally throw lives away to thwart heavy tanks. Desperate, but efficient.",
     
@@ -172,9 +166,6 @@
 
     "ENTITY_NAME_SUPPLY_TRUCK": "Supply Truck",
     "ENTITY_DESC_SUPPLY_TRUCK": "As if anyone had a doubt logistics win wars, this little fella is deceptively terrifying in the hands of a competent commander",
-
-    "ENTITY_NAME_JAMMER_TRUCK": "Jammer Truck",
-    "ENTITY_DESC_JAMMER_TRUCK": "",
 
     "ENTITY_NAME_ASEKARA_TANK": "Asekara Tank",
     "ENTITY_DESC_ASEKARA_TANK": "Standardized, easy to produce and easy to deploy, the Asekara Tank is the most cost-effective armored vehicle.",
@@ -302,11 +293,11 @@
     "ENTITY_NAME_MEME_BUREAUCRAT": "Bureaucrat",
     "ENTITY_DESC_MEME_BUREAUCRAT": "This specimen of fucking idiot shithead subhuman animal bitch goes to work at 10:00AM, scratches his ass until 12:00AM then leaves at 14:00AM. He will send you on an endless chase for approvals, signatures and requests, all the while acting so superior. Wtf is wrong with you, you dumb bitch? Don't you realize you can easily be replaced by a monkey with a typewritter? I yearn for the day when you are replaced by robots, and if that day does not come then all of humanity must join together and genocide all bureaucrats.",
 
-    "ENTITY_NAME_C_STRIKE_COMMANDO": "",
-    "ENTITY_DESC_C_STRIKE_COMMANDO": "",
+    "ENTITY_NAME_C_STRIKE_COMMANDO": "Strike Commando",
+    "ENTITY_DESC_C_STRIKE_COMMANDO": "Enemy Commandos and Trucks fear the property-capturing Strike Commando.",
 
-    "ENTITY_NAME_C_HEAVY_COMMANDO": "",
-    "ENTITY_DESC_C_HEAVY_COMMANDO": "",
+    "ENTITY_NAME_C_HEAVY_COMMANDO": "Heavy Commando",
+    "ENTITY_DESC_C_HEAVY_COMMANDO": "Heavies like to engage tanks and capture properties.",
 
     "ENTITY_NAME_C_SPARTAN": "",
     "ENTITY_DESC_C_SPARTAN": "",
@@ -314,8 +305,8 @@
     "ENTITY_NAME_C_MORTAR_TRUCK": "Mortar Truck",
     "ENTITY_DESC_C_MORTAR_TRUCK": "The Mortar Truck is a general purpose cost-effective medium range artillery unit.",
 
-    "ENTITY_NAME_C_JAMMER_TRUCK": "",
-    "ENTITY_DESC_C_JAMMER_TRUCK": "",
+    "ENTITY_NAME_C_JAMMER_TRUCK": "Jammer Truck",
+    "ENTITY_DESC_C_JAMMER_TRUCK": "The Jammer is effective at neutralizing cloak bonuses and air raids.",
 
     "ENTITY_NAME_C_ROCKET_TRUCK": "",
     "ENTITY_DESC_C_ROCKET_TRUCK": "",
@@ -332,8 +323,8 @@
     "ENTITY_NAME_C_ANNIHILATOR_TANK": "Annihilator Tank",
     "ENTITY_DESC_C_ANNIHILATOR_TANK": "The mammoth Annihilator packs a big punch and knows how to take a beating.",
 
-    "ENTITY_NAME_C_LANCER_TANK": "",
-    "ENTITY_DESC_C_LANCER_TANK": "",
+    "ENTITY_NAME_C_LANCER_TANK": "Lancer Tank",
+    "ENTITY_DESC_C_LANCER_TANK": "Lancer attacks will hit an enemy unit behind the one you targetted.",
 
     "ENTITY_NAME_C_STEALTH_TANK": "Stealth Tank",
     "ENTITY_DESC_C_STEALTH_TANK": "Stealth attack bonuses make this a powerful weapon in the hands of a capable general.",
@@ -371,8 +362,8 @@
     "ENTITY_NAME_C_U_BOAT": "",
     "ENTITY_DESC_C_U_BOAT": "",
 
-    "ENTITY_NAME_C_TURRET": "",
-    "ENTITY_DESC_C_TURRET": "",
+    "ENTITY_NAME_C_TURRET": "Turret",
+    "ENTITY_DESC_C_TURRET": "This immobile defensive unit helps deter both ground, sea and air invasions.",
 
     "ENTITY_NAME_C_BLOCKADE": "Blockade",
     "ENTITY_DESC_C_BLOCKADE": "Blockades get in the way of stuff.",

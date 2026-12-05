@@ -635,8 +635,8 @@ export const ENTITY_TYPE = {
     PALADIN: 9,
     PANZERHENKER: 10,
     SPARTANS: 11,
-    STRIKE_COMMANDO: 12,
-    HEAVY_COMMANDO: 13,
+    __12: 12, //Strike Commando was moved to classic!
+    __13: 13, //Heavy Commando was moved to classic!
     __14: 14, //Spider Tank was moved to classic!
     SUICIDE_BOMBER: 15,
     PROFESSIONAL_TERRORIST: 16,
@@ -646,7 +646,7 @@ export const ENTITY_TYPE = {
     ROCKET_TRUCK: 20,
     PULA: 21,
     SUPPLY_TRUCK: 22,
-    JAMMER_TRUCK: 23,
+    __23: 23, //Jammer Truck was moved to classic!
     ASEKARA_TANK: 24,
     CRAB_TANK: 25,
     COCKROACH: 26,

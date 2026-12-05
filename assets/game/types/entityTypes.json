@@ -321,56 +321,6 @@
             "fire_up": "guards_fire_up"
         }
     },
-    "STRIKE_COMMANDO": {
-        "health": 40,
-        "damage": 28,
-        "weaponType": "LIGHT",
-        "armorType": "LIGHT",
-        "movementRange": 3,
-        "movementType": "FOOT",
-        "name": "ENTITY_NAME_STRIKE_COMMANDO",
-        "desc": "ENTITY_DESC_STRIKE_COMMANDO",
-        "traits": ["CONQUEROR", "TRACKING"],
-        "sounds": {
-            "move": "infantry_move",
-            "fire": "infantry_fire"
-        },
-        "sprites": {
-            "idle_right": "strike_commando_idle_right",
-            "idle_left": "strike_commando_idle_left",
-            "idle_down": "strike_commando_idle_down",
-            "idle_up": "strike_commando_idle_up",
-            "fire_right": "strike_commando_fire_right",
-            "fire_left": "strike_commando_fire_left",
-            "fire_down": "strike_commando_fire_down",
-            "fire_up": "strike_commando_fire_up"
-        }
-    },
-    "HEAVY_COMMANDO": {
-        "health": 40,
-        "damage": 30,
-        "weaponType": "HEAVY",
-        "armorType": "LIGHT",
-        "movementRange": 30,
-        "movementType": "FOOT",
-        "sounds": {
-            "move": null,
-            "fire": null
-        },
-        "name": "ENTITY_NAME_HEAVY_COMMANDO",
-        "desc": "ENTITY_DESC_HEAVY_COMMANDO",
-        "traits": ["CONQUEROR", "TRACKING"],
-        "sprites": {
-            "idle_right": "heavy_commando_idle_right",
-            "idle_left": "heavy_commando_idle_left",
-            "idle_down": "heavy_commando_idle_down",
-            "idle_up": "heavy_commando_idle_up",
-            "fire_right": "heavy_commando_fire_right",
-            "fire_left": "heavy_commando_fire_left",
-            "fire_down": "heavy_commando_fire_down",
-            "fire_up": "heavy_commando_fire_up"
-        }
-    },
     "SUICIDE_BOMBER": {
         "health": 50,
         "damage": 23,
@@ -548,27 +498,6 @@
             "idle_left": "supply_truck_idle_left",
             "idle_down": "supply_truck_idle_down",
             "idle_up": "supply_truck_idle_up"
-        }
-    },
-    "JAMMER_TRUCK": {
-        "health": 50,
-        "damage": 0,
-        "jammerRange": 2,
-        "weaponType": "NONE",
-        "armorType": "LIGHT",
-        "movementRange": 5,
-        "movementType": "WHEELED",
-        "name": "ENTITY_NAME_JAMMER_TRUCK",
-        "desc": "ENTITY_DESC_JAMMER_TRUCK",
-        "traits": ["JAMMER", "RADAR"],
-        "sounds": {
-            "move": "truck_move"
-        },
-        "sprites": {
-            "idle_right": "jammer_truck_idle_right",
-            "idle_left": "jammer_truck_idle_left",
-            "idle_down": "jammer_truck_idle_down",
-            "idle_up": "jammer_truck_idle_up"
         }
     },
     "ASEKARA_TANK": {
@@ -1617,10 +1546,59 @@
             "fire_up": "cockroach_fire_up"
         }
     },
-    "C_STRIKE_COMMANDO": {},
-    "C_HEAVY_COMMANDO": {},
+    "C_STRIKE_COMMANDO": {
+        "health": 40,
+        "damage": 28,
+        "movementRange": 3,
+        "cost": 75,
+        "weaponType": "LIGHT",
+        "armorType": "LIGHT",
+        "movementType": "FOOT",
+        "name": "ENTITY_NAME_C_STRIKE_COMMANDO",
+        "desc": "ENTITY_DESC_C_STRIKE_COMMANDO",
+        "traits": ["CONQUEROR", "TRACKING"],
+        "sounds": {
+            "move": "infantry_move",
+            "fire": "infantry_fire"
+        },
+        "sprites": {
+            "idle_right": "strike_commando_idle_right",
+            "idle_left": "strike_commando_idle_left",
+            "idle_down": "strike_commando_idle_down",
+            "idle_up": "strike_commando_idle_up",
+            "fire_right": "strike_commando_fire_right",
+            "fire_left": "strike_commando_fire_left",
+            "fire_down": "strike_commando_fire_down",
+            "fire_up": "strike_commando_fire_up"
+        }
+    },
+    "C_HEAVY_COMMANDO": {
+        "health": 40,
+        "damage": 35,
+        "movementRange": 3,
+        "cost": 100,
+        "weaponType": "HEAVY",
+        "armorType": "LIGHT",
+        "movementType": "FOOT",
+        "sounds": {
+            "move": "infantry_move",
+            "fire": "infantry_fire"
+        },
+        "name": "ENTITY_NAME_C_HEAVY_COMMANDO",
+        "desc": "ENTITY_DESC_C_HEAVY_COMMANDO",
+        "traits": ["CONQUEROR", "TRACKING"],
+        "sprites": {
+            "idle_right": "heavy_commando_idle_right",
+            "idle_left": "heavy_commando_idle_left",
+            "idle_down": "heavy_commando_idle_down",
+            "idle_up": "heavy_commando_idle_up",
+            "fire_right": "heavy_commando_fire_right",
+            "fire_left": "heavy_commando_fire_left",
+            "fire_down": "heavy_commando_fire_down",
+            "fire_up": "heavy_commando_fire_up"
+        }
+    },
     "C_SPARTAN": {},
-
     "C_MORTAR_TRUCK": {
         "health": 50,
         "damage": 48,
@@ -1649,9 +1627,31 @@
             "fire_up": "mortar_truck_fire_up"
         }
     },
-    "C_JAMMER_TRUCK": {},
+    "C_JAMMER_TRUCK": {
+        "health": 50,
+        "damage": 0,
+        "movementRange": 5,
+        "cost": 300,
+        "jammerRange": 2,
+        "minRange": 0,
+        "maxRange": 0,
+        "weaponType": "NONE",
+        "armorType": "LIGHT",
+        "movementType": "WHEELED",
+        "name": "ENTITY_NAME_C_JAMMER_TRUCK",
+        "desc": "ENTITY_DESC_C_JAMMER_TRUCK",
+        "traits": ["RADAR", "JAMMER"],
+        "sounds": {
+            "move": "truck_move"
+        },
+        "sprites": {
+            "idle_right": "jammer_truck_idle_right",
+            "idle_left": "jammer_truck_idle_left",
+            "idle_down": "jammer_truck_idle_down",
+            "idle_up": "jammer_truck_idle_up"
+        }
+    },
     "C_ROCKET_TRUCK": {},
-
     "C_SCORPION_TANK": {},
     "C_FLAK_TANK": {
         "health": 70,
@@ -1730,7 +1730,32 @@
             "fire_up": "annihilator_tank_fire_up"
         }
     },
-    "C_LANCER_TANK": {},
+    "C_LANCER_TANK": {
+        "health": 70,
+        "damage": 35,
+        "movementRange": 6,
+        "cost": 270,
+        "weaponType": "MEDIUM",
+        "armorType": "MEDIUM",
+        "movementType": "TRACKED",
+        "name": "ENTITY_NAME_C_LANCER_TANK",
+        "desc": "ENTITY_DESC_C_LANCER_TANK",
+        "traits": ["SHRAPNEL"],
+        "sounds": {
+            "move": "tracked_move",
+            "fire": "tank_fire"
+        },
+        "sprites": {
+            "idle_right": "lancer_tank_idle_right",
+            "idle_left": "lancer_tank_idle_left",
+            "idle_down": "lancer_tank_idle_down",
+            "idle_up": "lancer_tank_idle_up",
+            "fire_right": "lancer_tank_fire_right",
+            "fire_left": "lancer_tank_fire_left",
+            "fire_down": "lancer_tank_fire_down",
+            "fire_up": "lancer_tank_fire_up"
+        }
+    },
     "C_STEALTH_TANK": {
         "health": 40,
         "damage": 30,
@@ -1758,7 +1783,6 @@
         }
     },
     "C_WARMACHINE": {},
-
     "C_RAPTOR_FIGHTER": {
         "health": 50,
         "damage": 25,
@@ -1838,7 +1862,6 @@
         }
     },
     "C_ALBATROSS_TRANSPORT": {},
-
     "C_INTREPID": {},
     "C_CORVETTE_FIGHTER": {
         "health": 90,
@@ -1892,16 +1915,45 @@
         }
     },
     "C_U_BOAT": {},
-
-    "C_TURRET": {},
+    "C_TURRET": {
+        "health": 100,
+        "damage": 40,
+        "movementRange": 0,
+        "cost": 100,
+        "minRange": 2,
+        "maxRange": 5,
+        "weaponType": "MEDIUM",
+        "armorType": "HEAVY",
+        "movementType": "STATIONARY",
+        "name": "ENTITY_NAME_C_TURRET",
+        "desc": "ENTITY_DESC_C_TURRET",
+        "traits": ["REPAIR", "SKYSWEEPER", "FIXED"],
+        "sounds": {
+            "move": "turret_move",
+            "fire": "turret_fire"
+        },
+        "sprites": {
+            "idle_right": "turret_idle_right",
+            "idle_left": "turret_idle_left",
+            "idle_down": "turret_idle_down",
+            "idle_up": "turret_idle_up",
+            "fire_right": "turret_fire_right",
+            "fire_left": "turret_fire_left",
+            "fire_down": "turret_fire_down",
+            "fire_up": "turret_fire_up"
+        }
+    },
     "C_BLOCKADE": {
         "health": 70,
+        "cost": 40,
+        "minRange": 0,
+        "maxRange": 0,
         "weaponType": "NONE",
         "armorType": "MEDIUM",
         "movementType": "STATIONARY",
         "name": "ENTITY_NAME_C_BLOCKADE",
         "desc": "ENTITY_DESC_C_BLOCKADE",
-        "traits": ["FIXED", "IRREPARABLE", "NOT_SELECTABLE"],
+        "traits": ["IRREPARABLE", "FIXED", "NOT_SELECTABLE"],
         "sprites": {
             "idle_right": "blockade_idle_right",
             "idle_left": "blockade_idle_left",
