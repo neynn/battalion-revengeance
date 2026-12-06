@@ -41,7 +41,6 @@ export const BattalionEntity = function(id, config) {
     this.transportID = ENTITY_TYPE._INVALID;
     this.turns = 0;
     this.cash = 0;
-    this.opacity = 1;
     this.shop = SHOP_TYPE.NONE;
     
     this.doneMoves = 0;
@@ -50,9 +49,10 @@ export const BattalionEntity = function(id, config) {
     this.allowedActions = UNIT_MAX_ACTIONS_PER_TURN;
     this.bonusMoves = 0;
     this.bonusActions = 0;
-
+    
     //Not persistent state.
     this.lastAttacker = EntityManager.INVALID_ID;
+    this.opacity = 1;
 }
 
 BattalionEntity.RENDER_FLAG = {

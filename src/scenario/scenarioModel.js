@@ -31,6 +31,7 @@ export const ScenarioModel = function(id) {
     this.mapWidth = 0;
     this.mapHeight = 0;
     this.mapData = [];
+    this.doShuffle = true;
 }
 
 ScenarioModel.INVALID_CUSTOM_ID = -1;

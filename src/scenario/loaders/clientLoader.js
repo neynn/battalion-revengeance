@@ -199,7 +199,9 @@ ClientScenarioLoader.prototype.createDefaultMatch = function(gameContext, overri
     this.rules |= LOADER_RULE.CREATE_EVENT_EFFECTS;
     this.rules |= LOADER_RULE.CREATE_EVENT_SIMULATION;
 
-    this.worldMap.shuffleTiles(gameContext);
+    if(this.scenario.doShuffle) {
+        this.worldMap.shuffleTiles(gameContext);
+    }
 
     this.createDefaultTeams(gameContext, overrides);
     this.createActors(gameContext);

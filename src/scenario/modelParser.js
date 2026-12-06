@@ -174,7 +174,9 @@ ScenarioModelParser.prototype.parseModelFromJSON = function(gameContext, model, 
     const version = json["version"] ?? 0;
     const scriptID = json["script_id"] ?? {};
     const order = json["order"] ?? [];
+    const doShuffle = json["doShuffle"] ?? true;
 
+    model.doShuffle = doShuffle;
     model.mapWidth = width;
     model.mapHeight = height;
     model.mapData = data;

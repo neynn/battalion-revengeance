@@ -184,18 +184,6 @@ const SEA_VALUES = {
     47: TILE_ID.SEA_0 + 26
 };
 
-const registerVariantGroup = function(gameContext, beginId, endId) {
-    const { tileManager } = gameContext;
-
-    for(let i = beginId; i <= endId; i++) {
-        const tileDefinition = tileManager.getDefinition(i);
-
-        for(let j = beginId; j <= endId; j++) {
-            tileDefinition.addPermutation(j);
-        }
-    }
-}
-
 export const loadVisualTiles = function(gameContext) {
     const { tileManager } = gameContext;
 
