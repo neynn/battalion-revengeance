@@ -1,12 +1,12 @@
 import { ClientGameContext } from "../engine/clientGameContext.js";
-import { LANGUAGE, LAYER_TYPE, TILE_ID, TILE_TYPE } from "./enums.js";
+import { LANGUAGE, LAYER_TYPE, SPRITE_LAYER_TYPE } from "./enums.js";
 import { MainMenuState } from "./states/mainMenu/mainMenu.js";
 import { MapEditorState } from "./states/mapEditor/mapEditorState.js";
 import { StoryState } from "./states/story/story.js";
 import { TeamManager } from "./team/teamManager.js";
 import { TypeRegistry } from "./type/typeRegistry.js";
 import { ArenaState } from "./states/arena/arena.js";
-import { loadTiles, loadVisualTiles, registerActionVTables, registerClientActions } from "./systems/register.js";
+import { createTileShapes, registerActionVTables, registerClientActions } from "./systems/register.js";
 import { UIData } from "./ui/uiData.js";
 import { MissionManager } from "./mission/missionManager.js";
 import { ScenarioRegistry } from "./scenario/scenarioRegistry.js";
@@ -45,13 +45,12 @@ BattalionContext.prototype = Object.create(ClientGameContext.prototype);
 BattalionContext.prototype.constructor = BattalionContext;
 
 BattalionContext.prototype.init = function(resources) {
-    loadTiles(this);
     this.textureRegistry.createTextures(resources.spriteTextures);
     this.textureRegistry.createTextures(resources.gui);
     this.textureRegistry.createTextures(resources.tileTextures);
     this.tileManager.createTileAnimations(this.textureRegistry, resources.tiles);
-    this.tileManager.enableAllVisuals();
-    loadVisualTiles(this);
+    this.tileManager.enableAllAnimations();
+    createTileShapes(this);
 
     this.spriteManager.load(resources.sprites);
     this.uiManager.load(resources.layouts);
@@ -62,7 +61,7 @@ BattalionContext.prototype.init = function(resources) {
     this.client.router.load(resources.keybinds);
     this.textRegistry.load(resources.languages);
     this.missionManager.load(resources);
-    this.spriteManager.initLayers(LAYER_TYPE._COUNT);
+    this.spriteManager.initLayers(SPRITE_LAYER_TYPE._COUNT);
     this.typeRegistry.load(resources);
     this.scenarioRegistry.load(this, resources.scenarioTypes);
     this.uiData.load();

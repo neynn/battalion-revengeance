@@ -1,7 +1,5 @@
 import { EntityManager } from "../entity/entityManager.js";
 import { FloodFill } from "../pathfinders/floodFill.js";
-import { Autotiler } from "../tile/autotiler.js";
-import { TileManager } from "../tile/tileManager.js";
 import { DenseLayer } from "../layer/denseLayer.js";
 import { copy_layer_buffer_2D, LAYER_DATA_TYPE } from "../layer/layerData.js";
 
@@ -19,7 +17,8 @@ export const WorldMap = function(id, width, height) {
 
 WorldMap.FLAG = {
     NONE: 0,
-    TILE_PLACED_BY_HAND: 1 << 0
+    TILE_PLACED_BY_HAND: 1 << 0,
+    FORCED_INVERSION: 1 << 1
 };
 
 WorldMap.EMPTY_LAYER = new DenseLayer(LAYER_DATA_TYPE.U0, 0);
@@ -62,41 +61,6 @@ WorldMap.prototype.removeFlag = function(flag, tileX, tileY) {
     if(index !== WorldMap.OUT_OF_BOUNDS) {
         this.cellFlags[index] &= ~flag;
     }
-}
-
-WorldMap.prototype.applyAutotiler = function(tileManager, autotiler, tileX, tileY, layerID, isOutOfBoundsInverted) {
-    const tileID = this.getTile(layerID, tileX, tileY);
-    const tileTags = tileManager.getTags(tileID);
-
-    if(tileID === WorldMap.OUT_OF_BOUNDS || !autotiler.doTagsMatch(tileTags)) {
-        return TileManager.TILE_ID.EMPTY;
-    }
-
-    const responseID = autotiler.run(tileX, tileY, (x, y) => {
-        const nextID = this.getTile(layerID, x, y);
-
-        if(nextID === WorldMap.OUT_OF_BOUNDS) {
-            if(isOutOfBoundsInverted) {
-                return Autotiler.RESPONSE.INVALID;
-            } else {
-                return Autotiler.RESPONSE.VALID;
-            }
-        }
-
-        const nextTags = tileManager.getTags(nextID);
-
-        if(!autotiler.doTagsMatch(nextTags)) {
-            return Autotiler.RESPONSE.INVALID;
-        }
-
-        return Autotiler.RESPONSE.VALID;
-    });
-
-    if(responseID !== TileManager.TILE_ID.EMPTY) {
-        this.setTile(responseID, layerID, tileX, tileY);
-    }
-
-    return responseID;
 }
 
 WorldMap.prototype.getLayer = function(index) {

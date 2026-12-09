@@ -1,13 +1,5 @@
 import { mTryFillDefault, mTryPutValue } from "../../enumHelpers.js";
-import { MINE_CATEGORY, MINE_TYPE, MOVEMENT_TYPE, TILE_ID, TRAIT_TYPE } from "../../enums.js";
-
-const getVisual = function(type) {
-    switch(type) {
-        case MINE_TYPE.LAND: return TILE_ID.MINE_LAND;
-        case MINE_TYPE.SEA: return TILE_ID.MINE_SEA;
-        default: return TILE_ID.NONE;
-    }
-}
+import { MINE_CATEGORY, MINE_TYPE, MOVEMENT_TYPE, TRAIT_TYPE } from "../../enums.js";
 
 const getNullifierTrait = function(category) {
     switch(category) {
@@ -25,7 +17,6 @@ export const MineType = function(id) {
     this.damage = [];
     this.category = MINE_CATEGORY._INVALID;
     this.nullifierTrait = TRAIT_TYPE._INVALID;
-    this.tileAnimation = getVisual(this.id);
 
     for(let i = 0; i < MOVEMENT_TYPE._COUNT; i++) {
         this.damage[i] = 0;

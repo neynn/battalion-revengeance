@@ -1,7 +1,7 @@
 import { WorldMap } from "../../engine/map/worldMap.js";
 import { FloodFill } from "../../engine/pathfinders/floodFill.js";
 import { UNIT_MAX_MOVE_COST } from "../constants.js";
-import { PATH_FLAG, RANGE_TYPE, TILE_ID } from "../enums.js";
+import { OTHER_FORM, PATH_FLAG, RANGE_TYPE } from "../enums.js";
 import { fillStep } from "../systems/direction.js";
 import { resolveTileCost } from "../systems/pathfinder.js";
 
@@ -13,7 +13,7 @@ export const Pathfinder = function(width, height) {
     this.parents = new Int32Array(this.size);
     this.visited = new Uint16Array(this.size);
     this.flags = new Uint8Array(this.size);
-    this.tile = new Uint16Array(this.size);
+    this.renderForm = new Int8Array(this.size);
     this.heap = [];
     this.searchID = 1;
 }
@@ -100,7 +100,7 @@ Pathfinder.prototype.computeMovement = function(gameContext, entity) {
                     this.parents[neighborID] = id;
                     this.visited[neighborID] = this.searchID;
                     this.flags[neighborID] = PATH_FLAG.NONE;
-                    this.tile[neighborID] = TILE_ID.NONE;
+                    this.renderForm[neighborID] = OTHER_FORM._INVALID;
 
                     this.heap.push({
                         "id": neighborID,
@@ -109,7 +109,7 @@ Pathfinder.prototype.computeMovement = function(gameContext, entity) {
 
                     switch(rangeType) {
                         case RANGE_TYPE.MELEE: {
-                            this.tile[neighborID] = TILE_ID.OVERLAY_MOVE;
+                            this.renderForm[neighborID] = OTHER_FORM.OVERLAY_MOVE;
                             break;
                         }
                         case RANGE_TYPE.HYBRID:
@@ -117,9 +117,9 @@ Pathfinder.prototype.computeMovement = function(gameContext, entity) {
                             const distance = Math.abs(neighborX - tileX) + Math.abs(neighborY - tileY);
 
                             if(distance >= minRange && distance <= maxRange) {
-                                this.tile[neighborID] = TILE_ID.OVERLAY_MOVE_ATTACK;
+                                this.renderForm[neighborID] = OTHER_FORM.OVERLAY_MOVE_ATTACK;
                             } else {
-                                this.tile[neighborID] = TILE_ID.OVERLAY_MOVE;
+                                this.renderForm[neighborID] = OTHER_FORM.OVERLAY_MOVE;
                             }
 
                             break;
@@ -129,12 +129,12 @@ Pathfinder.prototype.computeMovement = function(gameContext, entity) {
             } else if(this.visited[neighborID] !== this.searchID) {
                 this.visited[neighborID] = this.searchID;
                 this.flags[neighborID] |= PATH_FLAG.UNREACHABLE;
-                this.tile[neighborID] = TILE_ID.NONE;
+                this.renderForm[neighborID] = OTHER_FORM._INVALID;
 
                 switch(rangeType) {
                     case RANGE_TYPE.MELEE: {
                         if(hasWeapon) {
-                            this.tile[neighborID] = TILE_ID.OVERLAY_ATTACK_LIGHT;
+                            this.renderForm[neighborID] = OTHER_FORM.OVERLAY_ATTACK_LIGHT;
                         }
 
                         break;
@@ -144,7 +144,7 @@ Pathfinder.prototype.computeMovement = function(gameContext, entity) {
                         const distance = Math.abs(neighborX - tileX) + Math.abs(neighborY - tileY);
 
                         if(distance >= minRange && distance <= maxRange) {
-                            this.tile[neighborID] = TILE_ID.OVERLAY_ATTACK_LIGHT;
+                            this.renderForm[neighborID] = OTHER_FORM.OVERLAY_ATTACK_LIGHT;
                         }
 
                         break;
@@ -154,7 +154,7 @@ Pathfinder.prototype.computeMovement = function(gameContext, entity) {
         }
     }
 
-    this.tile[startID] = TILE_ID.OVERLAY_MOVE;
+    this.renderForm[startID] = OTHER_FORM.OVERLAY_MOVE;
     this.flags[startID] = PATH_FLAG.START;
     this.heap.length = 0;
 }
@@ -238,7 +238,7 @@ Pathfinder.prototype.addRangedOverlay = function(gameContext, entity) {
             if(distance >= minRange && this.visited[index] !== this.searchID) {
                 this.visited[index] = this.searchID;
                 this.flags[index] = PATH_FLAG.UNREACHABLE;
-                this.tile[index] = TILE_ID.OVERLAY_ATTACK;
+                this.renderForm[index] = OTHER_FORM.OVERLAY_ATTACK;
             }
         });
     }

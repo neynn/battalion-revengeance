@@ -1,7 +1,7 @@
 export const TILE_WIDTH = 56;
 export const TILE_HEIGHT = 56;
-export const MAX_TILES = 1000;
 export const MAX_SPRITES = 2000;
+export const MAX_TILE_SHAPES = 3;
 
 /**
  * 0x00 -> size

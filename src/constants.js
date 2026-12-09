@@ -1,5 +1,5 @@
 import { FloodFill } from "../engine/pathfinders/floodFill.js";
-import { TEAM_STAT } from "./enums.js";
+import { LAYER_TYPE, TEAM_STAT } from "./enums.js";
 
 export const VICTORY_BONUS = 5000;
 export const SCORE_BONUS = new Int16Array(TEAM_STAT._COUNT);
@@ -37,4 +37,13 @@ export const JAMMER_TILES_WITH_NEIGHBORS = [];
 for(let i = 0; i <= UNIT_MAX_JAMMER_RANGE; i++) {
     JAMMER_TILES_NO_NEIGHBORS[i] = FloodFill.precomputeOffsets(i, 2);
     JAMMER_TILES_WITH_NEIGHBORS[i] = FloodFill.precomputeOffsets(i, 0);
+}
+
+export const getFormLayer = function(shape_index) {
+    switch(shape_index) {
+        case 0: return LAYER_TYPE.BASE_FORM;
+        case 1: return LAYER_TYPE.DECO_FORM;
+        case 2: return LAYER_TYPE.TOP_FORM;
+        default: return LAYER_TYPE.BASE_FORM;
+    }
 }

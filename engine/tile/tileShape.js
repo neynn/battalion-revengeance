@@ -1,0 +1,33 @@
+import { Autotiler } from "./autotiler.js";
+
+export const TileShape = function(id) {
+    this.id = id;
+    this.forms = [];
+    this.autoType = Autotiler.TYPE.NONE;
+    this.autoTags = 0;
+    this.reactiveAutoTags = 0;
+}
+
+TileShape.prototype.setForm = function(index, value) {
+    if(index < 0 || index >= this.forms.length) {
+        return;
+    }
+
+    this.forms[index] = value;
+}
+
+TileShape.prototype.getRandomFormIndex = function() {
+    return Math.floor(Math.random() * this.forms.length);
+}
+
+TileShape.prototype.getForm = function(formID) {
+    if(formID < 0 || formID >= this.forms.length) {
+        return 0;
+    }
+
+    return this.forms[formID];
+}
+
+TileShape.prototype.addForm = function(animationID) {
+    this.forms.push(animationID);
+}

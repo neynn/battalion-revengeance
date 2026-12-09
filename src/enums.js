@@ -52,6 +52,139 @@ export const LANGUAGE = {
     _COUNT: 3
 };
 
+//NOTE: These are changed by the PATH_FIX!
+export const PATH_FORM = {
+    CENTER: 0,
+    UP: 7,
+    RIGHT: 11,
+    DOWN: 13,
+    LEFT: 14
+};
+
+export const MINE_FORM = {
+    LAND: 0,
+    SEA: 1
+};
+
+export const OTHER_FORM = {
+    _INVALID: -1,
+    MARKER_WEAK: 0,
+    MARKER: 1,
+    MARKER_PROTECTED: 2,
+    CASH_BOX: 3,
+    OVERLAY_MOVE: 4,
+    OVERLAY_MOVE_ATTACK: 5,
+    OVERLAY_ATTACK_LIGHT: 6,
+    OVERLAY_ATTACK: 7,
+    JAMMER: 8
+};
+
+export const TILE_SHAPE = {
+    NONE: 0,
+    ROAD: 1,
+    VOLCANO: 2,
+    GRASS_PLAINS: 3,
+    BOREAL_PLAINS: 4,
+    ARCTIC_PLAINS: 5,
+    RIVER: 6,
+    SHORE: 7,
+    ISLAND: 8,
+    SWIRL: 9,
+    ROCKS: 10,
+    PATH: 11,
+    ORE: 12,
+    ORE_USED: 13,
+    ORE_DEPLETED: 14,
+    CANYON: 15,
+    RAIL: 16,
+    JUNGLE: 17,
+    MANGROVE: 18,
+    GRASS_SHRUB: 19,
+    GRASS_FOREST: 20,
+    GRASS_MOUNTAIN: 21,
+    GRASS_HILLS: 22,
+    BOREAL_FOREST: 23,
+    BOREAL_MOUNTAIN: 24,
+    BOREAL_HILLS: 25,
+    ARCTIC_FOREST: 26,
+    ARCTIC_MOUNTAIN: 27,
+    ARCTIC_HILLS: 28,
+    BRIDGE: 29,
+    HIGH_BRIDGE: 30,
+    MINE: 31,
+    OTHER: 32,
+    SEA: 33,
+    _COUNT: 34
+};
+
+export const TILE_TAG = {
+    NONE: 0,
+    ROAD: 1 << 0,
+    RIVER: 1 << 1,
+    PATH: 1 << 2,
+    CANYON: 1 << 3,
+    RAIL: 1 << 4,
+    SHORE: 1 << 5,
+    SEA: 1 << 6,
+    SEA_ELEMENT: 1 << 7,
+    BRIDGE: 1 << 8
+};
+
+export const TILE_TYPE = {
+    NONE: 0,
+    GRASS_PLAINS: 1,
+    GRASS_ROAD: 2,
+    GRASS_SEA: 3,
+    GRASS_RIVER: 4,
+    GRASS_BRIDGE: 5,
+    GRASS_MOUNTAIN: 6,
+    GRASS_VOLCANO: 7,
+    GRASS_SHORE: 8,
+    GRASS_RICH_ORE: 9,
+    GRASS_USED_ORE: 10,
+    GRASS_DEPLETED_ORE: 11,
+    GRASS_SHRUB: 12,
+    GRASS_HILL: 13,
+    GRASS_FOREST: 14,
+    GRASS_RAIL: 15,
+    CANYON: 16,
+    ISLAND: 17,
+    SWIRL: 18,
+    ROCKS: 19,
+    JUNGLE: 20,
+    MANGROVE: 21,
+    GRASS_HIGH_BRIDGE: 22,
+    BOREAL_PLAINS: 30,
+    BOREAL_ROAD: 31,
+    BOREAL_SEA: 32,
+    BOREAL_RIVER: 33,
+    BOREAL_BRIDGE: 34, 
+    BOREAL_MOUNTAIN: 35,
+    BOREAL_VOLCANO: 36, 
+    BOREAL_SHORE: 37,
+    BOREAL_RICH_ORE: 38,
+    BOREAL_USED_ORE: 39,
+    BOREAL_DEPLETED_ORE: 40,
+    BOREAL_HILL: 41,
+    BOREAL_FOREST: 42,
+    BOREAL_RAIL: 43,
+    ARCTIC_PLAINS: 50,
+    ARCTIC_ROAD: 51,
+    ARCTIC_SEA: 52,
+    ARCTIC_RIVER: 53,
+    ARCTIC_BRIDGE: 54, 
+    ARCTIC_MOUNTAIN: 55,
+    ARCTIC_VOLCANO: 56, 
+    ARCTIC_SHORE: 57,
+    ARCTIC_RICH_ORE: 58,
+    ARCTIC_USED_ORE: 59,
+    ARCTIC_DEPLETED_ORE: 60,
+    ARCTIC_HILL: 61,
+    ARCTIC_FOREST: 62,
+    ARCTIC_RAIL: 63,
+    _COUNT: 64
+};
+
 export const UNIT_STATE = {
     IDLE: 0,
     MOVE: 1,
@@ -110,7 +243,7 @@ export const TRAIT_CONFIG = {
     EXECUTIONER_DAMAGE: 1.5,
     JUDGEMENT_DAMAGE: 10000,
     STREAMLINED_REDUCTION: 0.5,
-    MAMMOTH_REDUCTION: 0.0
+    MAMMOTH_REDUCTION: 0.9
 };
 
 export const MP_SERVER_BINARY = {
@@ -343,32 +476,13 @@ export const SHOP_TYPE = {
     _COUNT: 4
 };
 
-export const TILE_TYPE = {
-    NONE: 0,
-    GRASS: 1,
-    BOREAL: 2,
-    ARCTIC: 3,
-    SHORE: 4,
-    ISLAND: 5,
-    SWIRL: 6,
-    ROCKS: 7,
-    SEA: 8,
-    RIVER: 9,
-    ROAD: 10,
-    BRIDGE: 11,
-    VOLCANO: 12,
-    RICH_ORE: 13,
-    USED_ORE: 14,
-    DEPLETED_ORE: 15,
-    CANYON: 16,
-    PATH: 17,
-    RAIL: 18,
-    WASTELAND: 19,
-    FOREST: 20,
-    HILL: 21,
-    MOUNTAIN: 22,
-    HIGH_BRIDGE: 23,
-    _COUNT: 24
+export const LAYER_TYPE = {
+    TILE_TYPE: 0,
+    BASE_FORM: 1,
+    DECO_FORM: 2,
+    TOP_FORM: 3,
+    BUILDING: 4,
+    MINE: 5
 };
 
 export const BUILDING_TRAIT = {
@@ -498,7 +612,8 @@ export const TERRAIN_TYPE = {
     VANTAGE: 12,
     DANGEROUS: 13,
     GARRISON: 14,
-    _COUNT: 15
+    RAIL: 15,
+    _COUNT: 16
 };
 
 export const CLIMATE_TYPE = {
@@ -797,202 +912,9 @@ export const COMPONENT_TYPE = {
     PAUSE: 6
 };
 
-export const AUTOTILER_TYPE = {
-    _INVALID: -1,
-    PATH: 0,
-    ROAD: 1,
-    RIVER: 2,
-    RAIL: 3,
-    CANYON: 4,
-    SEA: 5,
-    BRIDGE_VERTICAL: 6,
-    BRIDGE_HORIZONTAL: 7,
-    _COUNT: 8
-};
-
-export const LAYER_TYPE = {
-    BUILDING: 0,
-    SEA: 1,
-    LAND: 2,
-    GFX: 3,
-    _COUNT: 4
-};
-
-export const TILE_ID = {
-    NONE: 0,
-    GRASS: 1,
-    BOREAL: 2,
-    ARCTIC: 3,
-
-    ROAD_0: 4,
-    ROAD_1: 5,
-    ROAD_2: 6,
-    ROAD_3: 7,
-    ROAD_4: 8,
-    ROAD_5: 9,
-    ROAD_6: 10,
-    ROAD_7: 11,
-    ROAD_8: 12,
-    ROAD_9: 13,
-    ROAD_10: 14,
-    ROAD_11: 15,
-    ROAD_12: 16,
-    ROAD_13: 17,
-    ROAD_14: 18,
-    ROAD_15: 19,
-
-    VOLANO: 20,
-
-    //21-68: RIVER
-    RIVER_0: 21,
-    RIVER_46: 67,
-    RIVER_47: 68,
-
-    SHORE_0: 69,
-    SHORE_1: 70,
-    SHORE_2: 71,
-    SHORE_3: 72,
-    SHORE_4: 73,
-    SHORE_5: 74,
-    SHORE_6: 75,
-    SHORE_7: 76,
-    SHORE_8: 77,
-    SHORE_9: 78,
-    SHORE_10: 79,
-    SHORE_11: 80,
-
-    ISLAND_1: 81,
-    ISLAND_2: 82,
-    ISLAND_3: 83,
-    ISLAND_4: 84,
-    SWIRL_1: 85,
-    SWIRL_2: 86,
-    SWIRL_3: 87,
-    SWIRL_4: 88,
-    ROCKS_1: 89,
-    ROCKS_2: 90,
-    ROCKS_3: 91,
-    ROCKS_4: 92,
-
-    OVERLAY_MOVE: 93,
-    OVERLAY_MOVE_ATTACK: 94,
-    OVERLAY_ATTACK_LIGHT: 95,
-    OVERLAY_ATTACK: 96,
-
-    PATH_0: 97,
-    PATH_UP: 101,
-    PATH_RIGHT: 102,
-    PATH_DOWN: 103,
-    PATH_LEFT: 104,
-    PATH_CENTER: 105,
-    PATH_15: 112,
-
-    JAMMER: 113,
-
-    ORE_LEFT: 114,
-    ORE_RIGHT: 115,
-    ORE_LEFT_USED: 116,
-    ORE_RIGHT_USED: 117,
-    ORE_LEFT_DEPLETED: 118,
-    ORE_RIGHT_DEPLETED: 119,
-    
-    CANYON_0: 120,
-    CANYON_47: 167,
-
-    RAIL_0: 168,
-    RAIL_15: 183,
-
-    MINE_LAND: 184,
-    MINE_SEA: 185,
-
-    MARKER_WEAK: 186,
-    MARKER: 187,
-    MARKER_PROTECTED: 188,
-
-    CASH_BOX: 189,
-
-    PLAINS_GROUND_1: 190,
-    PLAINS_GROUND_2: 191,
-    PLAINS_GROUND_3: 192,
-    PLAINS_GROUND_4: 193,
-    PLAINS_GROUND_5: 194,
-    PLAINS_GROUND_6: 195,
-    PLAINS_GROUND_7: 196,
-    PLAINS_GROUND_8: 197,
-
-    PLAINS_SHRUB_1: 198,
-    PLAINS_SHRUB_2: 199,
-    PLAINS_SHRUB_3: 200,
-    PLAINS_SHRUB_4: 201,
-    PLAINS_SHRUB_5: 202,
-
-    PLAINS_FOREST_1: 203,
-    PLAINS_FOREST_4: 206,
-
-    PLAINS_MOUNTAIN_1: 207,
-    PLAINS_MOUNTAIN_5: 211,
-
-    PLAINS_HILLS_1: 212,
-    PLAINS_HILLS_2: 213,
-    PLAINS_HILLS_3: 214,
-    PLAINS_HILLS_4: 215,
-
-    //216-263: SEA
-    SEA_0: 216,
-    SEA_46: 262,
-    SEA_47: 263,
-
-    BRIDGE_0: 264,
-    BRIDGE_1: 265,
-    BRIDGE_2: 266,
-    BRIDGE_3: 267,
-    BRIDGE_4: 268,
-    BRIDGE_5: 269,
-    BRIDGE_6: 270,
-    BRIDGE_7: 271,
-
-    HIGH_BRIDGE_0: 272,
-    HIGH_BRIDGE_1: 273,
-
-    BOREAL_GROUND_1: 300,
-    BOREAL_GROUND_8: 307,
-
-    BOREAL_FOREST_1: 308,
-    BOREAL_FOREST_4: 311,
-
-    BOREAL_MOUNTAIN_1: 312,
-    BOREAL_MOUNTAIN_5: 316,
-
-    BOREAL_HILLS_1: 317,
-    BOREAL_HILLS_2: 318,
-    BOREAL_HILLS_3: 319,
-    BOREAL_HILLS_4: 320,
-
-    ARCTIC_GROUND_1: 400,
-    ARCTIC_GROUND_8: 407,
-
-    ARCTIC_FOREST_1: 408,
-    ARCTIC_FOREST_4: 411,
-
-    ARCTIC_MOUNTAIN_1: 412,
-    ARCTIC_MOUNTAIN_5: 416,
-
-    ARCTIC_HILLS_1: 417,
-    ARCTIC_HILLS_2: 418,
-    ARCTIC_HILLS_3: 419,
-    ARCTIC_HILLS_4: 420,
-
-    JUNGLE_1: 450,
-    JUNGLE_2: 451,
-    JUNGLE_3: 452,
-    JUNGLE_4: 453,
-
-    MANGROVE_1: 454,
-    MANGROVE_2: 455,
-    MANGROVE_3: 456,
-    MANGROVE_4: 457,
-
-    _COUNT: 1000
+export const SPRITE_LAYER_TYPE = {
+    GFX: 0,
+    _COUNT: 1
 };
 
 export const DIRECTION = {

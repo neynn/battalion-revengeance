@@ -54,7 +54,7 @@ const executeExtract = function(gameContext, data) {
 
     entity.addCash(value);
     entity.consumeAct();
-    worldMap.downgradeOreTile(tileX, tileY);
+    worldMap.downgradeOreTile(gameContext, tileX, tileY);
     team.addStatistic(TEAM_STAT.ORE_EXTRACTED, value);
 }
 

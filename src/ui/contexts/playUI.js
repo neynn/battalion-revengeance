@@ -4,7 +4,7 @@ import { SpriteManager } from "../../../engine/sprite/spriteManager.js";
 import { IM_FLAG, UIContext } from "../../../engine/ui/uiContext.js";
 import { MapInspector } from "../../map/mapInspector.js";
 import { getHealthColor } from "../../camera/helpers.js";
-import { DIRECTION, TILE_ID, UNIT_STATE } from "../../enums.js";
+import { DIRECTION, LAYER_TYPE, UNIT_STATE } from "../../enums.js";
 import { UI_TEXTURE, HUD_BUTTON, GENERIC_BUTTON_STYLE, HUD_BUTTON_STYLE } from "../constants.js";
 import { BattalionMap } from "../../map/battalionMap.js";
 import { isDrawTime, mRegenerateLines } from "../helpers.js";
@@ -40,12 +40,6 @@ const ICON_HEIGHT = 20;
 
 const RECON_MAIN_WIDTH = 154;
 const RECON_BAR_HEIGHT = 42;
-
-const TILE_DRAW_ORDER = [
-    BattalionMap.LAYER.BOTTOM,
-    BattalionMap.LAYER.MIDDLE,
-    BattalionMap.LAYER.TOP
-];
 
 const toTooltipX = function(x) {
     return x + ICON_WIDTH - RECON_TOOLTIP_WIDTH;
@@ -188,18 +182,8 @@ PlayUI.prototype.updateInspectSprite = function(gameContext, entity) {
     spriteManager.updateSprite(this.inspectSprite.index, spriteTypeID, color);
 }
 
-PlayUI.prototype.drawTile = function(gameContext, display, tileX, tileY, screenX, screenY) {
-    const { tileManager, world } = gameContext;
-    const worldMap = world.getWorldMap();
-    const { context } = display;
-
-    for(const layerID of TILE_DRAW_ORDER) {
-        const tileID = worldMap.getTile(layerID, tileX, tileY);
-
-        if(tileID > TILE_ID.NONE) {
-            this.cameraContext.renderer.drawTileScaled(tileManager, tileID, context, screenX + 4, screenY + 11, 0.5, 0.5);
-        }
-    }
+PlayUI.prototype.drawWorldTile = function(gameContext, display, tileX, tileY, screenX, screenY) {
+    this.cameraContext.renderer.drawWorldTile(gameContext, tileX, tileY, display.context, screenX + 4, screenY + 11, 0.5, 0.5);
 }
 
 PlayUI.prototype.drawIcon = function(gameContext, iconID, display, screenX, screenY) {
@@ -556,7 +540,7 @@ PlayUI.prototype.onImmediate = function(gameContext, display) {
 
             drawTexture(uiData.getTexture(UI_TEXTURE.RECON_TERRAIN), display, reconX, reconY);
 
-            this.drawTile(gameContext, display, tileX, tileY, reconX, reconY);
+            this.drawWorldTile(gameContext, display, tileX, tileY, reconX, reconY);
             this.style.apply(context);
 
             context.fillText(worldMap.getTileName(gameContext, tileX, tileY), reconX + 41, headY);
@@ -605,7 +589,7 @@ PlayUI.prototype.onImmediate = function(gameContext, display) {
 
             drawTexture(uiData.getTexture(UI_TEXTURE.RECON_TERRAIN), display, reconX, reconY);
 
-            this.drawTile(gameContext, display, tileX, tileY, reconX, reconY);
+            this.drawWorldTile(gameContext, display, tileX, tileY, reconX, reconY);
             this.inspectSprite.onUpdate(realTime, deltaTime);
             this.inspectSprite.onDraw(display, reconX + 1, reconY + 5);
 
@@ -636,7 +620,7 @@ PlayUI.prototype.onImmediate = function(gameContext, display) {
 
             drawTexture(uiData.getTexture(UI_TEXTURE.RECON_UNIT), display, reconX, reconY);
 
-            this.drawTile(gameContext, display, tileX, tileY, reconX, reconY);
+            this.drawWorldTile(gameContext, display, tileX, tileY, reconX, reconY);
             this.inspectSprite.onUpdate(realTime, deltaTime);
             this.inspectSprite.onDraw(display, reconX + 1, reconY + 5);
 

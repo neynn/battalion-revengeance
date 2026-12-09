@@ -8,10 +8,9 @@
             "*": -1
         }
     },
-    "GRASS": {
+    "GRASS_PLAINS": {
         "name": "TILE_NAME_GRASS",
         "desc": "TILE_DESC_GRASS",
-        "zLevel": 0,
         "climate": "TEMPERATE",
         "terrain": ["UNEVEN", "COVER"],
         "allowedMines": ["LAND"],
@@ -21,44 +20,15 @@
             "TRACKED": 1,
             "FLIGHT": 1,
             "AMPHIBIOUS": 1
-        }
+        },
+        "baseShape": "GRASS_PLAINS",
+        "allowRandomBase": true
     },
-    "BOREAL": {
-        "name": "TILE_NAME_BOREAL",
-        "desc": "TILE_DESC_BOREAL",
-        "zLevel": 0,
-        "climate": "BOREAL",
-        "terrain": ["UNEVEN"],
-        "allowedMines": ["LAND"],
-        "passability": {
-            "FOOT": 1,
-            "WHEELED": 1,
-            "TRACKED": 1,
-            "FLIGHT": 1,
-            "AMPHIBIOUS": 1
-        }
-    },
-    "ARCTIC": {
-        "name": "TILE_NAME_ARCTIC",
-        "desc": "TILE_DESC_ARCTIC",
-        "zLevel": 0,
-        "climate": "ARCTIC",
-        "terrain": ["UNEVEN"],
-        "allowedMines": ["LAND"],
-        "passability": {
-            "FOOT": 1,
-            "WHEELED": 1,
-            "TRACKED": 1,
-            "FLIGHT": 1,
-            "AMPHIBIOUS": 1
-        }
-    },
-    "FOREST": {
-        "name": "TILE_NAME_FOREST",
-        "desc": "TILE_DESC_FOREST",
-        "zLevel": 0,
+    "GRASS_ROAD": {
+        "name": "TILE_NAME_GRASS",
+        "desc": "TILE_DESC_GRASS",
         "climate": "TEMPERATE",
-        "terrain": ["RUGGED", "CAMOUFLAGE"],
+        "terrain": [],
         "allowedMines": ["LAND"],
         "passability": {
             "FOOT": 1,
@@ -66,12 +36,157 @@
             "TRACKED": 1,
             "FLIGHT": 1,
             "AMPHIBIOUS": 1
-        }
+        },
+        "baseShape": "GRASS_PLAINS",
+        "decoShape": "ROAD",
+        "allowUnfoldDeco": true
     },
-    "HILL": {
+    "GRASS_SEA": {
+        "name": "TILE_NAME_SEA",
+        "desc": "TILE_DESC_SEA",
+        "climate": "TEMPERATE",
+        "terrain": [],
+        "passability": {
+            "FLIGHT": 1,
+            "RUDDER": 1
+        },
+        "baseShape": "GRASS_PLAINS",
+        "decoShape": "SEA"
+    },
+    "GRASS_RIVER": {
+        "name": "TILE_NAME_RIVER",
+        "desc": "TILE_DESC_RIVER",
+        "climate": "TEMPERATE",
+        "terrain": ["SHALLOW"],
+        "passability": {
+            "FLIGHT": 1,
+            "RUDDER": 1,
+            "AMPHIBIOUS": 1
+        },
+        "baseShape": "GRASS_PLAINS",
+        "decoShape": "SEA"
+    },
+    "GRASS_BRIDGE": {
+        "name": "TILE_NAME_BRIDGE",
+        "desc": "TILE_DESC_BRIDGE",
+        "climate": "TEMPERATE",
+        "terrain": [],
+        "allowedMines": ["LAND"],
+        "passability": {
+            "FOOT": 1,
+            "WHEELED": 1,
+            "TRACKED": 1,
+            "FLIGHT": 1,
+            "AMPHIBIOUS": 1
+        },
+        "baseShape": "GRASS_PLAINS",
+        "decoShape": "SEA",
+        "topShape": "BRIDGE"
+    },
+    "GRASS_MOUNTAIN": {
+        "name": "TILE_NAME_MOUNTAIN",
+        "desc": "TILE_DESC_MOUNTAIN",
+        "climate": "TEMPERATE",
+        "terrain": ["PRECIPITOUS", "BUNKER"],
+        "passability": {
+            "FOOT": 1,
+            "FLIGHT": 1,
+            "*": -1
+        },
+        "baseShape": "GRASS_MOUNTAIN",
+        "allowRandomBase": true
+    },
+    "GRASS_VOLCANO": {
+        "name": "TILE_NAME_VOLCANO",
+        "desc": "TILE_DESC_VOLCANO",
+        "climate": "HELLISH",
+        "terrain": ["IMPASSABLE"],
+        "baseShape": "GRASS_PLAINS",
+        "decoShape": "VOLCANO"
+    },
+    "GRASS_SHORE": {
+        "name": "TILE_NAME_SHORE",
+        "desc": "TILE_DESC_SHORE",
+        "climate": "TEMPERATE", 
+        "terrain": ["SHALLOW", "UNEVEN"],
+        "allowBargePickup": true,
+        "passability": {
+            "*": 1,
+            "RAIL": -1,
+            "STATIONARY": -1
+        },
+        "baseShape":"GRASS_PLAINS",
+        "decoShape": "SHORE"
+    },
+    "GRASS_RICH_ORE": {
+        "name": "TILE_NAME_RICH_ORE",
+        "desc": "TILE_DESC_RICH_ORE",
+        "resources": 500,
+        "climate": "TEMPERATE",
+        "terrain": ["EXTRACTABLE"],
+        "passability": {
+            "FOOT": 1,
+            "WHEELED": 1,
+            "TRACKED": 1,
+            "FLIGHT": 1,
+            "AMPHIBIOUS": 1
+        },
+        "baseShape": "GRASS_PLAINS",
+        "decoShape": "ORE",
+        "allowRandomDeco": true
+    },
+    "GRASS_USED_ORE": {
+        "name": "TILE_NAME_USED_ORE",
+        "desc": "TILE_DESC_USED_ORE",
+        "resources": 300,
+        "climate": "TEMPERATE",
+        "terrain": ["EXTRACTABLE"],
+        "passability": {
+            "FOOT": 1,
+            "WHEELED": 1,
+            "TRACKED": 1,
+            "FLIGHT": 1,
+            "AMPHIBIOUS": 1
+        },
+        "baseShape": "GRASS_PLAINS",
+        "decoShape": "ORE_USED",
+        "allowRandomDeco": true
+    },
+    "GRASS_DEPLETED_ORE": {
+        "name": "TILE_NAME_DEPLETED_ORE",
+        "desc": "TILE_DESC_DEPLETED_ORE",
+        "climate": "TEMPERATE",
+        "terrain": [],
+        "passability": {
+            "FOOT": 1,
+            "WHEELED": 1,
+            "TRACKED": 1,
+            "FLIGHT": 1,
+            "AMPHIBIOUS": 1
+        },
+        "baseShape": "GRASS_PLAINS",
+        "decoShape": "ORE_DEPLETED",
+        "allowRandomDeco": true
+    },
+    "GRASS_SHRUB": {
+        "name": "TILE_NAME_GRASS",
+        "desc": "TILE_DESC_GRASS",
+        "climate": "TEMPERATE",
+        "terrain": ["UNEVEN", "COVER"],
+        "allowedMines": ["LAND"],
+        "passability": {
+            "FOOT": 1,
+            "WHEELED": 1,
+            "TRACKED": 1,
+            "FLIGHT": 1,
+            "AMPHIBIOUS": 1
+        },
+        "baseShape": "GRASS_SHRUB",
+        "allowRandomBase": true
+    },
+    "GRASS_HILL": {
         "name": "TILE_NAME_HILL",
         "desc": "TILE_DESC_HILL",
-        "zLevel": 0,
         "climate": "TEMPERATE",
         "terrain": ["VANTAGE", "RUGGED", "CAMOUFLAGE"],
         "allowedMines": ["LAND"],
@@ -81,92 +196,15 @@
             "TRACKED": 1,
             "FLIGHT": 1,
             "AMPHIBIOUS": 1
-        }
+        },
+        "baseShape": "GRASS_HILLS",
+        "allowRandomBase": true
     },
-    "MOUNTAIN": {
-        "name": "TILE_NAME_MOUNTAIN",
-        "desc": "TILE_DESC_MOUNTAIN",
-        "zLevel": 0,
+    "GRASS_FOREST": {
+        "name": "TILE_NAME_FOREST",
+        "desc": "TILE_DESC_FOREST",
         "climate": "TEMPERATE",
-        "terrain": ["PRECIPITOUS", "BUNKER"],
-        "passability": {
-            "FOOT": 1,
-            "FLIGHT": 1,
-            "*": -1
-        }
-    },
-    "CANYON": {
-        "name": "TILE_NAME_CANYON",
-        "desc": "TILE_DESC_CANYON",
-        "zLevel": 0,
-        "climate": "TEMPERATE",
-        "terrain": ["SHIELDED"],
-        "passability": {
-            "FOOT": 1,
-            "WHEELED": 1,
-            "TRACKED": 1,
-            "FLIGHT": 1,
-            "AMPHIBIOUS": 1
-        }
-    },
-    "VOLCANO": {
-        "name": "TILE_NAME_VOLCANO",
-        "desc": "TILE_DESC_VOLCANO",
-        "zLevel": 2,
-        "climate": "HELLISH",
-        "terrain": ["IMPASSABLE"]
-    },
-    "RICH_ORE": {
-        "name": "TILE_NAME_RICH_ORE",
-        "desc": "TILE_DESC_RICH_ORE",
-        "zLevel": 1,
-        "resources": 500,
-        "climate": "NONE",
-        "terrain": ["EXTRACTABLE"],
-        "passability": {
-            "FOOT": 1,
-            "WHEELED": 1,
-            "TRACKED": 1,
-            "FLIGHT": 1,
-            "AMPHIBIOUS": 1
-        }
-    },
-    "USED_ORE": {
-        "name": "TILE_NAME_USED_ORE",
-        "desc": "TILE_DESC_USED_ORE",
-        "zLevel": 1,
-        "resources": 300,
-        "climate": "NONE",
-        "terrain": ["EXTRACTABLE"],
-        "passability": {
-            "FOOT": 1,
-            "WHEELED": 1,
-            "TRACKED": 1,
-            "FLIGHT": 1,
-            "AMPHIBIOUS": 1
-        }
-    },
-    "DEPLETED_ORE": {
-        "name": "TILE_NAME_DEPLETED_ORE",
-        "desc": "TILE_DESC_DEPLETED_ORE",
-        "zLevel": 1,
-        "climate": "NONE",
-        "terrain": [],
-        "passability": {
-            "FOOT": 1,
-            "WHEELED": 1,
-            "TRACKED": 1,
-            "FLIGHT": 1,
-            "AMPHIBIOUS": 1
-        }
-    },
-    "ROAD": {
-        "name": "TILE_NAME_ROAD",
-        "desc": "TILE_DESC_ROAD",
-        "zLevel": 2,
-        "climate": "NONE",
-        "terrain": [],
-        "canExplode": true,
+        "terrain": ["RUGGED", "CAMOUFLAGE"],
         "allowedMines": ["LAND"],
         "passability": {
             "FOOT": 1,
@@ -174,45 +212,15 @@
             "TRACKED": 1,
             "FLIGHT": 1,
             "AMPHIBIOUS": 1
-        }
+        },
+        "baseShape": "GRASS_FOREST",
+        "allowRandomBase": true
     },
-    "HIGH_BRIDGE": {
-        "name": "TILE_NAME_HIGH_BRIDGE",
-        "desc": "TILE_DESC_HIGH_BRIDGE",
-        "zLevel": 2,
-        "climate": "NONE",
-        "terrain": [],
-        "canExplode": true,
-        "allowedMines": ["LAND"],
-        "passability": {
-            "*": 1,
-            "RAIL": -1,
-            "STATIONARY": -1
-        }
-    },
-    "BRIDGE": {
-        "name": "TILE_NAME_BRIDGE",
-        "desc": "TILE_DESC_BRIDGE",
-        "zLevel": 2,
-        "climate": "NONE",
-        "terrain": [],
-        "canExplode": true,
-        "allowedMines": ["LAND"],
-        "passability": {
-            "FOOT": 1,
-            "WHEELED": 1,
-            "TRACKED": 1,
-            "FLIGHT": 1,
-            "AMPHIBIOUS": 1
-        }
-    },
-    "RAIL": {
+    "GRASS_RAIL": {
         "name": "TILE_NAME_RAIL",
         "desc": "TILE_DESC_RAIL",
-        "zLevel": 1,
-        "climate": "NONE",
-        "terrain": [],
-        "canExplode": true,
+        "climate": "TEMPERATE",
+        "terrain": ["RAIL"],
         "allowedMines": ["LAND"],
         "passability": {
             "FOOT": 1,
@@ -221,81 +229,539 @@
             "RAIL": 1,
             "FLIGHT": 1,
             "AMPHIBIOUS": 1
-        }
+        },
+        "baseShape": "GRASS_PLAINS",
+        "decoShape": "RAIL"
     },
-    "SEA": {
+    "GRASS_HIGH_BRIDGE": {
+        "name": "TILE_NAME_HIGH_BRIDGE",
+        "desc": "TILE_DESC_HIGH_BRIDGE",
+        "climate": "TEMPERATE",
+        "terrain": [],
+        "allowedMines": ["LAND"],
+        "passability": {
+            "*": 1,
+            "RAIL": -1,
+            "STATIONARY": -1
+        },
+        "baseShape": "GRASS_PLAINS",
+        "decoShape": "SEA",
+        "topShape": "HIGH_BRIDGE",
+        "allowUnfoldTop": true
+    },
+    "CANYON": {
+        "name": "TILE_NAME_CANYON",
+        "desc": "TILE_DESC_CANYON",
+        "climate": "TEMPERATE",
+        "terrain": ["SHIELDED"],
+        "passability": {
+            "FOOT": 1,
+            "WHEELED": 1,
+            "TRACKED": 1,
+            "FLIGHT": 1,
+            "AMPHIBIOUS": 1
+        },
+        "baseShape": "CANYON"
+    },
+    "ISLAND": {
+        "name": "TILE_NAME_ISLAND",
+        "desc": "TILE_DESC_ISLAND",
+        "climate": "TEMPERATE",
+        "terrain": ["__REDUCED_MOBILITY", "NAVAL_CAMOUFLAGE"],
+        "passability": {
+            "FLIGHT": 1,
+            "RUDDER": 1
+        },
+        "baseShape": "ISLAND",
+        "allowRandomBase": true
+    },
+    "SWIRL": {
+        "name": "TILE_NAME_SWIRL",
+        "desc": "TILE_DESC_SWIRL",
+        "climate": "TEMPERATE",
+        "terrain": ["TRICKY_WATERS", "COVER"],
+        "passability": {
+            "FLIGHT": 1,
+            "RUDDER": 1
+        },
+        "baseShape": "SWIRL",
+        "allowRandomBase": true
+    },
+    "ROCKS": {
+        "name": "TILE_NAME_ROCKS",
+        "desc": "TILE_DESC_ROCKS",
+        "climate": "TEMPERATE",
+        "terrain": ["GARRISON", "DANGEROUS"],
+        "passability": {
+            "FLIGHT": 1,
+            "RUDDER": 1
+        },
+        "baseShape": "ROCKS",
+        "allowRandomBase": true
+    },
+    "JUNGLE": {
+        "name": "TILE_NAME_GRASS",
+        "desc": "TILE_DESC_GRASS",
+        "climate": "TEMPERATE",
+        "terrain": ["UNEVEN", "COVER"],
+        "allowedMines": ["LAND"],
+        "passability": {
+            "FOOT": 1,
+            "WHEELED": 1,
+            "TRACKED": 1,
+            "FLIGHT": 1,
+            "AMPHIBIOUS": 1
+        },
+        "baseShape": "JUNGLE",
+        "allowRandomBase": true
+    },
+    "MANGROVE": {
+        "name": "TILE_NAME_MANGROVE",
+        "desc": "TILE_DESC_MANGROVE",
+        "climate": "TEMPERATE",
+        "terrain": ["TRICKY_WATERS", "DANGEROUS"],
+        "passability": {
+            "FLIGHT": 1,
+            "RUDDER": 1
+        },
+        "baseShape": "GRASS_PLAINS",
+        "decoShape": "SEA",
+        "topShape": "MANGROVE",
+        "allowRandomTop": true
+    },
+   "BOREAL_PLAINS": {
+        "name": "TILE_NAME_BOREAL",
+        "desc": "TILE_DESC_BOREAL",
+        "climate": "BOREAL",
+        "terrain": ["UNEVEN", "COVER"],
+        "allowedMines": ["LAND"],
+        "passability": {
+            "FOOT": 1,
+            "WHEELED": 1,
+            "TRACKED": 1,
+            "FLIGHT": 1,
+            "AMPHIBIOUS": 1
+        },
+        "baseShape": "BOREAL_PLAINS",
+        "allowRandomBase": true
+    },
+    "BOREAL_ROAD": {
+        "name": "TILE_NAME_BOREAL",
+        "desc": "TILE_DESC_BOREAL",
+        "climate": "BOREAL",
+        "terrain": [],
+        "allowedMines": ["LAND"],
+        "passability": {
+            "FOOT": 1,
+            "WHEELED": 1,
+            "TRACKED": 1,
+            "FLIGHT": 1,
+            "AMPHIBIOUS": 1
+        },
+        "baseShape": "BOREAL_PLAINS",
+        "decoShape": "ROAD",
+        "allowUnfoldDeco": true
+    },
+    "BOREAL_SEA": {
         "name": "TILE_NAME_SEA",
         "desc": "TILE_DESC_SEA",
-        "zLevel": 1,
-        "climate": "NONE",
+        "climate": "BOREAL",
         "terrain": [],
         "passability": {
             "FLIGHT": 1,
             "RUDDER": 1
-        }
+        },
+        "baseShape": "BOREAL_PLAINS",
+        "decoShape": "SEA"
     },
-    "RIVER": {
+    "BOREAL_RIVER": {
         "name": "TILE_NAME_RIVER",
         "desc": "TILE_DESC_RIVER",
-        "zLevel": 1,
-        "climate": "NONE",
+        "climate": "BOREAL",
         "terrain": ["SHALLOW"],
         "passability": {
             "FLIGHT": 1,
             "RUDDER": 1,
             "AMPHIBIOUS": 1
-        }
+        },
+        "baseShape": "BOREAL_PLAINS",
+        "decoShape": "SEA"
     },
-    "SHORE": {
+    "BOREAL_BRIDGE": {
+        "name": "TILE_NAME_BRIDGE",
+        "desc": "TILE_DESC_BRIDGE",
+        "climate": "BOREAL",
+        "terrain": [],
+        "allowedMines": ["LAND"],
+        "passability": {
+            "FOOT": 1,
+            "WHEELED": 1,
+            "TRACKED": 1,
+            "FLIGHT": 1,
+            "AMPHIBIOUS": 1
+        },
+        "baseShape": "BOREAL_PLAINS",
+        "decoShape": "SEA",
+        "topShape": "BRIDGE"
+    },
+    "BOREAL_MOUNTAIN": {
+        "name": "TILE_NAME_MOUNTAIN",
+        "desc": "TILE_DESC_MOUNTAIN",
+        "climate": "BOREAL",
+        "terrain": ["PRECIPITOUS", "BUNKER"],
+        "passability": {
+            "FOOT": 1,
+            "FLIGHT": 1,
+            "*": -1
+        },
+        "baseShape": "BOREAL_MOUNTAIN",
+        "allowRandomBase": true
+    },
+    "BOREAL_VOLCANO": {
+        "name": "TILE_NAME_VOLCANO",
+        "desc": "TILE_DESC_VOLCANO",
+        "climate": "HELLISH",
+        "terrain": ["IMPASSABLE"],
+        "baseShape": "BOREAL_PLAINS",
+        "decoShape": "VOLCANO"
+    },
+    "BOREAL_SHORE": {
         "name": "TILE_NAME_SHORE",
         "desc": "TILE_DESC_SHORE",
-        "zLevel": 1,
-        "climate": "NONE", 
+        "climate": "BOREAL", 
         "terrain": ["SHALLOW", "UNEVEN"],
         "allowBargePickup": true,
         "passability": {
             "*": 1,
             "RAIL": -1,
             "STATIONARY": -1
-        }
+        },
+        "baseShape":"BOREAL_PLAINS",
+        "decoShape": "SHORE"
     },
-    "ISLAND": {
-        "name": "TILE_NAME_ISLAND",
-        "desc": "TILE_DESC_ISLAND",
-        "zLevel": 1,
-        "climate": "TEMPERATE",
-        "terrain": ["__REDUCED_MOBILITY", "NAVAL_CAMOUFLAGE"],
+    "BOREAL_RICH_ORE": {
+        "name": "TILE_NAME_RICH_ORE",
+        "desc": "TILE_DESC_RICH_ORE",
+        "resources": 500,
+        "climate": "BOREAL",
+        "terrain": ["EXTRACTABLE"],
+        "passability": {
+            "FOOT": 1,
+            "WHEELED": 1,
+            "TRACKED": 1,
+            "FLIGHT": 1,
+            "AMPHIBIOUS": 1
+        },
+        "baseShape": "BOREAL_PLAINS",
+        "decoShape": "ORE",
+        "allowRandomDeco": true
+    },
+    "BOREAL_USED_ORE": {
+        "name": "TILE_NAME_USED_ORE",
+        "desc": "TILE_DESC_USED_ORE",
+        "resources": 300,
+        "climate": "BOREAL",
+        "terrain": ["EXTRACTABLE"],
+        "passability": {
+            "FOOT": 1,
+            "WHEELED": 1,
+            "TRACKED": 1,
+            "FLIGHT": 1,
+            "AMPHIBIOUS": 1
+        },
+        "baseShape": "BOREAL_PLAINS",
+        "decoShape": "ORE_USED",
+        "allowRandomDeco": true
+    },
+    "BOREAL_DEPLETED_ORE": {
+        "name": "TILE_NAME_DEPLETED_ORE",
+        "desc": "TILE_DESC_DEPLETED_ORE",
+        "climate": "BOREAL",
+        "terrain": [],
+        "passability": {
+            "FOOT": 1,
+            "WHEELED": 1,
+            "TRACKED": 1,
+            "FLIGHT": 1,
+            "AMPHIBIOUS": 1
+        },
+        "baseShape": "BOREAL_PLAINS",
+        "decoShape": "ORE_DEPLETED",
+        "allowRandomDeco": true
+    },
+    "BOREAL_HILL": {
+        "name": "TILE_NAME_HILL",
+        "desc": "TILE_DESC_HILL",
+        "climate": "BOREAL",
+        "terrain": ["VANTAGE", "RUGGED", "CAMOUFLAGE"],
+        "allowedMines": ["LAND"],
+        "passability": {
+            "FOOT": 1,
+            "WHEELED": 1,
+            "TRACKED": 1,
+            "FLIGHT": 1,
+            "AMPHIBIOUS": 1
+        },
+        "baseShape": "BOREAL_HILLS",
+        "allowRandomBase": true
+    },
+    "BOREAL_FOREST": {
+        "name": "TILE_NAME_FOREST",
+        "desc": "TILE_DESC_FOREST",
+        "climate": "BOREAL",
+        "terrain": ["RUGGED", "CAMOUFLAGE"],
+        "allowedMines": ["LAND"],
+        "passability": {
+            "FOOT": 1,
+            "WHEELED": 1,
+            "TRACKED": 1,
+            "FLIGHT": 1,
+            "AMPHIBIOUS": 1
+        },
+        "baseShape": "BOREAL_FOREST",
+        "allowRandomBase": true
+    },
+    "BOREAL_RAIL": {
+        "name": "TILE_NAME_RAIL",
+        "desc": "TILE_DESC_RAIL",
+        "climate": "BOREAL",
+        "terrain": ["RAIL"],
+        "allowedMines": ["LAND"],
+        "passability": {
+            "FOOT": 1,
+            "WHEELED": 1,
+            "TRACKED": 1,
+            "RAIL": 1,
+            "FLIGHT": 1,
+            "AMPHIBIOUS": 1
+        },
+        "baseShape": "BOREAL_PLAINS",
+        "decoShape": "RAIL"
+    },
+   "ARCTIC_PLAINS": {
+        "name": "TILE_NAME_ARCTIC",
+        "desc": "TILE_DESC_ARCTIC",
+        "climate": "ARCTIC",
+        "terrain": ["UNEVEN", "COVER"],
+        "allowedMines": ["LAND"],
+        "passability": {
+            "FOOT": 1,
+            "WHEELED": 1,
+            "TRACKED": 1,
+            "FLIGHT": 1,
+            "AMPHIBIOUS": 1
+        },
+        "baseShape": "ARCTIC_PLAINS",
+        "allowRandomBase": true
+    },
+    "ARCTIC_ROAD": {
+        "name": "TILE_NAME_ARCTIC",
+        "desc": "TILE_DESC_ARCTIC",
+        "climate": "ARCTIC",
+        "terrain": [],
+        "allowedMines": ["LAND"],
+        "passability": {
+            "FOOT": 1,
+            "WHEELED": 1,
+            "TRACKED": 1,
+            "FLIGHT": 1,
+            "AMPHIBIOUS": 1
+        },
+        "baseShape": "ARCTIC_PLAINS",
+        "decoShape": "ROAD",
+        "allowUnfoldDeco": true
+    },
+    "ARCTIC_SEA": {
+        "name": "TILE_NAME_SEA",
+        "desc": "TILE_DESC_SEA",
+        "climate": "ARCTIC",
+        "terrain": [],
         "passability": {
             "FLIGHT": 1,
             "RUDDER": 1
-        }
+        },
+        "baseShape": "ARCTIC_PLAINS",
+        "decoShape": "SEA"
     },
-    "SWIRL": {
-        "name": "TILE_NAME_SWIRL",
-        "desc": "TILE_DESC_SWIRL",
-        "zLevel": 1,
+    "ARCTIC_RIVER": {
+        "name": "TILE_NAME_RIVER",
+        "desc": "TILE_DESC_RIVER",
+        "climate": "ARCTIC",
+        "terrain": ["SHALLOW"],
+        "passability": {
+            "FLIGHT": 1,
+            "RUDDER": 1,
+            "AMPHIBIOUS": 1
+        },
+        "baseShape": "ARCTIC_PLAINS",
+        "decoShape": "SEA"
+    },
+    "ARCTIC_BRIDGE": {
+        "name": "TILE_NAME_BRIDGE",
+        "desc": "TILE_DESC_BRIDGE",
+        "climate": "ARCTIC",
+        "terrain": [],
+        "allowedMines": ["LAND"],
+        "passability": {
+            "FOOT": 1,
+            "WHEELED": 1,
+            "TRACKED": 1,
+            "FLIGHT": 1,
+            "AMPHIBIOUS": 1
+        },
+        "baseShape": "ARCTIC_PLAINS",
+        "decoShape": "SEA",
+        "topShape": "BRIDGE"
+    },
+    "ARCTIC_MOUNTAIN": {
+        "name": "TILE_NAME_MOUNTAIN",
+        "desc": "TILE_DESC_MOUNTAIN",
+        "climate": "ARCTIC",
+        "terrain": ["PRECIPITOUS", "BUNKER"],
+        "passability": {
+            "FOOT": 1,
+            "FLIGHT": 1,
+            "*": -1
+        },
+        "baseShape": "ARCTIC_MOUNTAIN",
+        "allowRandomBase": true
+    },
+    "ARCTIC_VOLCANO": {
+        "name": "TILE_NAME_VOLCANO",
+        "desc": "TILE_DESC_VOLCANO",
+        "climate": "HELLISH",
+        "terrain": ["IMPASSABLE"],
+        "baseShape": "ARCTIC_PLAINS",
+        "decoShape": "VOLCANO"
+    },
+    "ARCTIC_SHORE": {
+        "name": "TILE_NAME_SHORE",
+        "desc": "TILE_DESC_SHORE",
+        "climate": "ARCTIC", 
+        "terrain": ["SHALLOW", "UNEVEN"],
+        "allowBargePickup": true,
+        "passability": {
+            "*": 1,
+            "RAIL": -1,
+            "STATIONARY": -1
+        },
+        "baseShape":"ARCTIC_PLAINS",
+        "decoShape": "SHORE"
+    },
+    "ARCTIC_RICH_ORE": {
+        "name": "TILE_NAME_RICH_ORE",
+        "desc": "TILE_DESC_RICH_ORE",
+        "resources": 500,
+        "climate": "ARCTIC",
+        "terrain": ["EXTRACTABLE"],
+        "passability": {
+            "FOOT": 1,
+            "WHEELED": 1,
+            "TRACKED": 1,
+            "FLIGHT": 1,
+            "AMPHIBIOUS": 1
+        },
+        "baseShape": "ARCTIC_PLAINS",
+        "decoShape": "ORE",
+        "allowRandomDeco": true
+    },
+    "ARCTIC_USED_ORE": {
+        "name": "TILE_NAME_USED_ORE",
+        "desc": "TILE_DESC_USED_ORE",
+        "resources": 300,
+        "climate": "ARCTIC",
+        "terrain": ["EXTRACTABLE"],
+        "passability": {
+            "FOOT": 1,
+            "WHEELED": 1,
+            "TRACKED": 1,
+            "FLIGHT": 1,
+            "AMPHIBIOUS": 1
+        },
+        "baseShape": "ARCTIC_PLAINS",
+        "decoShape": "ORE_USED",
+        "allowRandomDeco": true
+    },
+    "ARCTIC_DEPLETED_ORE": {
+        "name": "TILE_NAME_DEPLETED_ORE",
+        "desc": "TILE_DESC_DEPLETED_ORE",
+        "climate": "ARCTIC",
+        "terrain": [],
+        "passability": {
+            "FOOT": 1,
+            "WHEELED": 1,
+            "TRACKED": 1,
+            "FLIGHT": 1,
+            "AMPHIBIOUS": 1
+        },
+        "baseShape": "ARCTIC_PLAINS",
+        "decoShape": "ORE_DEPLETED",
+        "allowRandomDeco": true
+    },
+    "ARCTIC_HILL": {
+        "name": "TILE_NAME_HILL",
+        "desc": "TILE_DESC_HILL",
+        "climate": "ARCTIC",
+        "terrain": ["VANTAGE", "RUGGED", "CAMOUFLAGE"],
+        "allowedMines": ["LAND"],
+        "passability": {
+            "FOOT": 1,
+            "WHEELED": 1,
+            "TRACKED": 1,
+            "FLIGHT": 1,
+            "AMPHIBIOUS": 1
+        },
+        "baseShape": "ARCTIC_HILLS",
+        "allowRandomBase": true
+    },
+    "ARCTIC_FOREST": {
+        "name": "TILE_NAME_FOREST",
+        "desc": "TILE_DESC_FOREST",
+        "climate": "ARCTIC",
+        "terrain": ["RUGGED", "CAMOUFLAGE"],
+        "allowedMines": ["LAND"],
+        "passability": {
+            "FOOT": 1,
+            "WHEELED": 1,
+            "TRACKED": 1,
+            "FLIGHT": 1,
+            "AMPHIBIOUS": 1
+        },
+        "baseShape": "ARCTIC_FOREST",
+        "allowRandomBase": true
+    },
+    "ARCTIC_RAIL": {
+        "name": "TILE_NAME_RAIL",
+        "desc": "TILE_DESC_RAIL",
+        "climate": "ARCTIC",
+        "terrain": ["RAIL"],
+        "allowedMines": ["LAND"],
+        "passability": {
+            "FOOT": 1,
+            "WHEELED": 1,
+            "TRACKED": 1,
+            "RAIL": 1,
+            "FLIGHT": 1,
+            "AMPHIBIOUS": 1
+        },
+        "baseShape": "ARCTIC_PLAINS",
+        "decoShape": "RAIL"
+    },
+    "HIGH_BRIDGE": {
+        "name": "TILE_NAME_HIGH_BRIDGE",
+        "desc": "TILE_DESC_HIGH_BRIDGE",
         "climate": "NONE",
-        "terrain": ["TRICKY_WATERS", "COVER"],
+        "terrain": [],
+        "allowedMines": ["LAND"],
         "passability": {
-            "FLIGHT": 1,
-            "RUDDER": 1
-        }
-    },
-    "ROCKS": {
-        "name": "TILE_NAME_ROCKS",
-        "desc": "TILE_DESC_ROCKS",
-        "zLevel": 1,
-        "climate": "NONE",
-        "terrain": ["GARRISON", "DANGEROUS"],
-        "passability": {
-            "FLIGHT": 1,
-            "RUDDER": 1
+            "*": 1,
+            "RAIL": -1,
+            "STATIONARY": -1
         }
     },
     "WASTELAND": {
         "name": "TILE_NAME_WASTELAND",
         "desc": "TILE_DESC_WASTELAND",
-        "zLevel": 0,
         "climate": "NONE",
         "terrain": ["GARRISON", "DANGEROUS"],
         "passability": {

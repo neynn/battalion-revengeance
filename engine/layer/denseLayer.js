@@ -19,6 +19,18 @@ DenseLayer.prototype.fill = function(id) {
     this.defaultValue = id;
 }
 
+DenseLayer.prototype.replaceZero = function(id) {
+    if(typeof id !== "number" || id < MIN_LAYER_DATA_VALUES[this.type] || id > MAX_LAYER_DATA_VALUES[this.type]) {
+        return;
+    }
+
+    for(let i = 0; i < this.buffer.length; i++) {
+        if(this.buffer[i] === 0) {
+            this.buffer[i] = id;
+        }
+    }
+}
+
 DenseLayer.prototype.resize = function(oldWidth, oldHeight, newWidth, newHeight) {
     if(this.type === LAYER_DATA_TYPE.U0) {
         return;

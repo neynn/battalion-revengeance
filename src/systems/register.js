@@ -14,260 +14,228 @@ import { PurchaseEntityAction, PurchaseVTable } from "../action/types/purchaseEn
 import { InterruptAction, InterruptVTable } from "../action/types/interrupt.js";
 import { StartTurnAction, StartTurnVTable } from "../action/types/startTurn.js";
 import { UncloakAction, UncloakVTable } from "../action/types/uncloak.js";
-import { ACTION_TYPE, AUTOTILER_TYPE, TILE_ID, TILE_TYPE } from "../enums.js";
+import { ACTION_TYPE, TILE_SHAPE, TILE_TAG, TILE_TYPE } from "../enums.js";
 import { ToTransportAction, ToTransportVTable } from "../action/types/toTransport.js";
 import { FromTransportAction, FromTransportVTable } from "../action/types/fromTransport.js";
 import { Autotiler } from "../../engine/tile/autotiler.js";
 import { RepairAction, RepairVTable } from "../action/types/repair.js";
 
-const TILE_TAG = {
-    NONE: 0,
-    ROAD: 1 << 0,
-    RIVER: 1 << 1,
-    PATH: 1 << 2,
-    CANYON: 1 << 3,
-    RAIL: 1 << 4,
-    SHORE: 1 << 5,
-    SEA: 1 << 6,
-    SEA_ELEMENT: 1 << 7,
-    BRIDGE_VERTICAL: 1 << 8,
-    BRIDGE_HORIZONTAL: 1 << 9
+const ROAD_FIX_TABLE = {
+    0: 0,
+    1: 5,
+    2: 7,
+    3: 11,
+    4: 6,
+    5: 10,
+    6: 2,
+    7: 14,
+    8: 4,
+    9: 1,
+    10: 9,
+    11: 13,
+    12: 8,
+    13: 12,
+    14: 15,
+    15: 3
 };
 
-const PATH_VALUES = {
-    0: TILE_ID.PATH_0 + 8,
-    1: TILE_ID.PATH_0 + 13,
-    2: TILE_ID.PATH_0 + 12,
-    3: TILE_ID.PATH_0 + 3,
-    4: TILE_ID.PATH_0 + 14,
-    5: TILE_ID.PATH_0 + 0,
-    6: TILE_ID.PATH_0 + 9,
-    7: TILE_ID.NONE,
-    8: TILE_ID.PATH_0 + 11,
-    9: TILE_ID.PATH_0 + 10,
-    10: TILE_ID.PATH_0 + 2,
-    11: TILE_ID.NONE,
-    12: TILE_ID.PATH_0 + 1,
-    13: TILE_ID.NONE,
-    14: TILE_ID.NONE,
-    15: TILE_ID.NONE
+const RIVER_FIX_TABLE = {
+    0: 10,
+    1: 43,
+    2: 46,
+    3: 6,
+    4: 5,
+    5: 45,
+    6: 1,
+    7: 0,
+
+    8: 9,
+    9: 29,
+    10: 30,
+    11: 28,
+    12: 27,
+    13: 44,
+    14: 2,
+    15: 8,
+
+    16: 38,
+    17: 36,
+    18: 4,
+    19: 34,
+    20: 32,
+    21: 41,
+    22: 19,
+    23: 14,
+
+    24: 17,
+    25: 12,
+    26: 7,
+    27: 37,
+    28: 35,
+    29: 42,
+    30: 22,
+    31: 25,
+
+    32: 20,
+    33: 23,
+    34: 3,
+    35: 33,
+    36: 31,
+    37: 40,
+    38: 18,
+    39: 13,
+
+    40: 16,
+    41: 11,
+    42: 39,
+    43: 21,
+    44: 24,
+    45: 15,
+    46: 10,
+    47: 26
 };
 
-const ROAD_VALUES = {
-    0: TILE_ID.ROAD_0 + 0,
-    1: TILE_ID.ROAD_0 + 5,
-    2: TILE_ID.ROAD_0 + 7,
-    3: TILE_ID.ROAD_0 + 11,
-    4: TILE_ID.ROAD_0 + 6,
-    5: TILE_ID.ROAD_0 + 10,
-    6: TILE_ID.ROAD_0 + 2,
-    7: TILE_ID.ROAD_0 + 14,
-    8: TILE_ID.ROAD_0 + 4,
-    9: TILE_ID.ROAD_0 + 1,
-    10: TILE_ID.ROAD_0 + 9,
-    11: TILE_ID.ROAD_0 + 13,
-    12: TILE_ID.ROAD_0 + 8,
-    13: TILE_ID.ROAD_0 + 12,
-    14: TILE_ID.ROAD_0 + 15,
-    15: TILE_ID.ROAD_0 + 3
+const PATH_FIX_TABLE = {
+    0: 8,
+    1: 13,
+    2: 12,
+    3: 3,
+    4: 14,
+    5: 0,
+    6: 9,
+    7: 4, //Used for manual placement with PATH_FORM!
+    8: 11,
+    9: 10,
+    10: 2,
+    11: 5, //Used for manual placement with PATH_FORM!
+    12: 1,
+    13: 6, //Used for manual placement with PATH_FORM!
+    14: 7, //Used for manual placement with PATH_FORM!
+    15: 15//Used for manual placement with PATH_FORM!
 };
 
-const RIVER_VALUES = {
-    0: TILE_ID.RIVER_0 + 10,
-    1: TILE_ID.RIVER_0 + 43,
-    2: TILE_ID.RIVER_0 + 46,
-    3: TILE_ID.RIVER_0 + 6,
-    4: TILE_ID.RIVER_0 + 5,
-    5: TILE_ID.RIVER_0 + 45,
-    6: TILE_ID.RIVER_0 + 1,
-    7: TILE_ID.RIVER_0 + 0,
-
-    8: TILE_ID.RIVER_0 + 9,
-    9: TILE_ID.RIVER_0 + 29,
-    10: TILE_ID.RIVER_0 + 30,
-    11: TILE_ID.RIVER_0 + 28,
-    12: TILE_ID.RIVER_0 + 27,
-    13: TILE_ID.RIVER_0 + 44,
-    14: TILE_ID.RIVER_0 + 2,
-    15: TILE_ID.RIVER_0 + 8,
-
-    16: TILE_ID.RIVER_0 + 38,
-    17: TILE_ID.RIVER_0 + 36,
-    18: TILE_ID.RIVER_0 + 4,
-    19: TILE_ID.RIVER_0 + 34,
-    20: TILE_ID.RIVER_0 + 32,
-    21: TILE_ID.RIVER_0 + 41,
-    22: TILE_ID.RIVER_0 + 19,
-    23: TILE_ID.RIVER_0 + 14,
-
-    24: TILE_ID.RIVER_0 + 17,
-    25: TILE_ID.RIVER_0 + 12,
-    26: TILE_ID.RIVER_0 + 7,
-    27: TILE_ID.RIVER_0 + 37,
-    28: TILE_ID.RIVER_0 + 35,
-    29: TILE_ID.RIVER_0 + 42,
-    30: TILE_ID.RIVER_0 + 22,
-    31: TILE_ID.RIVER_0 + 25,
-
-    32: TILE_ID.RIVER_0 + 20,
-    33: TILE_ID.RIVER_0 + 23,
-    34: TILE_ID.RIVER_0 + 3,
-    35: TILE_ID.RIVER_0 + 33,
-    36: TILE_ID.RIVER_0 + 31,
-    37: TILE_ID.RIVER_0 + 40,
-    38: TILE_ID.RIVER_0 + 18,
-    39: TILE_ID.RIVER_0 + 13,
-
-    40: TILE_ID.RIVER_0 + 16,
-    41: TILE_ID.RIVER_0 + 11,
-    42: TILE_ID.RIVER_0 + 39,
-    43: TILE_ID.RIVER_0 + 21,
-    44: TILE_ID.RIVER_0 + 24,
-    45: TILE_ID.RIVER_0 + 15,
-    46: TILE_ID.RIVER_0 + 10,
-    47: TILE_ID.RIVER_0 + 26
+const SHORE_FIX_TABLE = {
+    0: 0, //NO
+    1: 8,
+    2: 10,
+    3: 2,
+    4: 9,
+    5: 0,
+    6: -1, //NO 
+    7: 4,
+    8: 11,
+    9: -1, //NO
+    10: 3,
+    11: 6,
+    12: 1,
+    13: 5,
+    14: 7,
+    15: -1 //NO
 };
 
-const SEA_VALUES = {
-    0: TILE_ID.SEA_0 + 10,
-    1: TILE_ID.SEA_0 + 43,
-    2: TILE_ID.SEA_0 + 46,
-    3: TILE_ID.SEA_0 + 6,
-    4: TILE_ID.SEA_0 + 5,
-    5: TILE_ID.SEA_0 + 45,
-    6: TILE_ID.SEA_0 + 1,
-    7: TILE_ID.SEA_0 + 0,
+const registerShape = function(tileManager, shapeID, texture, animation) {
+    const shape = tileManager.getTileShape(shapeID);
 
-    8: TILE_ID.SEA_0 + 9,
-    9: TILE_ID.SEA_0 + 29,
-    10: TILE_ID.SEA_0 + 30,
-    11: TILE_ID.SEA_0 + 28,
-    12: TILE_ID.SEA_0 + 27,
-    13: TILE_ID.SEA_0 + 44,
-    14: TILE_ID.SEA_0 + 2,
-    15: TILE_ID.SEA_0 + 8,
-
-    16: TILE_ID.SEA_0 + 38,
-    17: TILE_ID.SEA_0 + 36,
-    18: TILE_ID.SEA_0 + 4,
-    19: TILE_ID.SEA_0 + 34,
-    20: TILE_ID.SEA_0 + 32,
-    21: TILE_ID.SEA_0 + 41,
-    22: TILE_ID.SEA_0 + 19,
-    23: TILE_ID.SEA_0 + 14,
-
-    24: TILE_ID.SEA_0 + 17,
-    25: TILE_ID.SEA_0 + 12,
-    26: TILE_ID.SEA_0 + 7,
-    27: TILE_ID.SEA_0 + 37,
-    28: TILE_ID.SEA_0 + 35,
-    29: TILE_ID.SEA_0 + 42,
-    30: TILE_ID.SEA_0 + 22,
-    31: TILE_ID.SEA_0 + 25,
-
-    32: TILE_ID.SEA_0 + 20,
-    33: TILE_ID.SEA_0 + 23,
-    34: TILE_ID.SEA_0 + 3,
-    35: TILE_ID.SEA_0 + 33,
-    36: TILE_ID.SEA_0 + 31,
-    37: TILE_ID.SEA_0 + 40,
-    38: TILE_ID.SEA_0 + 18,
-    39: TILE_ID.SEA_0 + 13,
-
-    40: TILE_ID.SEA_0 + 16,
-    41: TILE_ID.SEA_0 + 11,
-    42: TILE_ID.SEA_0 + 39,
-    43: TILE_ID.SEA_0 + 21,
-    44: TILE_ID.SEA_0 + 24,
-    45: TILE_ID.SEA_0 + 15,
-    46: TILE_ID.SEA_0 + 10,
-    47: TILE_ID.SEA_0 + 26
-};
-
-export const loadVisualTiles = function(gameContext) {
-    const { tileManager } = gameContext;
-
-    tileManager.registerVisual(TILE_ID.GRASS, "tile:plains", "plains_1");
-    tileManager.registerVisual(TILE_ID.BOREAL, "tile:boreal", "boreal_1");
-    tileManager.registerVisual(TILE_ID.ARCTIC, "tile:arctic", "arctic_1");
-    tileManager.registerVisualsAuto(TILE_ID.ROAD_0, "tile:road", "", 16);
-    tileManager.registerVisual(TILE_ID.VOLANO, "tile:volcano", "ANIMATION_0");
-
-    //Rivers and sea share the same tile set... stupid, I know.
-    tileManager.registerVisualsAuto(TILE_ID.SEA_0, "tile:river", "ANIMATION_", 48);
-    tileManager.registerVisualsAuto(TILE_ID.RIVER_0, "tile:river", "ANIMATION_", 48);
-
-    tileManager.registerVisualsAuto(TILE_ID.SHORE_0, "tile:shore", "ANIMATION_", 12);
-    tileManager.registerVisualsAuto(TILE_ID.ISLAND_1, "tile:water", "ANIMATION_ISLAND_", 4);
-    tileManager.registerVisualsAuto(TILE_ID.SWIRL_1, "tile:water", "ANIMATION_SWIRL_", 4);
-    tileManager.registerVisualsAuto(TILE_ID.ROCKS_1, "tile:water", "ANIMATION_ROCKS_", 4);
-    tileManager.registerVisual(TILE_ID.OVERLAY_MOVE, "tile:other", "overlay_0");
-    tileManager.registerVisual(TILE_ID.OVERLAY_MOVE_ATTACK, "tile:other", "overlay_1");
-    tileManager.registerVisual(TILE_ID.OVERLAY_ATTACK_LIGHT, "tile:other", "overlay_2");
-    tileManager.registerVisual(TILE_ID.OVERLAY_ATTACK, "tile:other", "overlay_3");
-    tileManager.registerVisualsAuto(TILE_ID.PATH_0, "tile:path", "", 16);
-    tileManager.registerVisual(TILE_ID.JAMMER, "tile:other", "jammer");
-    tileManager.registerVisual(TILE_ID.ORE_LEFT, "tile:ore_deposit", "LEFT");
-    tileManager.registerVisual(TILE_ID.ORE_RIGHT, "tile:ore_deposit", "RIGHT");
-    tileManager.registerVisual(TILE_ID.ORE_LEFT_USED, "tile:ore_deposit", "LEFT_USED");
-    tileManager.registerVisual(TILE_ID.ORE_RIGHT_USED, "tile:ore_deposit", "RIGHT_USED");
-    tileManager.registerVisual(TILE_ID.ORE_LEFT_DEPLETED, "tile:ore_deposit", "LEFT_DEPLETED");
-    tileManager.registerVisual(TILE_ID.ORE_RIGHT_DEPLETED, "tile:ore_deposit", "RIGHT_DEPLETED");
-    tileManager.registerVisualsAuto(TILE_ID.CANYON_0, "tile:canyon", "", 48);
-    tileManager.registerVisualsAuto(TILE_ID.RAIL_0, "tile:rail", "", 16);
-
-    tileManager.registerVisual(TILE_ID.MINE_LAND, "tile:other", "mine_0");
-    tileManager.registerVisual(TILE_ID.MINE_SEA, "tile:other", "mine_1");
-    tileManager.registerVisual(TILE_ID.MARKER_WEAK, "tile:other", "marker_weak");
-    tileManager.registerVisual(TILE_ID.MARKER, "tile:other", "marker");
-    tileManager.registerVisual(TILE_ID.MARKER_PROTECTED, "tile:other", "marker_protected");
-    tileManager.registerVisual(TILE_ID.CASH_BOX, "tile:other", "cash_box");
-
-    tileManager.registerVisual(TILE_ID.JUNGLE_1, "tile:large_tiles", "jungle_1");
-    tileManager.registerVisual(TILE_ID.JUNGLE_2, "tile:large_tiles", "jungle_2");
-    tileManager.registerVisual(TILE_ID.JUNGLE_3, "tile:large_tiles", "jungle_3");
-    tileManager.registerVisual(TILE_ID.JUNGLE_4, "tile:large_tiles", "jungle_4");
-
-    tileManager.registerVisual(TILE_ID.MANGROVE_1, "tile:large_tiles", "mangrove_1");
-    tileManager.registerVisual(TILE_ID.MANGROVE_2, "tile:large_tiles", "mangrove_2");
-    tileManager.registerVisual(TILE_ID.MANGROVE_3, "tile:large_tiles", "mangrove_3");
-    tileManager.registerVisual(TILE_ID.MANGROVE_4, "tile:large_tiles", "mangrove_4");
-
-    tileManager.registerVisuals(TILE_ID.PLAINS_GROUND_1, "tile:plains", [
-        "plains_1", "plains_2", "plains_3", "plains_4", "plains_5", "plains_6", "plains_7", "plains_8",
-        "shrub_1", "shrub_2", "shrub_3", "shrub_4", "shrub_5",
-        "forest_1", "forest_2", "forest_3", "forest_4",
-        "mountain_1", "mountain_2", "mountain_3", "mountain_4", "megamountain",
-        "hills_1", "hills_2", "hills_3", "hills_4"
-    ]);
-    
-    tileManager.registerVisuals(TILE_ID.BOREAL_GROUND_1, "tile:boreal", [
-        "boreal_1", "boreal_2", "boreal_3", "boreal_4", "boreal_5", "boreal_6", "boreal_7", "boreal_8",
-        "forest_1", "forest_2", "forest_3", "forest_4",
-        "mountain_1", "mountain_2", "mountain_3", "mountain_4", "megamountain",
-        "hills_1", "hills_2", "hills_3", "hills_4"
-    ]);
-
-    tileManager.registerVisuals(TILE_ID.ARCTIC_GROUND_1, "tile:arctic", [
-        "arctic_1", "arctic_2", "arctic_3", "arctic_4", "arctic_5", "arctic_6", "arctic_7", "arctic_8",
-        "forest_1", "forest_2", "forest_3", "forest_4",
-        "mountain_1", "mountain_2", "mountain_3", "mountain_4", "megamountain",
-        "hills_1", "hills_2", "hills_3", "hills_4"
-    ]);
-
-    tileManager.registerVisual(TILE_ID.BRIDGE_0, "tile:bridge", "0");
-    tileManager.registerVisual(TILE_ID.BRIDGE_1, "tile:bridge", "1");
-    tileManager.registerVisual(TILE_ID.BRIDGE_2, "tile:bridge", "2");
-    tileManager.registerVisual(TILE_ID.BRIDGE_3, "tile:bridge", "3");
-    tileManager.registerVisual(TILE_ID.BRIDGE_4, "tile:bridge", "4");
-    tileManager.registerVisual(TILE_ID.BRIDGE_5, "tile:bridge", "5");
-    tileManager.registerVisual(TILE_ID.BRIDGE_6, "tile:bridge", "6");
-    tileManager.registerVisual(TILE_ID.BRIDGE_7, "tile:bridge", "7");
-
-    tileManager.registerVisual(TILE_ID.HIGH_BRIDGE_0, "tile:bridge", "8");
-    tileManager.registerVisual(TILE_ID.HIGH_BRIDGE_1, "tile:bridge", "9");
+    shape.addForm(tileManager.getAnimationID(texture, animation));
 }
 
+const registerShapesWithCountAndName = function(tileManager, shapeID, texture, name, count) {
+    const shape = tileManager.getTileShape(shapeID);
+
+    for(let i = 0; i < count; i++) {
+        shape.addForm(tileManager.getAnimationID(texture, name + i));
+    }
+}
+
+const registerShapesWithCountAndFixTableAndName = function(tileManager, shapeID, texture, name, count, fixTable) {
+    const shape = tileManager.getTileShape(shapeID);
+
+    for(let i = 0; i < count; i++) {
+        shape.addForm(0);
+    }
+
+    for(let i = 0; i < count; i++) {
+        const index = fixTable[i];
+
+        if(index !== undefined && index !== -1) {
+            shape.setForm(i, tileManager.getAnimationID(texture, name + index));
+        }
+    }
+}
+
+const registerShapesWithList = function(tileManager, shapeID, texture, list) {
+    const shape = tileManager.getTileShape(shapeID);
+
+    for(const animation of list) {
+        shape.addForm(tileManager.getAnimationID(texture, animation));
+    }
+}
+
+export const createTileShapes = function(gameContext) {
+    const { tileManager, typeRegistry } = gameContext;
+
+    for(let i = 0; i < TILE_SHAPE._COUNT; i++) {
+        tileManager.createShape();
+    }
+
+    const setupAutotilerForShape = (shapeID, autotilerType, tags, reactiveAutoTags) => {
+        const shape = tileManager.getTileShape(shapeID);
+
+        shape.autoType = autotilerType;
+        shape.autoTags = tags;
+        shape.reactiveAutoTags = reactiveAutoTags;
+    }
+
+    registerShapesWithList(tileManager, TILE_SHAPE.GRASS_PLAINS, "tile:plains", ["plains_1", "plains_2", "plains_3", "plains_4", "plains_5", "plains_6", "plains_7", "plains_8"]);
+    registerShapesWithList(tileManager, TILE_SHAPE.BOREAL_PLAINS, "tile:boreal", ["boreal_1", "boreal_2", "boreal_3", "boreal_4", "boreal_5", "boreal_6", "boreal_7", "boreal_8"]);
+    registerShapesWithList(tileManager, TILE_SHAPE.ARCTIC_PLAINS, "tile:arctic", ["arctic_1", "arctic_2", "arctic_3", "arctic_4", "arctic_5", "arctic_6", "arctic_7", "arctic_8"]);
+    registerShapesWithCountAndFixTableAndName(tileManager, TILE_SHAPE.ROAD, "tile:road", "", 16, ROAD_FIX_TABLE);
+    registerShape(tileManager, TILE_SHAPE.VOLCANO, "tile:volcano", "ANIMATION_0");
+    registerShapesWithCountAndFixTableAndName(tileManager, TILE_SHAPE.RIVER, "tile:river", "ANIMATION_", 48, RIVER_FIX_TABLE);
+    registerShapesWithCountAndFixTableAndName(tileManager, TILE_SHAPE.SEA, "tile:river", "ANIMATION_", 48, RIVER_FIX_TABLE);
+    registerShapesWithCountAndFixTableAndName(tileManager, TILE_SHAPE.SHORE, "tile:shore", "ANIMATION_", 16, SHORE_FIX_TABLE);
+    registerShapesWithCountAndName(tileManager, TILE_SHAPE.ISLAND, "tile:water", "ANIMATION_ISLAND_", 4);
+    registerShapesWithCountAndName(tileManager, TILE_SHAPE.SWIRL, "tile:water", "ANIMATION_SWIRL_", 4);
+    registerShapesWithCountAndName(tileManager, TILE_SHAPE.ROCKS, "tile:water", "ANIMATION_ROCKS_", 4);
+    registerShapesWithCountAndFixTableAndName(tileManager, TILE_SHAPE.PATH, "tile:path", "", 16, PATH_FIX_TABLE);
+
+    registerShapesWithList(tileManager, TILE_SHAPE.ORE, "tile:ore_deposit", ["LEFT", "RIGHT"]);
+    registerShapesWithList(tileManager, TILE_SHAPE.ORE_USED, "tile:ore_deposit", ["LEFT_USED", "RIGHT_USED"]);
+    registerShapesWithList(tileManager, TILE_SHAPE.ORE_DEPLETED, "tile:ore_deposit", ["LEFT_DEPLETED", "RIGHT_DEPLETED"]);
+    registerShapesWithCountAndName(tileManager, TILE_SHAPE.CANYON, "tile:canyon", "", 48);
+    registerShapesWithCountAndName(tileManager, TILE_SHAPE.RAIL, "tile:rail", "", 16);
+    registerShapesWithList(tileManager, TILE_SHAPE.JUNGLE, "tile:large_tiles", ["jungle_1", "jungle_2", "jungle_3", "jungle_4"]);
+    registerShapesWithList(tileManager, TILE_SHAPE.MANGROVE, "tile:large_tiles", ["mangrove_1", "mangrove_2", "mangrove_3", "mangrove_4"]);
+    registerShapesWithList(tileManager, TILE_SHAPE.GRASS_SHRUB, "tile:plains", ["shrub_1", "shrub_2", "shrub_3", "shrub_4", "shrub_5"]);
+    registerShapesWithList(tileManager, TILE_SHAPE.GRASS_FOREST, "tile:plains", ["forest_1", "forest_2", "forest_3", "forest_4"]);
+    registerShapesWithList(tileManager, TILE_SHAPE.GRASS_MOUNTAIN, "tile:plains", ["mountain_1", "mountain_2", "mountain_3", "mountain_4", "megamountain"]);
+    registerShapesWithList(tileManager, TILE_SHAPE.GRASS_HILLS, "tile:plains", ["hills_1", "hills_2", "hills_3", "hills_4"]);
+    registerShapesWithList(tileManager, TILE_SHAPE.BOREAL_FOREST, "tile:boreal", ["forest_1", "forest_2", "forest_3", "forest_4"]);
+    registerShapesWithList(tileManager, TILE_SHAPE.BOREAL_MOUNTAIN, "tile:boreal", ["mountain_1", "mountain_2", "mountain_3", "mountain_4", "megamountain"]);
+    registerShapesWithList(tileManager, TILE_SHAPE.BOREAL_HILLS, "tile:boreal", ["hills_1", "hills_2", "hills_3", "hills_4"]);
+    registerShapesWithList(tileManager, TILE_SHAPE.ARCTIC_FOREST, "tile:arctic", ["forest_1", "forest_2", "forest_3", "forest_4"]);
+    registerShapesWithList(tileManager, TILE_SHAPE.ARCTIC_MOUNTAIN, "tile:arctic", ["mountain_1", "mountain_2", "mountain_3", "mountain_4", "megamountain"]);
+    registerShapesWithList(tileManager, TILE_SHAPE.ARCTIC_HILLS, "tile:arctic", ["hills_1", "hills_2", "hills_3", "hills_4"]);
+    registerShapesWithList(tileManager, TILE_SHAPE.BRIDGE, "tile:bridge", ["0", "1", "2", "3", "4", "5", "6", "7"]);
+    registerShapesWithList(tileManager, TILE_SHAPE.HIGH_BRIDGE, "tile:bridge", ["8", "9"]);
+    registerShapesWithList(tileManager, TILE_SHAPE.MINE, "tile:other", ["mine_0", "mine_1"]);
+    registerShapesWithList(tileManager, TILE_SHAPE.OTHER, "tile:other", ["marker_weak", "marker", "marker_protected", "cash_box", "overlay_0", "overlay_1", "overlay_2", "overlay_3", "jammer"]);
+
+    setupAutotilerForShape(TILE_SHAPE.ROAD, Autotiler.TYPE.MIN_4, TILE_TAG.ROAD, TILE_TAG.ROAD | TILE_TAG.BRIDGE);
+    setupAutotilerForShape(TILE_SHAPE.RIVER, Autotiler.TYPE.MIN_8, TILE_TAG.RIVER, TILE_TAG.RIVER | TILE_TAG.SHORE | TILE_TAG.SEA_ELEMENT);
+    setupAutotilerForShape(TILE_SHAPE.SEA, Autotiler.TYPE.MIN_8, TILE_TAG.SEA, TILE_TAG.SEA | TILE_TAG.SHORE | TILE_TAG.SEA_ELEMENT);
+    setupAutotilerForShape(TILE_SHAPE.BRIDGE, Autotiler.TYPE.NONE, TILE_TAG.BRIDGE, TILE_TAG.NONE);
+    setupAutotilerForShape(TILE_SHAPE.SHORE, Autotiler.TYPE.MIN_4, TILE_TAG.SHORE, TILE_TAG.SEA | TILE_TAG.RIVER | TILE_TAG.SEA_ELEMENT | TILE_TAG.SHORE);
+    setupAutotilerForShape(TILE_SHAPE.ISLAND, Autotiler.TYPE.NONE, TILE_TAG.SEA_ELEMENT, TILE_TAG.NONE);
+    setupAutotilerForShape(TILE_SHAPE.SWIRL, Autotiler.TYPE.NONE, TILE_TAG.SEA_ELEMENT, TILE_TAG.NONE);
+    setupAutotilerForShape(TILE_SHAPE.ROCKS, Autotiler.TYPE.NONE, TILE_TAG.SEA_ELEMENT, TILE_TAG.NONE);
+    setupAutotilerForShape(TILE_SHAPE.RAIL, Autotiler.TYPE.MIN_4, TILE_TAG.RAIL, TILE_TAG.RAIL);
+    setupAutotilerForShape(TILE_SHAPE.CANYON, Autotiler.TYPE.MIN_8, TILE_TAG.CANYON, TILE_TAG.CANYON);
+    setupAutotilerForShape(TILE_SHAPE.MANGROVE, Autotiler.TYPE.NONE, TILE_TAG.SEA_ELEMENT, TILE_TAG.NONE);
+    setupAutotilerForShape(TILE_SHAPE.HIGH_BRIDGE, Autotiler.TYPE.NONE, TILE_TAG.BRIDGE, TILE_TAG.NONE);
+}
+
+/*
 export const loadTiles = function(gameContext) {
     const { tileManager } = gameContext;
 
@@ -300,18 +268,18 @@ export const loadTiles = function(gameContext) {
     tileManager.registerTileGroup(TILE_ID.PLAINS_MOUNTAIN_1, TILE_ID.PLAINS_MOUNTAIN_5, TILE_TYPE.MOUNTAIN);
     tileManager.registerTileGroup(TILE_ID.PLAINS_HILLS_1, TILE_ID.PLAINS_HILLS_4, TILE_TYPE.HILL);
 
-    tileManager.registerTile(TILE_ID.BRIDGE_0, TILE_TYPE.BRIDGE, TILE_TAG.BRIDGE_VERTICAL);
-    tileManager.registerTile(TILE_ID.BRIDGE_1, TILE_TYPE.BRIDGE, TILE_TAG.BRIDGE_VERTICAL);
-    tileManager.registerTile(TILE_ID.BRIDGE_2, TILE_TYPE.BRIDGE, TILE_TAG.BRIDGE_VERTICAL);
-    tileManager.registerTile(TILE_ID.BRIDGE_3, TILE_TYPE.BRIDGE, TILE_TAG.BRIDGE_VERTICAL);
+    tileManager.registerTile(TILE_ID.BRIDGE_0, TILE_TYPE.BRIDGE, TILE_TAG.BRIDGE);
+    tileManager.registerTile(TILE_ID.BRIDGE_1, TILE_TYPE.BRIDGE, TILE_TAG.BRIDGE);
+    tileManager.registerTile(TILE_ID.BRIDGE_2, TILE_TYPE.BRIDGE, TILE_TAG.BRIDGE);
+    tileManager.registerTile(TILE_ID.BRIDGE_3, TILE_TYPE.BRIDGE, TILE_TAG.BRIDGE);
 
-    tileManager.registerTile(TILE_ID.BRIDGE_4, TILE_TYPE.BRIDGE, TILE_TAG.BRIDGE_HORIZONTAL);
-    tileManager.registerTile(TILE_ID.BRIDGE_5, TILE_TYPE.BRIDGE, TILE_TAG.BRIDGE_HORIZONTAL);
-    tileManager.registerTile(TILE_ID.BRIDGE_6, TILE_TYPE.BRIDGE, TILE_TAG.BRIDGE_HORIZONTAL);
-    tileManager.registerTile(TILE_ID.BRIDGE_7, TILE_TYPE.BRIDGE, TILE_TAG.BRIDGE_HORIZONTAL);
+    tileManager.registerTile(TILE_ID.BRIDGE_4, TILE_TYPE.BRIDGE, TILE_TAG.BRIDGE);
+    tileManager.registerTile(TILE_ID.BRIDGE_5, TILE_TYPE.BRIDGE, TILE_TAG.BRIDGE);
+    tileManager.registerTile(TILE_ID.BRIDGE_6, TILE_TYPE.BRIDGE, TILE_TAG.BRIDGE);
+    tileManager.registerTile(TILE_ID.BRIDGE_7, TILE_TYPE.BRIDGE, TILE_TAG.BRIDGE);
 
-    tileManager.registerTile(TILE_ID.HIGH_BRIDGE_0, TILE_TYPE.HIGH_BRIDGE, TILE_TAG.BRIDGE_VERTICAL);
-    tileManager.registerTile(TILE_ID.HIGH_BRIDGE_1, TILE_TYPE.HIGH_BRIDGE, TILE_TAG.BRIDGE_HORIZONTAL);
+    tileManager.registerTile(TILE_ID.HIGH_BRIDGE_0, TILE_TYPE.HIGH_BRIDGE, TILE_TAG.BRIDGE);
+    tileManager.registerTile(TILE_ID.HIGH_BRIDGE_1, TILE_TYPE.HIGH_BRIDGE, TILE_TAG.BRIDGE);
 
     //AUTOTILERS
     tileManager.registerAutotilerGroup(TILE_ID.ROAD_0, TILE_ID.ROAD_15, AUTOTILER_TYPE.ROAD);
@@ -325,13 +293,13 @@ export const loadTiles = function(gameContext) {
     //TODO(neyn): Add boreal tiles!
 
     tileManager.loadAutotiler(AUTOTILER_TYPE.PATH, Autotiler.TYPE.MIN_4, TILE_TAG.PATH);
-    tileManager.loadAutotiler(AUTOTILER_TYPE.ROAD, Autotiler.TYPE.MIN_4, TILE_TAG.ROAD | TILE_TAG.BRIDGE_HORIZONTAL | TILE_TAG.BRIDGE_VERTICAL);
+    tileManager.loadAutotiler(AUTOTILER_TYPE.ROAD, Autotiler.TYPE.MIN_4, TILE_TAG.ROAD | TILE_TAG.BRIDGE | TILE_TAG.BRIDGE);
     tileManager.loadAutotiler(AUTOTILER_TYPE.RAIL, Autotiler.TYPE.MIN_4, TILE_TAG.RAIL);
     tileManager.loadAutotiler(AUTOTILER_TYPE.RIVER, Autotiler.TYPE.MIN_8, TILE_TAG.RIVER | TILE_TAG.SHORE | TILE_TAG.SEA_ELEMENT);
     tileManager.loadAutotiler(AUTOTILER_TYPE.SEA, Autotiler.TYPE.MIN_8, TILE_TAG.SEA | TILE_TAG.SHORE | TILE_TAG.SEA_ELEMENT);
     tileManager.loadAutotiler(AUTOTILER_TYPE.CANYON, Autotiler.TYPE.MIN_8, TILE_TAG.CANYON);
-    tileManager.loadAutotiler(AUTOTILER_TYPE.BRIDGE_HORIZONTAL, Autotiler.TYPE.MIN_2_HORIZONTAL, TILE_TAG.BRIDGE_HORIZONTAL);
-    tileManager.loadAutotiler(AUTOTILER_TYPE.BRIDGE_VERTICAL, Autotiler.TYPE.MIN_2_VERTICAL, TILE_TAG.BRIDGE_VERTICAL);
+    tileManager.loadAutotiler(AUTOTILER_TYPE.BRIDGE_HORIZONTAL, Autotiler.TYPE.MIN_2_HORIZONTAL, TILE_TAG.BRIDGE);
+    tileManager.loadAutotiler(AUTOTILER_TYPE.BRIDGE_VERTICAL, Autotiler.TYPE.MIN_2_VERTICAL, TILE_TAG.BRIDGE);
 
     tileManager.loadAutotilerValues(AUTOTILER_TYPE.PATH, PATH_VALUES);
     tileManager.loadAutotilerValues(AUTOTILER_TYPE.ROAD, ROAD_VALUES);
@@ -353,28 +321,8 @@ export const loadTiles = function(gameContext) {
         2: TILE_ID.BRIDGE_6,
         3: TILE_ID.BRIDGE_5
     });
-
-    //VARIANTS
-    tileManager.registerVariantGroup(TILE_ID.ISLAND_1, TILE_ID.ISLAND_4);
-    tileManager.registerVariantGroup(TILE_ID.SWIRL_1, TILE_ID.SWIRL_4);
-    tileManager.registerVariantGroup(TILE_ID.ROCKS_1, TILE_ID.ROCKS_4);
-
-    tileManager.registerVariantGroup(TILE_ID.PLAINS_GROUND_1, TILE_ID.PLAINS_GROUND_8);
-    tileManager.registerVariantGroup(TILE_ID.PLAINS_SHRUB_1, TILE_ID.PLAINS_SHRUB_5);
-    tileManager.registerVariantGroup(TILE_ID.PLAINS_FOREST_1, TILE_ID.PLAINS_FOREST_4);
-    tileManager.registerVariantGroup(TILE_ID.PLAINS_MOUNTAIN_1, TILE_ID.PLAINS_MOUNTAIN_5);
-    tileManager.registerVariantGroup(TILE_ID.PLAINS_HILLS_1, TILE_ID.PLAINS_HILLS_4);
-
-    tileManager.registerVariantGroup(TILE_ID.BOREAL_GROUND_1, TILE_ID.BOREAL_GROUND_8);
-    tileManager.registerVariantGroup(TILE_ID.BOREAL_FOREST_1, TILE_ID.BOREAL_FOREST_4);
-    tileManager.registerVariantGroup(TILE_ID.BOREAL_MOUNTAIN_1, TILE_ID.BOREAL_MOUNTAIN_5);
-    tileManager.registerVariantGroup(TILE_ID.BOREAL_HILLS_1, TILE_ID.BOREAL_HILLS_4);
-
-    tileManager.registerVariantGroup(TILE_ID.ARCTIC_GROUND_1, TILE_ID.ARCTIC_GROUND_8);
-    tileManager.registerVariantGroup(TILE_ID.ARCTIC_FOREST_1, TILE_ID.ARCTIC_FOREST_4);
-    tileManager.registerVariantGroup(TILE_ID.ARCTIC_MOUNTAIN_1, TILE_ID.ARCTIC_MOUNTAIN_5);
-    tileManager.registerVariantGroup(TILE_ID.ARCTIC_HILLS_1, TILE_ID.ARCTIC_HILLS_4);
 }
+*/
 
 export const registerActionVTables = function(gameContext) {
     const { world } = gameContext;

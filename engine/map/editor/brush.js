@@ -1,7 +1,9 @@
+import { MAX_TILE_SHAPES } from "../../engine_constants.js";
 import { TileManager } from "../../tile/tileManager.js";
 
 export const Brush = function() {
     this.id = TileManager.TILE_ID.INVALID;
+    this.forms = new Uint8Array(MAX_TILE_SHAPES);
     this.name = "";
     this.previousID = TileManager.TILE_ID.INVALID;
     this.previousName = "";
@@ -12,6 +14,12 @@ export const Brush = function() {
 Brush.prototype.setSize = function(width, height) {
     this.width = width;
     this.height = height;
+}
+
+Brush.prototype.copyForms = function(forms) {
+    for(let i = 0; i < MAX_TILE_SHAPES; i++) {
+        this.forms[i] = forms[i];
+    }
 }
 
 Brush.prototype.setBrush = function(id, name) {
@@ -61,4 +69,5 @@ Brush.prototype.enableEraser = function() {
 Brush.prototype.reset = function() {
     this.name = "";
     this.id = TileManager.TILE_ID.INVALID;
+    this.forms.fill(0);
 }

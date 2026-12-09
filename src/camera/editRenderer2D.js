@@ -2,8 +2,7 @@ import { getCursorTile } from "../../engine/camera/contextHelper.js";
 import { MapEditor } from "../../engine/map/editor/mapEditor.js";
 import { Renderer2D } from "../../engine/renderer/renderer2D.js";
 import { TileManager } from "../../engine/tile/tileManager.js";
-import { LAYER_TYPE, TILE_ID } from "../enums.js";
-import { BattalionMap } from "../map/battalionMap.js";
+import { LAYER_TYPE, OTHER_FORM, TILE_SHAPE } from "../enums.js";
 import { EditorController } from "../states/mapEditor/editorController.js";
 import { BattalionRenderer2D } from "./battalionRenderer2D.js";
 
@@ -21,84 +20,6 @@ export const EditRenderer2D = function(controller) {
 
 EditRenderer2D.prototype = Object.create(BattalionRenderer2D.prototype);
 EditRenderer2D.prototype.constructor = EditRenderer2D;
-
-/**
- * 
- * @param {*} gameContext 
- * @param {Camera2D} camera 
- * @param {Display} display 
- * @param {WorldMap} worldMap 
- * @returns 
- */
-EditRenderer2D.prototype.drawTiles = function(gameContext, camera, display, worldMap) {
-    const { tileManager } = gameContext;
-    const { context } = display;
-    const mapEditor = this.controller.editor;
-
-    const bottomLayer = worldMap.getLayer(BattalionMap.LAYER.BOTTOM);
-    const middleLayer = worldMap.getLayer(BattalionMap.LAYER.MIDDLE);
-    const topLayer = worldMap.getLayer(BattalionMap.LAYER.TOP);
-
-    const bottomBuffer = bottomLayer.buffer;
-    const bottomAlpha = mapEditor.getLayerAlpha(BattalionMap.LAYER.BOTTOM);
-    const middleBuffer = middleLayer.buffer;
-    const middleAlpha = mapEditor.getLayerAlpha(BattalionMap.LAYER.MIDDLE);
-    const topBuffer = topLayer.buffer;
-    const topAlpha = mapEditor.getLayerAlpha(BattalionMap.LAYER.TOP);
-
-    const wTileX = camera.tileX;
-    const wTileY = camera.tileY;
-    const startX = camera.startX;
-    const startY = camera.startY;
-    const endX = camera.endX;
-    const endY = camera.endY;
-    const mapWidth = camera.mapWidth;
-    const tileWidth = camera.tileWidth;
-    const tileHeight = camera.tileHeight;
-    const viewportX = camera.fOffsetX;
-    const viewportY = camera.fOffsetY;
-
-    let tileCount = 0;
-    let renderY = (startY - wTileY) * tileHeight - viewportY;
-
-    display.setAlpha(1);
-    
-    for(let i = startY; i <= endY; i++) {
-        let index = i * mapWidth + startX;
-        let renderX = (startX - wTileX) * tileWidth - viewportX;
-
-        for(let j = startX; j <= endX; j++) {
-            const bottomID = bottomBuffer[index];
-            const middleID = middleBuffer[index];
-            const topID = topBuffer[index];
-
-            if(bottomID !== 0) {
-                context.globalAlpha = bottomAlpha;
-                this.drawTile(tileManager, bottomID, context, renderX, renderY);
-                tileCount++;
-            }
-
-            if(middleID !== 0) {
-                context.globalAlpha = middleAlpha;
-                this.drawTile(tileManager, middleID, context, renderX, renderY);
-                tileCount++;
-            }
-
-            if(topID !== 0) {
-                context.globalAlpha = topAlpha;
-                this.drawTile(tileManager, topID, context, renderX, renderY);
-                tileCount++;
-            }
-
-            index++;
-            renderX += tileWidth;
-        }
-
-        renderY += tileHeight;
-    }
-
-    return tileCount;
-}
 
 EditRenderer2D.prototype.drawBuildingProxies = function(gameContext, camera, display) {
     const { spriteRegistry, spriteManager } = gameContext;
@@ -149,7 +70,7 @@ EditRenderer2D.prototype.render = function(gameContext, camera, display) {
 
 EditRenderer2D.prototype.drawHoverTile = function(gameContext, camera, display) {
     const { context } = display;
-    const { id, name, width, height } = this.controller.editor.brush;
+    const { id, name, width, height, forms } = this.controller.editor.brush;
 
     if(id === TileManager.TILE_ID.INVALID) {
         return;
@@ -157,6 +78,7 @@ EditRenderer2D.prototype.drawHoverTile = function(gameContext, camera, display) 
 
     const { tileManager } = gameContext;
     const { x, y } = getCursorTile(gameContext);
+    const previousAlpha = context.globalAlpha;
 
     context.globalAlpha = this.overlayAlpha;
     context.fillStyle = this.overlayColor;
@@ -172,10 +94,12 @@ EditRenderer2D.prototype.drawHoverTile = function(gameContext, camera, display) 
             const screenX = camera.getScreenX(j);
             const screenY = camera.getScreenY(i);
 
-            this.drawTile(tileManager, id, context, screenX, screenY);
-            this.drawTile(tileManager, TILE_ID.JAMMER, context, screenX, screenY);
+            this.drawTileType(gameContext, id, forms[0], forms[1], forms[2], context, screenX, screenY, 1, 1);
+            this.drawTileShape(tileManager, TILE_SHAPE.OTHER, OTHER_FORM.JAMMER, context, screenX, screenY);
 
             context.fillText(name, screenX + this.halfTileWidth, screenY);
         }
     }
+
+    context.globalAlpha = previousAlpha;
 }

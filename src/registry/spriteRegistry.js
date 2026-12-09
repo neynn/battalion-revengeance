@@ -377,8 +377,6 @@ SpriteRegistry.prototype.createEntitySprite = function(gameContext, entity) {
     const { color } = teamManager.getTeam(teamID);
     const visualSprite = spriteManager.createEmptySprite();
 
-    spriteManager.addToLayer(visualSprite, LAYER_TYPE.LAND);
-
     if(index >= 0 && index < MAX_UNITS) {
         this.unitSprites[index] = visualSprite.getIndex();
         this.bufferEntitySprites(gameContext, id, color);

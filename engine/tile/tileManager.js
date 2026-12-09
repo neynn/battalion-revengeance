@@ -1,28 +1,16 @@
 import { TileAnimation } from "./tileAnimation.js";
-import { Autotiler } from "./autotiler.js";
 import { TextureRegistry } from "../resources/texture/textureRegistry.js";
-import { MAX_TILES } from "../engine_constants.js";
-import { TileDefinition } from "./tileDefinition.js";
+import { TileShape } from "./tileShape.js";
 
 const VISUAL_IDENTIFIER = "::";
-const EMPTY_DEFINITION = new TileDefinition(-1);
+const EMPTY_SHAPE = new TileShape(-1);
 
 export const TileManager = function() {
-    this.typeTable = new Uint16Array(MAX_TILES);
-    this.tagTable = new Uint16Array(MAX_TILES);
-    this.visualTable = new Uint16Array(MAX_TILES);
-    
-    this.visualCount = 1;
-    this.visuals = [new TileAnimation(0)];
-    this.activeVisuals = [];
+    this.animationCount = 1;
+    this.animations = [new TileAnimation(0)];
+    this.activeAnimations = [];
     this.animationMap = new Map();
-
-    this.autotilers = [];
-    this.definitions = [];
-
-    for(let i = 0; i < MAX_TILES; i++) {
-        this.definitions[i] = new TileDefinition(i);
-    }
+    this.tileShapes = [];
 }
 
 TileManager.TILE_ID = {
@@ -30,114 +18,12 @@ TileManager.TILE_ID = {
     INVALID: -1
 };
 
-TileManager.prototype.registerVariantGroup = function(beginId, endId) {
-    for(let i = beginId; i <= endId; i++) {
-        const tileDefinition = this.getDefinition(i);
-
-        for(let j = beginId; j <= endId; j++) {
-            tileDefinition.addPermutation(j);
-        }
-    }
-}
-
-TileManager.prototype.getDefinition = function(tileID) {
-    if(tileID < 0 || tileID >= MAX_TILES) {
-        return EMPTY_DEFINITION;
-    }
-
-    return this.definitions[tileID];
-}
-
 TileManager.prototype.update = function(gameContext) {
     const { timer } = gameContext;
     const realTime = timer.realTime;
 
-    for(let i = 0; i < this.activeVisuals.length; i++) {
-        this.activeVisuals[i].update(realTime);
-    }
-}
-
-TileManager.prototype.registerAutotilerGroup = function(beginID, endID, autotilerID) {
-    if(beginID > endID || beginID < 0 || endID >= MAX_TILES) {
-        return;
-    }
-
-    for(let i = beginID; i <= endID; i++) {
-        this.definitions[i].autotiler = autotilerID;
-    }
-}
-
-TileManager.prototype.registerTile = function(tileID, typeID, tags = 0) {
-    if(tileID < 0 || tileID >= MAX_TILES) {
-        return;
-    }
-
-    this.typeTable[tileID] = typeID;
-    this.tagTable[tileID] = tags;
-}
-
-TileManager.prototype.registerTileGroup = function(beginID, endID, typeID, tags = 0) {
-    if(beginID > endID || beginID < 0 || endID >= MAX_TILES) {
-        return;
-    }
-
-    for(let i = beginID; i <= endID; i++) {
-        this.typeTable[i] = typeID;
-        this.tagTable[i] = tags;
-    }
-}
-
-TileManager.prototype.createAutotilers = function(count) {
-    for(let i = 0; i < count; i++) {
-        this.autotilers[i] = new Autotiler(i, TileManager.TILE_ID.EMPTY);
-    }
-}
-
-TileManager.prototype.loadAutotiler = function(autotilerID, typeID, tags) {
-    if(autotilerID < 0 || autotilerID >= this.autotilers.length) {
-        return;
-    }
-
-    const autotiler = this.autotilers[autotilerID];
-
-    autotiler.setType(typeID);
-    autotiler.setTags(tags);
-}
-
-TileManager.prototype.loadAutotilerValues = function(autotilerID, values) {
-    if(autotilerID < 0 || autotilerID >= this.autotilers.length) {
-        return;
-    }
-
-    const autotiler = this.autotilers[autotilerID];
-
-    for(const indexID in values) {
-        const index = Number(indexID);
-        const tileID = values[indexID];
-
-        if(tileID < MAX_TILES) {
-            autotiler.setValue(index, tileID);
-        } else {
-            console.error("Value is too large!");
-        }
-    }
-}
-
-TileManager.prototype.loadAutotilerValuesAuto = function(autotilerID, tileID) {
-    if(autotilerID < 0 || autotilerID >= this.autotilers.length) {
-        return;
-    }
-
-    const autotiler = this.autotilers[autotilerID];
-
-    for(let i = 0; i < autotiler.values.length; i++) {
-        const nextID = tileID + i;
-
-        if(nextID < MAX_TILES) {
-            autotiler.setValue(i, nextID);
-        } else {
-            console.error("Value is too large!");
-        }  
+    for(let i = 0; i < this.activeAnimations.length; i++) {
+        this.activeAnimations[i].update(realTime);
     }
 }
 
@@ -152,47 +38,11 @@ TileManager.prototype.getAnimationID = function(texture, name) {
     return visualID;
 }
 
-TileManager.prototype.registerVisual = function(tileID, texture, sprite) {
-    if(tileID < 1 || tileID >= MAX_TILES) {
-        return;
-    }
-
-    const visualID = this.getAnimationID(texture, sprite);
-
-    this.visualTable[tileID] = visualID;
-}
-
-TileManager.prototype.registerVisuals = function(tileID, texture, visuals) {
-    if(tileID < 1 || (tileID + visuals.length - 1) >= MAX_TILES) {
-        return;
-    }
-
-    for(let i = 0; i < visuals.length; i++) {
-        const mapID = tileID + i;
-        const visualName = visuals[i];
-
-        this.registerVisual(mapID, texture, visualName);
-    }
-}
-
-TileManager.prototype.registerVisualsAuto = function(tileID, texture, prefix, count) {
-    if(tileID < 1 || (tileID + count - 1) >= MAX_TILES) {
-        return;
-    }
-
-    for(let i = 0; i < count; i++) {
-        const mapID = tileID + i;
-        const spriteName = prefix + i;
-
-        this.registerVisual(mapID, texture, spriteName);
-    }
-}
-
 TileManager.prototype.createTileAnimation = function(name) {
-    const animationID = this.visualCount++;
+    const animationID = this.animationCount++;
     const animation = new TileAnimation(animationID);
 
-    this.visuals[animationID] = animation;
+    this.animations[animationID] = animation;
     this.animationMap.set(name, animationID);
 
     return animation;
@@ -268,109 +118,74 @@ TileManager.prototype.createTileAnimations = function(textureRegistry, tileDefin
     }
 }
 
-TileManager.prototype.disableVisual = function(visualID) {
-    for(let i = 0; i < this.activeVisuals.length; i++) {
-        if(this.activeVisuals[i].id === visualID) {
-            this.activeVisuals[i].reset();
-            this.activeVisuals[i] = this.activeVisuals[this.activeVisuals.length - 1];
-            this.activeVisuals.pop();
+TileManager.prototype.disableAnimation = function(animationID) {
+    for(let i = 0; i < this.activeAnimations.length; i++) {
+        if(this.activeAnimations[i].id === animationID) {
+            this.activeAnimations[i].reset();
+            this.activeAnimations[i] = this.activeAnimations[this.activeAnimations.length - 1];
+            this.activeAnimations.pop();
             break;
         }
     }
 }
 
-TileManager.prototype.enableVisual = function(tileID) {
-    if(tileID < 1 || tileID >= MAX_TILES) {
+TileManager.prototype.enableAnimation = function(animationID) {
+    if(animationID < 0 || animationID >= this.animationCount) {
         return;
     }
 
-    const visual = this.visuals[this.visualTable[tileID]];
-
-    for(let i = 0; i < this.activeVisuals.length; i++) {
-        if(this.activeVisuals[i].id === visual.id) {
+    for(let i = 0; i < this.activeAnimations.length; i++) {
+        if(this.activeAnimations[i].id === animationID) {
             return;
         }
     }
 
-    if(visual.frameCount > 1) {
-        this.activeVisuals.push(visual);
+    const animation = this.animations[animationID];
+
+    if(animation.frameCount > 1) {
+        this.activeAnimations.push(animation);
     }
 }
 
-TileManager.prototype.enableAllVisuals = function() {
-    this.activeVisuals.length = 0;
+TileManager.prototype.enableAllAnimations = function() {
+    this.activeAnimations.length = 0;
 
-    for(let i = 0; i < this.visuals.length; i++) {
-        if(this.visuals[i].frameCount > 1) {
-            this.activeVisuals.push(this.visuals[i]);
+    for(let i = 0; i < this.animations.length; i++) {
+        if(this.animations[i].frameCount > 1) {
+            this.activeAnimations.push(this.animations[i]);
         }
     }
 }
 
-TileManager.prototype.disableAllVisuals = function() {
-    for(let i = 0; i < this.activeVisuals.length; i++) {
-        this.activeVisuals[i].reset();
+TileManager.prototype.disableAllAnimations = function() {
+    for(let i = 0; i < this.activeAnimations.length; i++) {
+        this.activeAnimations[i].reset();
     }
 
-    this.activeVisuals.length = 0;
+    this.activeAnimations.length = 0;
 }
 
-TileManager.prototype.getVisualByID = function(visualID) {
-    if(visualID < 0 || visualID >= this.visuals.length) {
-        return this.visuals[0];
-    }
+TileManager.prototype.createShape = function() {
+    const shapeID = this.tileShapes.length;
+    const shape = new TileShape(shapeID);
 
-    return this.visuals[visualID];
+    this.tileShapes.push(shape);
+
+    return shape;
 }
 
-TileManager.prototype.getLogicalID = function(tileID) {
-    if(tileID < 0 || tileID >= MAX_TILES) {
-        return 0;
+TileManager.prototype.getTileShape = function(shapeID) {
+    if(shapeID < 0 || shapeID >= this.tileShapes.length) {
+        return EMPTY_SHAPE;
     }
 
-    return this.typeTable[tileID];
+    return this.tileShapes[shapeID];
 }
 
-TileManager.prototype.getTags = function(tileID) {
-    if(tileID < 0 || tileID >= MAX_TILES) {
-        return 0;
+TileManager.prototype.getTileAnimation = function(visualID) {
+    if(visualID < 0 || visualID >= this.animations.length) {
+        return this.animations[0];
     }
 
-    return this.tagTable[tileID];
-}
-
-TileManager.prototype.hasVisual = function(tileID) {
-    if(tileID < 0 || tileID >= MAX_TILES) {
-        return false;
-    }
-
-    if(tileID === 0) {
-        return true;
-    }
-
-    return this.visualTable[tileID] !== 0;
-}
-
-TileManager.prototype.getVisual = function(tileID) {
-    if(tileID < 0 || tileID >= MAX_TILES) {
-        return this.visuals[0];
-    }
-
-    return this.visuals[this.visualTable[tileID]];
-}
-
-TileManager.prototype.getAutotiler = function(autotilerID) {
-    if(autotilerID < 0 || autotilerID >= this.autotilers.length) {
-        return null;
-    }
-
-    return this.autotilers[autotilerID];
-}
-
-TileManager.prototype.getAutotilerFromTile = function(tileID) {
-    if(tileID < 0 || tileID >= MAX_TILES) {
-        return null;
-    }
-
-    return this.getAutotiler(this.definitions[tileID].autotiler);
+    return this.animations[visualID];
 }

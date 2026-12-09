@@ -2,7 +2,7 @@ import { Action } from "../../../engine/action/action.js";
 import { ActionIntent } from "../../../engine/action/actionIntent.js";
 import { EntityManager } from "../../../engine/entity/entityManager.js";
 import { WorldMap } from "../../../engine/map/worldMap.js";
-import { ACTION_TYPE, ENTITY_CATEGORY, TILE_ID } from "../../enums.js";
+import { ACTION_TYPE, ENTITY_CATEGORY } from "../../enums.js";
 import { killEntity } from "../../systems/spawn.js";
 import { playExplosion } from "../../systems/sprite.js";
 

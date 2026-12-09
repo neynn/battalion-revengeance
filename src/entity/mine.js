@@ -1,4 +1,4 @@
-import { JAMMER_FLAG, MINE_CATEGORY, MINE_TYPE, TILE_ID, TRAIT_TYPE } from "../enums.js";
+import { JAMMER_FLAG, MINE_CATEGORY, MINE_TYPE, TRAIT_TYPE } from "../enums.js";
 import { createMineSnapshot } from "../snapshot/mineSnapshot.js";
 import { TeamManager } from "../team/teamManager.js";
 import { MineType } from "../type/parsed/mineType.js";

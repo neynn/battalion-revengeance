@@ -3,7 +3,7 @@ import { EditorController } from "./editorController.js";
 import { MapEditorInterface } from "./mapEditorInterface.js";
 import { BattalionContext } from "../../battalionContext.js";
 import { MapEditor } from "../../../engine/map/editor/mapEditor.js";
-import { COLOR_TYPE, FACTION_TYPE, TILE_ID } from "../../enums.js";
+import { COLOR_TYPE, FACTION_TYPE } from "../../enums.js";
 import { BattalionMap } from "../../map/battalionMap.js";
 import { EditRenderer2D } from "../../camera/editRenderer2D.js";
 import { TILE_HEIGHT, TILE_WIDTH } from "../../../engine/engine_constants.js";
@@ -28,7 +28,6 @@ const createEditContext = function(gameContext, renderer) {
 
 export const MapEditorState = function() {
     this.mapEditor = new MapEditor();
-    this.mapEditor.registerFill(BattalionMap.LAYER.BOTTOM, TILE_ID.GRASS);
 
     this.controller = new EditorController(this.mapEditor);
     this.renderer = new EditRenderer2D(this.controller);
@@ -46,6 +45,7 @@ MapEditorState.prototype.onEnter = function(gameContext, stateMachine) {
     const camera = context.getCamera();
     const userInterface = new MapEditorInterface(this.controller, this.mapEditor, this.renderer, camera);
 
+    userInterface.registerTileSets(gameContext);
     userInterface.load(gameContext);
     userInterface.addClickByName("BUTTON_BACK", (e) => states.setNextState(gameContext, BattalionContext.STATE.MAIN_MENU));
     userInterface.addClickByName("BUTTON_SAVE", (e) => this.controller.saveMap());

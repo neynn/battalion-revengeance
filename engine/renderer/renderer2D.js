@@ -1,5 +1,6 @@
 import { Camera2D } from "../camera/camera2D.js";
 import { TILE_FRAME_SIZE, TILE_HEIGHT, TILE_WIDTH } from "../engine_constants.js";
+import { SparseLayer } from "../layer/sparseLayer.js";
 import { ImageResource } from "../resources/texture/imageResource.js";
 
 export const Renderer2D = function() {
@@ -55,8 +56,8 @@ Renderer2D.prototype.drawEmptyTileScaled = function(context, screenX, screenY, s
     context.fillRect(screenX, screenY + height, width, height);
 }
 
-Renderer2D.prototype.drawTileScaled = function(tileManager, tileID, context, screenX, screenY, scaleX, scaleY) {
-    const { image, frameData, framePtr } = tileManager.getVisual(tileID);
+Renderer2D.prototype.drawTileAnimationScaled = function(animation, context, screenX, screenY, scaleX, scaleY) {
+    const { image, frameData, framePtr } = animation;
     const { state, bitmap } = image;
 
     if(state === ImageResource.STATE.LOADED) {
@@ -82,11 +83,11 @@ Renderer2D.prototype.drawTileScaled = function(tileManager, tileID, context, scr
         }
     } else {
         this.drawEmptyTileScaled(context, screenX, screenY, scaleX, scaleY);
-    }
+    } 
 }
 
-Renderer2D.prototype.drawTileAnimation = function(visual, context, screenX, screenY) {
-    const { image, frameData, framePtr } = visual;
+Renderer2D.prototype.drawTileAnimation = function(animation, context, screenX, screenY) {
+    const { image, frameData, framePtr } = animation;
     const { state, bitmap } = image;
 
     if(state === ImageResource.STATE.LOADED) {
@@ -115,11 +116,23 @@ Renderer2D.prototype.drawTileAnimation = function(visual, context, screenX, scre
     } 
 }
 
-Renderer2D.prototype.drawTile = function(tileManager, tileID, context, screenX, screenY) {
-    this.drawTileAnimation(tileManager.getVisual(tileID), context, screenX, screenY)
+Renderer2D.prototype.drawTileShape = function(tileManager, shapeID, formID, context, screenX, screenY) {
+    const tileShape = tileManager.getTileShape(shapeID);
+    const animationID = tileShape.getForm(formID);
+    const tileAnimation = tileManager.getTileAnimation(animationID);
+
+    this.drawTileAnimation(tileAnimation, context, screenX, screenY);
 }
 
-Renderer2D.prototype.drawTileClipped = function(camera, tileManager, tileID, context, tileX, tileY) {
+Renderer2D.prototype.drawTileShapeScaled = function(tileManager, shapeID, formID, context, screenX, screenY, scaleX, scaleY) {
+    const tileShape = tileManager.getTileShape(shapeID);
+    const animationID = tileShape.getForm(formID);
+    const tileAnimation = tileManager.getTileAnimation(animationID);
+
+    this.drawTileAnimationScaled(tileAnimation, context, screenX, screenY, scaleX, scaleY);
+}
+
+Renderer2D.prototype.drawTileShapeClipped = function(tileManager, shapeID, formID, camera, context, tileX, tileY) {
     const { startX, endX, startY, endY } = camera;
 
     //TODO(neyn): startX/startY no longer tell visibility!
@@ -128,7 +141,7 @@ Renderer2D.prototype.drawTileClipped = function(camera, tileManager, tileID, con
         const screenX = camera.getScreenX(tileX);
         const screenY = camera.getScreenY(tileY);
 
-        this.drawTile(tileManager, tileID, context, screenX, screenY);
+        this.drawTileShape(tileManager, shapeID, formID, context, screenX, screenY);
     }
 }
 
@@ -150,19 +163,20 @@ Renderer2D.prototype.drawSparseLayer = function(camera, tileManager, display, la
     let drawCount = 0;
 
     for(let i = 0; i < count; i++) {
-        const tileID = buffer[index];
-        const tileX = buffer[index + 1];
-        const tileY = buffer[index + 2];
+        const shapeID = buffer[index];
+        const formID = buffer[index + 1];
+        const tileX = buffer[index + 2];
+        const tileY = buffer[index + 3];
 
         if(tileX >= startX && tileX <= endX && tileY >= startY && tileY <= endY) {
             const screenX = (tileX - wTileX) * tileWidth - offsetX;
             const screenY = (tileY - wTileY) * tileHeight - offsetY;
 
-            this.drawTile(tileManager, tileID, context, screenX, screenY);
+            this.drawTileShape(tileManager, shapeID, formID, context, screenX, screenY);
             drawCount++;
         }
 
-        index += 3;
+        index += SparseLayer.ELEMENT_COUNT;
     }
 
     return drawCount;
@@ -192,7 +206,7 @@ Renderer2D.prototype.drawTileBuffer = function(camera, tileManager, context, buf
             const tileID = buffer[index];
 
             if(tileID !== 0) {
-                this.drawTile(tileManager, tileID, context, renderX, renderY);
+                //Here the buffer can be implemented!
                 count++;
             }
 

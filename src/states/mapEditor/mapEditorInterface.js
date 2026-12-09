@@ -9,19 +9,26 @@ import { AssetBrowser } from "../../../engine/map/editor/assetBrowser.js";
 import { MapEditor } from "../../../engine/map/editor/mapEditor.js";
 import { fillTileLine } from "../../../engine/math/math.js";
 import { Vec2 } from "../../../engine/math/vec2.js";
+import { Autotiler } from "../../../engine/tile/autotiler.js";
 import { TileManager } from "../../../engine/tile/tileManager.js";
 import { Container } from "../../../engine/ui/elements/container.js";
 import { parseLayout } from "../../../engine/ui/parser.js";
 import { IM_FLAG, UIContext } from "../../../engine/ui/uiContext.js";
 import { Scroller } from "../../../engine/util/scroller.js";
 import { EditRenderer2D } from "../../camera/editRenderer2D.js";
-import { INPUT_TRIGGER, TILE_ID } from "../../enums.js";
+import { INPUT_TRIGGER, LAYER_TYPE, TILE_SHAPE, TILE_TYPE } from "../../enums.js";
 import { BattalionMap } from "../../map/battalionMap.js";
 import { EditorController } from "./editorController.js";
 
 export const BUTTON_ROWS = 7;
 export const BUTTON_COLUMNS = 7;
 export const BUTTON_COUNT = BUTTON_ROWS * BUTTON_COLUMNS;
+
+//TODO(neyn): Unhack this mess!
+const EditorTileShape = function() {
+    this.typeID = TILE_TYPE.NONE;
+    this.forms = [0, 0, 0];
+}
 
 const createBrushSize = function() {
     return {
@@ -39,6 +46,7 @@ const fillBrushSize = function(width, height) {
     return size;
 }
 
+const FALLBACK_SHAPE = new EditorTileShape(0);
 const MAX_CURSOR_TILES_PER_FRAME = 10;
 const SLOT_START_Y = 100;
 const SLOT_BUTTON_SIZE = 50;
@@ -83,9 +91,7 @@ export const MapEditorInterface = function(controller, editor, renderer, camera)
     this.lastToolX = -1;
     this.lastToolY = -1;
 
-    this.registerTileSets();
     this.registerBrushSizes();
-
     this.cursorTilesPerFrame = [];
 
     for(let i = 0; i < MAX_CURSOR_TILES_PER_FRAME; i++) {
@@ -215,51 +221,44 @@ MapEditorInterface.prototype.enableTileTool = function(gameContext) {
     this.updateMenuText(gameContext);
 }
 
-MapEditorInterface.prototype.registerTileSets = function() {
-    const allSet = new AssetBrowser("MAP_EDITOR_SET_NAME_ALL", BUTTON_COUNT, TileManager.TILE_ID.INVALID);
-    const canyonSet = new AssetBrowser("MAP_EDITOR_SET_NAME_CANYON", BUTTON_COUNT, TileManager.TILE_ID.INVALID);
-    const transportSet = new AssetBrowser("MAP_EDITOR_SET_NAME_TRANSPORT", BUTTON_COUNT, TileManager.TILE_ID.INVALID);
-    const groundSet = new AssetBrowser("MAP_EDITOR_SET_NAME_GROUND", BUTTON_COUNT, TileManager.TILE_ID.INVALID);
-    const waterSet = new AssetBrowser("MAP_EDITOR_SET_NAME_WATER", BUTTON_COUNT, TileManager.TILE_ID.INVALID);
-    const riverSet = new AssetBrowser("MAP_EDITOR_SET_NAME_RIVER", BUTTON_COUNT, TileManager.TILE_ID.INVALID);
-    const plainsSet = new AssetBrowser("MAP_EDITOR_SET_NAME_PLAINS", BUTTON_COUNT, TileManager.TILE_ID.INVALID);
-    const seaSet = new AssetBrowser("MAP_EDITOR_SET_NAME_SEA", BUTTON_COUNT, TileManager.TILE_ID.INVALID);
+MapEditorInterface.prototype.registerTileSets = function(gameContext) {
+    const { typeRegistry, tileManager } = gameContext;
 
-    allSet.addItemSpan(TILE_ID.GRASS, TILE_ID._COUNT - 1);
+    const allSet = new AssetBrowser("MAP_EDITOR_SET_NAME_ALL", BUTTON_COUNT, FALLBACK_SHAPE);
+    const bridgeSet = new AssetBrowser("MAP_EDITOR_SET_NAME_TEST", BUTTON_COUNT, FALLBACK_SHAPE);
 
-    groundSet.addItem(TILE_ID.VOLANO);
-    groundSet.addItem(TILE_ID.ORE_LEFT);
-    groundSet.addItem(TILE_ID.ORE_LEFT_USED);
-    groundSet.addItem(TILE_ID.ORE_LEFT_DEPLETED);
-    groundSet.addItem(TILE_ID.ORE_RIGHT);
-    groundSet.addItem(TILE_ID.ORE_RIGHT_USED);
-    groundSet.addItem(TILE_ID.ORE_RIGHT_DEPLETED);
-    
-    //NOT 47 because one tile does not exist!
-    riverSet.addItemSpan(TILE_ID.RIVER_0, TILE_ID.RIVER_46);
-    seaSet.addItemSpan(TILE_ID.SEA_0, TILE_ID.SEA_46);
+    for(let i = 1; i < TILE_TYPE._COUNT; i++) {
+        const item = new EditorTileShape();
 
-    waterSet.addItemSpan(TILE_ID.ISLAND_1, TILE_ID.ROCKS_4);
-    waterSet.addItemSpan(TILE_ID.SHORE_0, TILE_ID.SHORE_11);
+        item.typeID = i;
 
-    canyonSet.addItemSpan(TILE_ID.CANYON_0, TILE_ID.CANYON_47);
+        allSet.addItem(item);
+    }
 
-    transportSet.addItemSpan(TILE_ID.ROAD_0, TILE_ID.ROAD_15);
-    transportSet.addItemSpan(TILE_ID.RAIL_0, TILE_ID.RAIL_15);
+    for(let i = 1; i < TILE_TYPE._COUNT; i++) {
+        const { shapes } = typeRegistry.getTileType(i);
+        let shapeIndex = 0;
 
-    plainsSet.addItemSpan(TILE_ID.PLAINS_GROUND_1, TILE_ID.PLAINS_GROUND_8);
-    plainsSet.addItemSpan(TILE_ID.PLAINS_SHRUB_1, TILE_ID.PLAINS_SHRUB_5);
-    plainsSet.addItemSpan(TILE_ID.PLAINS_FOREST_1, TILE_ID.PLAINS_FOREST_4);
-    plainsSet.addItemSpan(TILE_ID.PLAINS_MOUNTAIN_1, TILE_ID.PLAINS_MOUNTAIN_5);
+        for(const { shapeID, allowRandom, allowUnfoldInEditor } of shapes) {
+            if(allowRandom || allowUnfoldInEditor) {
+                const tileShape = tileManager.getTileShape(shapeID);
+
+                for(let f = 0; f < tileShape.forms.length; f++) {
+                    const testItem = new EditorTileShape();
+
+                    testItem.typeID = i;
+                    testItem.forms[shapeIndex] = f;
+
+                    bridgeSet.addItem(testItem);  
+                }
+            }
+
+            shapeIndex++;
+        }
+    }
 
     this.tileSets.addValue(allSet);
-    this.tileSets.addValue(transportSet);
-    this.tileSets.addValue(canyonSet);
-    this.tileSets.addValue(groundSet);
-    this.tileSets.addValue(waterSet);
-    this.tileSets.addValue(riverSet);
-    this.tileSets.addValue(plainsSet);
-    this.tileSets.addValue(seaSet);
+    this.tileSets.addValue(bridgeSet);
 }
 
 MapEditorInterface.prototype.registerBrushSizes = function() {
@@ -288,46 +287,25 @@ MapEditorInterface.prototype.drawTileEditor = function(gameContext, display) {
     for(let i = 0; i < BUTTON_ROWS; i++) {
         for(let j = 0; j < BUTTON_COLUMNS; j++) {
             const buttonFlags = this.doButton(gameContext, buttonID, positionX, positionY, SLOT_BUTTON_SIZE, SLOT_BUTTON_SIZE);
-            const tileID = assetBrowser.getItem(index);
+            const { typeID, forms } = assetBrowser.getItem(index);
 
-            if(tileID !== TileManager.TILE_ID.INVALID) {
-                this.renderer.drawTileScaled(tileManager, tileID, context, positionX, positionY, SLOT_BUTTON_SCALE, SLOT_BUTTON_SCALE);
+            //Use 0, 0 for now!
+            this.renderer.drawTileType(gameContext, typeID, forms[0], forms[1], forms[2], context, positionX, positionY, SLOT_BUTTON_SCALE, SLOT_BUTTON_SCALE);
 
-                if(buttonFlags & IM_FLAG.HOT) {
-                    context.fillStyle = HIGHLIGHT_COLOR;
-                    context.fillRect(positionX, positionY, SLOT_BUTTON_SIZE, SLOT_BUTTON_SIZE);
-                }
-
-                context.strokeRect(positionX, positionY, SLOT_BUTTON_SIZE, SLOT_BUTTON_SIZE);
+            if(buttonFlags & IM_FLAG.HOT) {
+                context.fillStyle = HIGHLIGHT_COLOR;
+                context.fillRect(positionX, positionY, SLOT_BUTTON_SIZE, SLOT_BUTTON_SIZE);
             }
 
+            context.strokeRect(positionX, positionY, SLOT_BUTTON_SIZE, SLOT_BUTTON_SIZE);
+
             if(buttonFlags & IM_FLAG.CLICKED) {
-                if(tileID !== TileManager.TILE_ID.INVALID) {
+                if(typeID !== TILE_TYPE.NONE) {
                     this.editor.resetBrush();
-                    this.editor.setBrush(tileID, `${tileID}`);
-
-                    const logicalID = tileManager.getLogicalID(tileID);
-                    const { zLevel } = typeRegistry.getTileType(logicalID);
-
-                    switch(zLevel) {
-                        case 0: {
-                            this.editor.setTargetLayer(BattalionMap.LAYER.BOTTOM);
-                            break;
-                        }
-                        case 1: {
-                            this.editor.setTargetLayer(BattalionMap.LAYER.MIDDLE);
-                            break;
-                        }
-                        case 2: {
-                            this.editor.setTargetLayer(BattalionMap.LAYER.TOP);
-                            break;
-                        }
-                        default: {
-                            this.editor.setTargetLayer(BattalionMap.LAYER.TOP);
-                            break;
-                        }
-                    }
-
+                    //HACKY!
+                    this.editor.setBrush(typeID, `${typeID}`);
+                    this.editor.brush.copyForms(forms);
+                    this.editor.setTargetLayer(LAYER_TYPE.TILE_TYPE);
                 } else {
                     this.editor.resetBrush();
                 }
@@ -345,42 +323,15 @@ MapEditorInterface.prototype.drawTileEditor = function(gameContext, display) {
     const layerX = 0;
     const layerY = gameWindow.height - LAYER_BUTTON_HEIGHT;
 
-    const bottomX = layerX;
-    const bottomID = toolButtonID++;
-    const bottomFlags = this.doButton(gameContext, bottomID, bottomX, layerY, LAYER_BUTTON_WIDTH, LAYER_BUTTON_HEIGHT);
-
-    const middleX = bottomX + LAYER_BUTTON_WIDTH;
-    const middleID = toolButtonID++;
-    const middleFlags = this.doButton(gameContext, middleID, middleX, layerY, LAYER_BUTTON_WIDTH, LAYER_BUTTON_HEIGHT);
-
-    const topX = middleX + LAYER_BUTTON_WIDTH;
-    const topID = toolButtonID++;
-    const topFlags = this.doButton(gameContext, topID, topX, layerY, LAYER_BUTTON_WIDTH, LAYER_BUTTON_HEIGHT);
-
-    const allX = topX + LAYER_BUTTON_WIDTH;
+    const allX = layerX;
     const allID = toolButtonID++;
     const allFlags = this.doButton(gameContext, allID, allX, layerY, LAYER_BUTTON_WIDTH, LAYER_BUTTON_HEIGHT);
-
-    if(bottomFlags & IM_FLAG.CLICKED) {
-        this.editor.toggleLayerState(BattalionMap.LAYER.BOTTOM);
-    }
-
-    if(middleFlags & IM_FLAG.CLICKED) {
-        this.editor.toggleLayerState(BattalionMap.LAYER.MIDDLE);
-    }
-
-    if(topFlags & IM_FLAG.CLICKED) {
-        this.editor.toggleLayerState(BattalionMap.LAYER.TOP);
-    }
 
     if(allFlags & IM_FLAG.CLICKED) {
         this.editor.resetLayerStates();
         this.editor.resetBrush();
     }
 
-    this.drawLayerButton(display, bottomX, layerY, (bottomFlags & IM_FLAG.HOT), this.editor.getLayerState(BattalionMap.LAYER.BOTTOM), "Bottom");
-    this.drawLayerButton(display, middleX, layerY, (middleFlags & IM_FLAG.HOT), this.editor.getLayerState(BattalionMap.LAYER.MIDDLE), "Middle");
-    this.drawLayerButton(display, topX, layerY, (topFlags & IM_FLAG.HOT), this.editor.getLayerState(BattalionMap.LAYER.TOP), "Top");
     this.drawLayerButton(display, allX, layerY, (allFlags & IM_FLAG.HOT), MapEditor.LAYER_STATE.VISIBLE, "View All");
 
     const toolsX = gameWindow.width - LAYER_BUTTON_WIDTH * 5;
@@ -451,18 +402,6 @@ MapEditorInterface.prototype.onImmediate = function(gameContext, display) {
 
     if(router.isTriggered(INPUT_TRIGGER.TOGGLE_RANDOM)) {
         this.editor.togglePermutation();
-    }
-
-    if(router.isTriggered(INPUT_TRIGGER.LAYER_BOTTOM)) {
-        this.editor.toggleLayerState(BattalionMap.LAYER.BOTTOM);
-    }
-
-    if(router.isTriggered(INPUT_TRIGGER.LAYER_MIDDLE)) {
-        this.editor.toggleLayerState(BattalionMap.LAYER.MIDDLE);
-    }
-
-    if(router.isTriggered(INPUT_TRIGGER.LAYER_TOP)) {
-        this.editor.toggleLayerState(BattalionMap.LAYER.TOP);
     }
 
     if(router.isTriggered(INPUT_TRIGGER.VIEW_ALL)) {

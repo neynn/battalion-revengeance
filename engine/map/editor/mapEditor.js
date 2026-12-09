@@ -1,4 +1,8 @@
+import { getFormLayer } from "../../../src/constants.js";
+import { LAYER_TYPE, TILE_TYPE } from "../../../src/enums.js";
+import { MAX_TILE_SHAPES } from "../../engine_constants.js";
 import { getRandomElement } from "../../math/math.js";
+import { autotile_by_value, Autotiler } from "../../tile/autotiler.js";
 import { TileManager } from "../../tile/tileManager.js";
 import { WorldMap } from "../worldMap.js";
 import { Brush } from "./brush.js";
@@ -22,7 +26,6 @@ export const createBrushAction = function() {
 export const MapEditor = function() {
     this.brush = new Brush();
     this.activityStack = [];
-    this.fill = [];
 
     this.targetLayer = WorldMap.INVALID_LAYER_ID;
     this.layerCount = 0;
@@ -62,7 +65,8 @@ MapEditor.prototype.erase = function(gameContext, tileX, tileY) {
             if(this.targetMap.getTile(this.targetLayer, j, i) !== TileManager.TILE_ID.EMPTY) {
                 this.targetMap.setTile(TileManager.TILE_ID.EMPTY, this.targetLayer, j, i);
                 this.targetMap.removeFlag(WorldMap.FLAG.TILE_PLACED_BY_HAND, j, i);
-                this.updateAutotilers(gameContext, TileManager.TILE_ID.EMPTY, this.targetLayer, j, i);
+                this.targetMap.removeFlag(WorldMap.FLAG.FORCED_INVERSION, j, i);
+                this.doAutotiling(gameContext, j, i);
             }
         }
     }
@@ -73,8 +77,9 @@ MapEditor.prototype.paint = function(gameContext, tileX, tileY) {
         return;
     }
 
-    const { tileManager } = gameContext;
-    const { id, width, height } = this.brush;
+    //TODO this is hacky but works for now.
+    const { tileManager, typeRegistry } = gameContext;
+    const { id, width, height, forms } = this.brush;
     const startX = tileX - width;
     const startY = tileY - height;
     const endX = tileX + width;
@@ -82,69 +87,106 @@ MapEditor.prototype.paint = function(gameContext, tileX, tileY) {
 
     for(let i = startY; i <= endY; i++) {
         for(let j = startX; j <= endX; j++) {
-            if(this.targetMap.isTileOutOfBounds(j, i)) {
+            if(this.targetMap.isTileOutOfBounds(j, i) || id === TILE_TYPE.NONE) {
                 continue;
             }
 
-            const tileID = this.getBrushTile(tileManager, id);
+            this.targetMap.setTile(id, LAYER_TYPE.TILE_TYPE, j, i);
 
-            if(tileManager.hasVisual(tileID)) {
-                this.targetMap.setTile(tileID, this.targetLayer, j, i);
+            if(this.isAutotiling) {
+                this.targetMap.removeFlag(WorldMap.FLAG.TILE_PLACED_BY_HAND, j, i);
+            } else {
+                this.targetMap.setFlag(WorldMap.FLAG.TILE_PLACED_BY_HAND, j, i);
+            }
 
-                if(this.isAutotiling) {
-                    this.targetMap.removeFlag(WorldMap.FLAG.TILE_PLACED_BY_HAND, j, i);
+            if(this.isInvertingOutOfBounds) {
+                this.targetMap.setFlag(WorldMap.FLAG.FORCED_INVERSION, j, i);
+            } else {
+                this.targetMap.removeFlag(WorldMap.FLAG.FORCED_INVERSION, j, i);
+            }
+
+            const { shapes } = typeRegistry.getTileType(id);
+
+            for(let s = 0; s < MAX_TILE_SHAPES; s++) {
+                const { allowRandom, shapeID } = shapes[s];
+                const layerID = getFormLayer(s);
+
+                if(allowRandom && this.isUsingPermutations) {
+                    this.targetMap.setTile(tileManager.getTileShape(shapeID).getRandomFormIndex(), layerID, j, i); 
                 } else {
-                    this.targetMap.setFlag(WorldMap.FLAG.TILE_PLACED_BY_HAND, j, i);
+                    this.targetMap.setTile(forms[s], layerID, j, i);
                 }
-
-                this.updateAutotilers(gameContext, tileID, this.targetLayer, j, i);
             }
+
+            this.doAutotiling(gameContext, j, i);
         }
     }
 }
 
-MapEditor.prototype.updateAutotilers = function(gameContext, mainId, layerId, tileX, tileY) {
-    const { tileManager } = gameContext;
-    const mainAutotiler = tileManager.getAutotilerFromTile(mainId);
+MapEditor.prototype.doAutotiling = function(gameContext, tileX, tileY) {
+    if(!this.isAutotiling) {
+        return;
+    }
 
-    if(this.targetMap && this.isAutotiling) {
-        const startX = tileX - 1;
-        const startY = tileY - 1;
-        const endX = tileX + 1;
-        const endY = tileY + 1;
+    const { typeRegistry, tileManager } = gameContext;
+    const startX = tileX - 1;
+    const startY = tileY - 1;
+    const endX = tileX + 1;
+    const endY = tileY + 1;
 
-        for(let i = startY; i <= endY; i++) {
-            for(let j = startX; j <= endX; j++) {
-                if(!this.targetMap.hasFlag(WorldMap.FLAG.TILE_PLACED_BY_HAND, j, i)) {
-                    const tileID = this.targetMap.getTile(layerId, j, i);
-                    const autotiler = tileManager.getAutotilerFromTile(tileID);
+    for(let autoY = startY; autoY <= endY; autoY++) {
+        for(let autoX = startX; autoX <= endX; autoX++) {
+            if(this.targetMap.hasFlag(WorldMap.FLAG.TILE_PLACED_BY_HAND, autoX, autoY)) {
+                continue;
+            }
 
-                    if(!autotiler) {
-                        continue;
-                    }
+            const typeID = this.targetMap.getTile(LAYER_TYPE.TILE_TYPE, autoX, autoY);
 
-                    let isInvertingOutOfBounds = this.isInvertingOutOfBounds;
+            if(typeID === WorldMap.OUT_OF_BOUNDS) {
+                continue;
+            }
+    
+            const { shapes } = typeRegistry.getTileType(typeID);
 
-                    //If inversion is active, then we only update the tiles sharing the same autotiler.
-                    if(isInvertingOutOfBounds) {
-                        isInvertingOutOfBounds = mainAutotiler === autotiler;
-                    }
+            for(let s = 0; s < MAX_TILE_SHAPES; s++) {
+                const { shapeID } = shapes[s];
+                const shapeType = tileManager.getTileShape(shapeID);
 
-                    this.targetMap.applyAutotiler(tileManager, autotiler, j, i, layerId, isInvertingOutOfBounds);
+                if(shapeType.autoType === Autotiler.TYPE.NONE || this.targetMap.isTileOutOfBounds(autoX, autoY)) {
+                    continue;
                 }
+
+                const layerID = getFormLayer(s);
+                const formID = autotile_by_value(shapeType.autoType, autoX, autoY, (x, y) => {
+                    const nextID = this.targetMap.getTile(LAYER_TYPE.TILE_TYPE, x, y);
+
+                    if(nextID === WorldMap.OUT_OF_BOUNDS) {
+                        if(this.targetMap.hasFlag(WorldMap.FLAG.FORCED_INVERSION, autoX, autoY)) {
+                            return Autotiler.RESPONSE.INVALID;
+                        } else {
+                            return Autotiler.RESPONSE.VALID;
+                        }
+                    }
+
+                    const nextType = typeRegistry.getTileType(nextID);
+
+                    for(let ns = 0; ns < MAX_TILE_SHAPES; ns++) {
+                        const nextShapeID = nextType.shapes[ns].shapeID;
+                        const nextShape = tileManager.getTileShape(nextShapeID);
+
+                        //Does the next shape posess the needed autoTags that the checker reacts to?
+                        if(shapeType.reactiveAutoTags & nextShape.autoTags) {
+                            return Autotiler.RESPONSE.VALID;  
+                        }
+                    }
+
+                    return Autotiler.RESPONSE.INVALID;
+                });
+
+                this.targetMap.setTile(formID, layerID, autoX, autoY);
             }
         }
-    }
-}
-
-MapEditor.prototype.getBrushTile = function(tileManager, tileID) {
-    if(this.isUsingPermutations) {
-        const definition = tileManager.getDefinition(tileID);
-        
-        return definition.getRandomVariant();
-    }
-
-    return tileID;
+    }    
 }
 
 MapEditor.prototype.undo = function(gameContext) {
@@ -156,18 +198,6 @@ MapEditor.prototype.undo = function(gameContext) {
 
     for(const { layerID, tileX, tileY, oldID } of actions) {
         this.targetMap.setTile(oldID, layerID, tileX, tileY);
-    }
-}
-
-MapEditor.prototype.autofillMap = function() {
-    if(!this.targetMap) {
-        return;
-    }
-
-    for(let i = 0; i < this.fill.length; i++) {
-        const { layerID, value } = this.fill[i];
-
-        this.targetMap.getLayer(layerID).fill(value);
     }
 }
 
@@ -321,20 +351,4 @@ MapEditor.prototype.setTargetMap = function(worldMap) {
 MapEditor.prototype.removeTargetMap = function() {
     this.targetMap = null;
     this.targetLayer = WorldMap.INVALID_LAYER_ID;
-}
-
-MapEditor.prototype.registerFill = function(layerID, value) {
-    for(let i = 0; i < this.fill.length; i++) {
-        if(this.fill[i].layerID === layerID) {
-            this.fill[i].value = value;
-            return;
-        }
-    }
-
-    const fill = createFill();
-
-    fill.layerID = layerID;
-    fill.value = value;
-
-    this.fill.push(fill);
 }

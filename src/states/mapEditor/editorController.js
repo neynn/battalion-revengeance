@@ -2,7 +2,7 @@ import { PrettyJSON } from "../../../engine/resources/prettyJSON.js";
 import { MapSystem } from "../../systems/map.js";
 import { clampValue } from "../../../engine/math/math.js";
 import { Cursor } from "../../../engine/client/cursor/cursor.js";
-import { BUILDING_TYPE, CLIMATE_TYPE, COLOR_TYPE, FACTION_TYPE } from "../../enums.js";
+import { BUILDING_TYPE, CLIMATE_TYPE, COLOR_TYPE, FACTION_TYPE, LAYER_TYPE, TILE_TYPE } from "../../enums.js";
 import { BuildingProxy } from "../../editor/proxies/buildingProxy.js";
 import { TextureRegistry } from "../../../engine/resources/texture/textureRegistry.js";
 import { BuildingTool } from "./tools/buildingTool.js";
@@ -164,8 +164,7 @@ EditorController.prototype.resizeCurrentMap = function() {
     const newHeight = clampValue(parsedHeight, EDITOR_MAX_TILE_ROWS, 1);
 
     worldMap.resize(newWidth, newHeight);
-
-    this.editor.autofillMap();
+    worldMap.getLayer(LAYER_TYPE.TILE_TYPE).replaceZero(TILE_TYPE.GRASS_PLAINS);
 }
 
 EditorController.prototype.saveMap = function() {
@@ -199,7 +198,8 @@ EditorController.prototype.createMap = function(gameContext) {
         const worldMap = MapSystem.createEmptyMap(gameContext, EDITOR_DEFAULT_TILE_COLUMNS, EDITOR_DEFAULT_TILE_ROWS);
 
         this.editor.setTargetMap(worldMap);
-        this.editor.autofillMap();
+
+        worldMap.getLayer(LAYER_TYPE.TILE_TYPE).replaceZero(TILE_TYPE.GRASS_PLAINS);
     }
 }
 
@@ -212,7 +212,8 @@ EditorController.prototype.loadMap = async function(gameContext) {
         const worldMap = MapSystem.createEmptyMap(gameContext, EDITOR_DEFAULT_TILE_COLUMNS, EDITOR_DEFAULT_TILE_ROWS);
 
         this.editor.setTargetMap(worldMap);
-        this.editor.autofillMap();
+
+        worldMap.getLayer(LAYER_TYPE.TILE_TYPE).replaceZero(TILE_TYPE.GRASS_PLAINS);
         return;
     }
 

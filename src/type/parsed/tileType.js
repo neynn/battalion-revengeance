@@ -1,4 +1,11 @@
-import { CLIMATE_TYPE, MINE_CATEGORY, MOVEMENT_TYPE, TERRAIN_TYPE } from "../../enums.js";
+import { MAX_TILE_SHAPES } from "../../../engine/engine_constants.js";
+import { CLIMATE_TYPE, MINE_CATEGORY, MOVEMENT_TYPE, TERRAIN_TYPE, TILE_SHAPE, TILE_TYPE } from "../../enums.js";
+
+const ShapeConfig = function() {
+    this.shapeID = TILE_SHAPE.NONE;
+    this.allowRandom = false;
+    this.allowUnfoldInEditor = false;
+}
 
 export const TileType = function(id) {
     this.id = id;
@@ -9,15 +16,26 @@ export const TileType = function(id) {
     this.terrain = [];
     this.allowedMines = [];
     this.passability = [];
-    this.canExplode = false;
-    this.zLevel = 0;
-    
+    this.shapes = [];
+    this.oreDowngradeResult = TILE_TYPE.NONE;
+    this.explodeResult = TILE_TYPE.NONE;
+    this.isLoaded = false;
+
     for(let i = 0; i < MOVEMENT_TYPE._COUNT; i++) {
         this.passability[i] = -1;
+    }
+
+    for(let i = 0; i < MAX_TILE_SHAPES; i++) {
+        this.shapes[i] = new ShapeConfig();
     }
 }
 
 TileType.prototype.load = function(config, DEBUG_NAME) {
+    if(this.isLoaded) {
+        console.warn(`TileType ${this.id} has already been loaded!`);
+        return;
+    }
+
     const MAX_TERRAIN = 4;
 
     const {
@@ -27,17 +45,32 @@ TileType.prototype.load = function(config, DEBUG_NAME) {
         terrain = [],
         passability = {},
         allowedMines = [],
-        canExplode = false,
         resources = 0,
-        zLevel = 0
+        allowRandomBase = false,
+        allowRandomDeco = false,
+        allowRandomTop = false,
+        allowUnfoldBase = false,
+        allowUnfoldDeco = false,
+        allowUnfoldTop = false,
+        baseShape = "NONE",
+        decoShape = "NONE",
+        topShape = "NONE"
     } = config;
 
     this.name = name;
     this.desc = desc;
-    this.zLevel = zLevel;
     this.climate = CLIMATE_TYPE[climate] ?? CLIMATE_TYPE.NONE;
+
+    this.shapes[0].allowRandom = allowRandomBase;
+    this.shapes[0].shapeID = TILE_SHAPE[baseShape] ?? TILE_SHAPE.NONE;
+    this.shapes[0].allowUnfoldInEditor = allowUnfoldBase;
+    this.shapes[1].allowRandom = allowRandomDeco;
+    this.shapes[1].shapeID = TILE_SHAPE[decoShape] ?? TILE_SHAPE.NONE;
+    this.shapes[1].allowUnfoldInEditor = allowUnfoldDeco;
+    this.shapes[2].allowRandom = allowRandomTop;
+    this.shapes[2].shapeID = TILE_SHAPE[topShape] ?? TILE_SHAPE.NONE;
+    this.shapes[2].allowUnfoldInEditor = allowUnfoldTop;
     this.resources = Math.floor(resources);
-    this.canExplode = canExplode;
 
     if(this.resources < 0) {
         this.resources = 0;
@@ -84,6 +117,8 @@ TileType.prototype.load = function(config, DEBUG_NAME) {
 
         console.warn(`${DEBUG_NAME}: More than ${MAX_TERRAIN} terrains detected!`);
     }
+
+    this.isLoaded = true;
 }
 
 TileType.prototype.hasTerrain = function(terrainID) {

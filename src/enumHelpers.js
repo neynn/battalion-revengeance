@@ -1,4 +1,4 @@
-import { ENTITY_CATEGORY, ENTITY_TYPE, LANGUAGE, MOVEMENT_TYPE, TEAM_STAT, TILE_ID, TILE_TYPE, TRANSPORT_TYPE } from "./enums.js";
+import { ENTITY_CATEGORY, ENTITY_TYPE, LANGUAGE, MOVEMENT_TYPE, TEAM_STAT, TRANSPORT_TYPE } from "./enums.js";
 
 export const mTryPutValue = function(config, mapping, list, DEBUG_NAME) {
     for(const typeID in config) {
@@ -54,16 +54,6 @@ export const transportToCost = function(transportType) {
         case TRANSPORT_TYPE.PELICAN: return 0;
         case TRANSPORT_TYPE.STORK: return 0;
         default: return 0;
-    }
-}
-
-export const downgradeOre = function(tileID) {
-    switch(tileID) {
-        case TILE_ID.ORE_LEFT: return TILE_ID.ORE_LEFT_USED;
-        case TILE_ID.ORE_RIGHT: return TILE_ID.ORE_RIGHT_USED;
-        case TILE_ID.ORE_LEFT_USED: return TILE_ID.ORE_LEFT_DEPLETED;
-        case TILE_ID.ORE_RIGHT_USED: return TILE_ID.ORE_RIGHT_DEPLETED;
-        default: return tileID;
     }
 }
 

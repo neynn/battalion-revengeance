@@ -3,7 +3,7 @@ import { FloodFill } from "../../../engine/pathfinders/floodFill.js";
 import { AttackActionVTable } from "../../action/types/attack.js";
 import { HealVTable } from "../../action/types/heal.js";
 import { MoveVTable } from "../../action/types/move.js";
-import { AUTOTILER_TYPE, ATTACK_COMMAND_TYPE, HEAL_COMMAND_TYPE, MOVE_COMMAND, RANGE_TYPE, ENTITY_TYPE } from "../../enums.js";
+import { ATTACK_COMMAND_TYPE, HEAL_COMMAND_TYPE, MOVE_COMMAND, RANGE_TYPE, ENTITY_TYPE } from "../../enums.js";
 import { PathfinderSystem } from "../../systems/pathfinder.js";
 import { createStep, fillStep } from "../../systems/direction.js";
 import { Player } from "../player.js";
@@ -183,13 +183,11 @@ SelectState.prototype.getPathTarget = function() {
 }
 
 SelectState.prototype.onTileChange = function(gameContext, stateMachine, tileX, tileY) {
-    const { world, tileManager } = gameContext;
+    const { world } = gameContext;
     const player = stateMachine.getContext();
     const worldMap = world.getWorldMap();
     const targetIndex = worldMap.getIndex(tileX, tileY);
     const entity = player.getVisibleEntity(gameContext, tileX, tileY);
-    const walkAutotiler = tileManager.getAutotiler(AUTOTILER_TYPE.PATH);
-    const attackAutotiler = tileManager.getAutotiler(AUTOTILER_TYPE.PATH);
     const { targetX, targetY } = this.getPathTarget();
 
     this.cursorX = tileX;
@@ -218,7 +216,7 @@ SelectState.prototype.onTileChange = function(gameContext, stateMachine, tileX, 
                 }
             }
 
-            player.renderer.showEntityPath(attackAutotiler, this.path, this.originX, this.originY);
+            player.renderer.showEntityPath(this.path, this.originX, this.originY, true);
             return;
         }
     }
@@ -249,7 +247,7 @@ SelectState.prototype.onTileChange = function(gameContext, stateMachine, tileX, 
         this.path = PathfinderSystem.getBestPath(gameContext, tileX, tileY);
     }
 
-    player.renderer.showEntityPath(walkAutotiler, this.path, this.originX, this.originY);
+    player.renderer.showEntityPath(this.path, this.originX, this.originY, false);
 
     if(this.entity.isJammer()) {
         player.renderer.showEntityJammerAt(gameContext, this.cursorX, this.cursorY, this.entity.config.jammerRange);

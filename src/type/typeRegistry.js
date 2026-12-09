@@ -62,6 +62,19 @@ const mLoadTypeCategory = function(types, list, mapper) {
     }  
 }
 
+const mLoadTypeCategoryWithIDs = function(types, list) {
+    for(const typeID in types) {
+        const config = types[typeID];
+        const index = config.id;
+
+        if(index !== undefined && index >= 0 && index < list.length) {
+            list[index].load(config, typeID);
+        } else {
+            //Id is out of bounds!
+        }
+    }   
+}
+
 export const TypeRegistry = function() {
     this.tileTypes = createTypeCategory(TileType, TILE_TYPE._COUNT);
     this.movementTypes = createTypeCategory(MovementType, MOVEMENT_TYPE._COUNT);
@@ -85,6 +98,7 @@ export const TypeRegistry = function() {
 }
 
 TypeRegistry.prototype.load = function(resources) {
+    mLoadTypeCategory(resources.tileTypes, this.tileTypes, TILE_TYPE);
     mLoadTypeCategory(resources.entityTypes, this.entityTypes, ENTITY_TYPE);
     mLoadTypeCategory(resources.colorTypes, this.colorTypes, COLOR_TYPE);
     mLoadTypeCategory(resources.moraleTypes, this.moraleTypes, MORALE_TYPE);
@@ -101,7 +115,6 @@ TypeRegistry.prototype.load = function(resources) {
     mLoadTypeCategory(resources.powerTypes, this.powerTypes, POWER_TYPE);
     mLoadTypeCategory(resources.armorTypes, this.armorTypes, ARMOR_TYPE);
     mLoadTypeCategory(resources.movementTypes, this.movementTypes, MOVEMENT_TYPE);
-    mLoadTypeCategory(resources.tileTypes, this.tileTypes, TILE_TYPE);
     mLoadTypeCategory(resources.mineTypes, this.mineTypes, MINE_TYPE);
     mLoadTypeCategory(resources.buildingTraitTypes, this.buildingTraitTypes, BUILDING_TRAIT);
 }

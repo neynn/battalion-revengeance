@@ -1,10 +1,10 @@
+import { MAX_TILE_SHAPES } from "../../engine/engine_constants.js";
 import { LAYER_DATA_TYPE } from "../../engine/layer/layerData.js";
 import { WorldMap } from "../../engine/map/worldMap.js";
-import { JAMMER_TILES_WITH_NEIGHBORS } from "../constants.js";
+import { getFormLayer, JAMMER_TILES_WITH_NEIGHBORS } from "../constants.js";
 import { Building } from "../entity/building.js";
 import { Mine } from "../entity/mine.js";
-import { downgradeOre } from "../enumHelpers.js";
-import { CLIMATE_TYPE, TILE_ID, TILE_TYPE } from "../enums.js";
+import { CLIMATE_TYPE, LAYER_TYPE, TILE_TYPE } from "../enums.js";
 import { TextRegistry } from "../registry/textRegistry.js";
 import { JammerTile } from "./jammerTile.js";
 import { Pathfinder } from "./pathfinder.js";
@@ -23,99 +23,79 @@ export const BattalionMap = function(id, width, height) {
     this.nextMineID = 1;
     this.useGlobalClimate = false;
 
-    this.createLayer(LAYER_DATA_TYPE.U16); //Bottom
-    this.createLayer(LAYER_DATA_TYPE.U16); //Middle
-    this.createLayer(LAYER_DATA_TYPE.U16); //Top
+    this.createLayer(LAYER_DATA_TYPE.U8); //TileType
+    this.createLayer(LAYER_DATA_TYPE.U8); //BaseForm
+    this.createLayer(LAYER_DATA_TYPE.U8); //DecoForm
+    this.createLayer(LAYER_DATA_TYPE.U8); //TopForm
     this.createLayer(LAYER_DATA_TYPE.S8).fill(-1); //building_index
     this.createLayer(LAYER_DATA_TYPE.S16).fill(-1); //mine_index
 }
-
-BattalionMap.LAYER = {
-    BOTTOM: 0,
-    MIDDLE: 1,
-    TOP: 2,
-    BUILDING: 3,
-    MINE: 4
-};
-
-BattalionMap.SEARCH_ORDER = [
-    BattalionMap.LAYER.TOP,
-    BattalionMap.LAYER.MIDDLE,
-    BattalionMap.LAYER.BOTTOM
-];
 
 BattalionMap.prototype = Object.create(WorldMap.prototype);
 BattalionMap.prototype.constructor = BattalionMap;
 
 BattalionMap.prototype.explodeTile = function(gameContext, tileX, tileY) {
-    const { tileManager, typeRegistry } = gameContext;
+    const { typeRegistry } = gameContext;
 
     if(this.isTileOutOfBounds(tileX, tileY)) {
         return;
     }
 
-    for(const layerID of BattalionMap.SEARCH_ORDER) {
-        const typeID = this.getTile(layerID, tileX, tileY);
-        const logicalID = tileManager.getLogicalID(typeID);
-        const { canExplode } = typeRegistry.getTileType(logicalID);
+    const typeID = this.getTile(LAYER_TYPE.TILE_TYPE, tileX, tileY);
+    const { explodeResult } = typeRegistry.getTileType(typeID);
 
-        if(canExplode) {
-            this.setTile(TILE_ID.NONE, layerID, tileX, tileY);
-        }
+    if(explodeResult !== TILE_TYPE.NONE) {
+        this.setTile(explodeResult, LAYER_TYPE.TILE_TYPE, tileX, tileY);
+        this.clearTile(LAYER_TYPE.BASE_FORM, tileX, tileY);
+        this.clearTile(LAYER_TYPE.DECO_FORM, tileX, tileY);
+        this.clearTile(LAYER_TYPE.TOP_FORM, tileX, tileY);
     }
 }
 
 BattalionMap.prototype.getClimateType = function(gameContext, tileX, tileY) {
-    const { tileManager, typeRegistry } = gameContext;
+    const { typeRegistry } = gameContext;
 
     //Maps may have a global climate that overrides all.
     if(this.useGlobalClimate) {
         return typeRegistry.getClimateType(this.climate);
     }
 
-    if(!this.isTileOutOfBounds(tileX, tileY)) {
-        for(const layerID of BattalionMap.SEARCH_ORDER) {
-            const typeID = this.getTile(layerID, tileX, tileY);
-            const logicalID = tileManager.getLogicalID(typeID);
-            const { climate } = typeRegistry.getTileType(logicalID);
-
-            //A climate type of NONE means falling through. This allows roads to be climate agnostic.
-            //By default, every TileType has a climate of NONE.
-            if(climate !== CLIMATE_TYPE.NONE) {
-                return typeRegistry.getClimateType(climate);
-            }
-        }
+    if(this.isTileOutOfBounds(tileX, tileY)) {
+        return typeRegistry.getClimateType(this.climate);
     }
 
-    return typeRegistry.getClimateType(this.climate);
+    const typeID = this.getTile(LAYER_TYPE.TILE_TYPE, tileX, tileY);
+    const { climate } = typeRegistry.getTileType(typeID);
+
+    //A climate type of NONE means falling through. This allows roads to be climate agnostic.
+    //By default, every TileType has a climate of NONE.
+    if(climate !== CLIMATE_TYPE.NONE) {
+        return typeRegistry.getClimateType(climate);
+    } else {
+        return typeRegistry.getClimateType(this.climate);
+    }
 }
 
-BattalionMap.prototype.downgradeOreTile = function(tileX, tileY) {
-    for(const layerID of BattalionMap.SEARCH_ORDER) {
-        const tileID = this.getTile(layerID, tileX, tileY);
-        const oreID = downgradeOre(tileID);
+BattalionMap.prototype.downgradeOreTile = function(gameContext, tileX, tileY) {
+    const { typeRegistry } = gameContext;
+    const typeID = this.getTile(LAYER_TYPE.TILE_TYPE, tileX, tileY);
+    const { oreDowngradeResult } = typeRegistry.getTileType(typeID);
 
-        this.setTile(oreID, layerID, tileX, tileY);
+    if(oreDowngradeResult !== TILE_TYPE.NONE) {
+        this.setTile(oreDowngradeResult, LAYER_TYPE.TILE_TYPE, tileX, tileY);
     }
 }
 
 BattalionMap.prototype.getTileType = function(gameContext, tileX, tileY) {
-    const { tileManager, typeRegistry } = gameContext;
+    const { typeRegistry } = gameContext;
 
     if(this.isTileOutOfBounds(tileX, tileY)) {
         return typeRegistry.getTileType(TILE_TYPE.NONE);
     }
 
-    for(const layerID of BattalionMap.SEARCH_ORDER) {
-        const typeID = this.getTile(layerID, tileX, tileY);
-        const logicalID = tileManager.getLogicalID(typeID);
+    const typeID = this.getTile(LAYER_TYPE.TILE_TYPE, tileX, tileY);
 
-        if(logicalID !== TILE_TYPE.NONE) {
-            return typeRegistry.getTileType(logicalID);
-        }
-    }
-
-    return typeRegistry.getTileType(TILE_TYPE.NONE);
+    return typeRegistry.getTileType(typeID);
 }
 
 BattalionMap.prototype.getTileName = function(gameContext, tileX, tileY) {
@@ -166,7 +146,7 @@ BattalionMap.prototype.localizeTile = function(tileX, tileY, nameID, descID) {
 }
 
 BattalionMap.prototype.hasMine = function(tileX, tileY) {
-    return this.getTile(BattalionMap.LAYER.MINE, tileX, tileY) !== -1;
+    return this.getTile(LAYER_TYPE.MINE, tileX, tileY) !== -1;
 }
 
 BattalionMap.prototype.createMine = function(gameContext, type, tileX, tileY) {
@@ -178,7 +158,7 @@ BattalionMap.prototype.createMine = function(gameContext, type, tileX, tileY) {
     this.mines.push(mine);
 
     if(!this.hasMine(tileX, tileY)) {
-        this.setTile(index, BattalionMap.LAYER.MINE, tileX, tileY);
+        this.setTile(index, LAYER_TYPE.MINE, tileX, tileY);
 
         mine.tileX = tileX;
         mine.tileY = tileY;
@@ -188,7 +168,7 @@ BattalionMap.prototype.createMine = function(gameContext, type, tileX, tileY) {
 }
 
 BattalionMap.prototype.getMine = function(tileX, tileY) {
-    const index = this.getTile(BattalionMap.LAYER.MINE, tileX, tileY);
+    const index = this.getTile(LAYER_TYPE.MINE, tileX, tileY);
 
     if(index === -1) {
         return null;
@@ -198,7 +178,7 @@ BattalionMap.prototype.getMine = function(tileX, tileY) {
 }
 
 BattalionMap.prototype.removeMine = function(tileX, tileY) {
-    const index = this.getTile(BattalionMap.LAYER.MINE, tileX, tileY);
+    const index = this.getTile(LAYER_TYPE.MINE, tileX, tileY);
 
     if(index === -1) {
         return;
@@ -210,9 +190,9 @@ BattalionMap.prototype.removeMine = function(tileX, tileY) {
     this.mines.pop();
 
     //Put the lastMines updated index at the correct position.
-    this.setTile(index, BattalionMap.LAYER.MINE, replaceMine.tileX, replaceMine.tileY);
+    this.setTile(index, LAYER_TYPE.MINE, replaceMine.tileX, replaceMine.tileY);
     //Remove the destroyed mines index from the map.
-    this.setTile(-1, BattalionMap.LAYER.MINE, tileX, tileY);
+    this.setTile(-1, LAYER_TYPE.MINE, tileX, tileY);
 }
 
 BattalionMap.prototype.isMinePlaceable = function(gameContext, tileX, tileY, mineCategory) {
@@ -230,7 +210,7 @@ BattalionMap.prototype.isMinePlaceable = function(gameContext, tileX, tileY, min
 }
 
 BattalionMap.prototype.hasBuilding = function(tileX, tileY) {
-    return this.getTile(BattalionMap.LAYER.BUILDING, tileX, tileY) !== -1;
+    return this.getTile(LAYER_TYPE.BUILDING, tileX, tileY) !== -1;
 }
 
 BattalionMap.prototype.createBuilding = function(gameContext, type, tileX, tileY) {
@@ -242,7 +222,7 @@ BattalionMap.prototype.createBuilding = function(gameContext, type, tileX, tileY
     this.buildings.push(building);
 
     if(!this.hasBuilding(tileX, tileY)) {
-        this.setTile(index, BattalionMap.LAYER.BUILDING, tileX, tileY);
+        this.setTile(index, LAYER_TYPE.BUILDING, tileX, tileY);
 
         building.tileX = tileX;
         building.tileY = tileY;
@@ -252,7 +232,7 @@ BattalionMap.prototype.createBuilding = function(gameContext, type, tileX, tileY
 }
 
 BattalionMap.prototype.getBuilding = function(tileX, tileY) {
-    const index = this.getTile(BattalionMap.LAYER.BUILDING, tileX, tileY);
+    const index = this.getTile(LAYER_TYPE.BUILDING, tileX, tileY);
 
     if(index === -1) {
         return null;
@@ -318,52 +298,68 @@ BattalionMap.prototype.isJammed = function(gameContext, tileX, tileY, teamID, fl
 BattalionMap.prototype.decodeLayers = function(data) {
     let ptr = 0;
     const layerCount = data[ptr++];
-    const bottomWidth = data[ptr++];
-    const middleWidth = data[ptr++];
-    const topWidth = data[ptr++];
+    const typeWidth = data[ptr++];
+    const baseFormWidth = data[ptr++];
+    const decoFormWidth = data[ptr++];
+    const topFormWith = data[ptr++];
 
-    this.getLayer(BattalionMap.LAYER.BOTTOM).decode(data, bottomWidth, ptr);
-    this.getLayer(BattalionMap.LAYER.MIDDLE).decode(data, middleWidth, ptr + bottomWidth);
-    this.getLayer(BattalionMap.LAYER.TOP).decode(data, topWidth, ptr + bottomWidth + middleWidth);
+    this.getLayer(LAYER_TYPE.TILE_TYPE).decode(data, typeWidth, ptr);
+    this.getLayer(LAYER_TYPE.BASE_FORM).decode(data, baseFormWidth, ptr + typeWidth);
+    this.getLayer(LAYER_TYPE.DECO_FORM).decode(data, decoFormWidth, ptr + typeWidth + baseFormWidth);
+    this.getLayer(LAYER_TYPE.TOP_FORM).decode(data, topFormWith, ptr + typeWidth + baseFormWidth + decoFormWidth);
 }
 
 BattalionMap.prototype.shuffleTiles = function(gameContext) {
-    const { tileManager } = gameContext;
+    const { tileManager, typeRegistry } = gameContext;
 
     for(let i = 0; i < this.height; i++) {
         for(let j = 0; j < this.width; j++) {
-            for(const layerId of BattalionMap.SEARCH_ORDER) {
-                const tileId = this.getTile(layerId, j, i);
-                const tileDefinition = tileManager.getDefinition(tileId);
+            const typeID = this.getTile(LAYER_TYPE.TILE_TYPE, j, i);
+            const { shapes } = typeRegistry.getTileType(typeID);
+            
+            for(let s = 0; s < MAX_TILE_SHAPES; s++) {
+                const { allowRandom, shapeID } = shapes[s];
 
-                this.setTile(tileDefinition.getRandomVariant(), layerId, j, i);
+                if(allowRandom) {
+                    const layerID = getFormLayer(s);
+                    const tileShape = tileManager.getTileShape(shapeID);
+                    const form = tileShape.getRandomFormIndex();
+
+                    this.setTile(form, layerID, j, i);
+                }
             }
         }
     }
 }
 
 BattalionMap.prototype.encodeLayers = function() {
-    const bottomLayer = this.getLayer(BattalionMap.LAYER.BOTTOM).encode();
-    const middleLayer = this.getLayer(BattalionMap.LAYER.MIDDLE).encode();
-    const topLayer = this.getLayer(BattalionMap.LAYER.TOP).encode();
+    const tileTypeLayer = this.getLayer(LAYER_TYPE.TILE_TYPE).encode();
+    const baseFormLayer = this.getLayer(LAYER_TYPE.BASE_FORM).encode();
+    const decoFormLayer = this.getLayer(LAYER_TYPE.DECO_FORM).encode();
+    const topFormLayer = this.getLayer(LAYER_TYPE.TOP_FORM).encode();
     const data = [];
     let ptr = 0;
 
-    data[ptr++] = 3;
-    data[ptr++] = bottomLayer.length;
-    data[ptr++] = middleLayer.length;
-    data[ptr++] = topLayer.length;
+    data[ptr++] = 4;
+    data[ptr++] = tileTypeLayer.length;
+    data[ptr++] = baseFormLayer.length;
+    data[ptr++] = decoFormLayer.length;
+    data[ptr++] = topFormLayer.length;
 
-    for(let i = 0; i < bottomLayer.length; i++) {
-        data[ptr++] = bottomLayer[i];
+    for(let i = 0; i < tileTypeLayer.length; i++) {
+        data[ptr++] = tileTypeLayer[i];
     }
 
-    for(let i = 0; i < middleLayer.length; i++) {
-        data[ptr++] = middleLayer[i]
+    for(let i = 0; i < baseFormLayer.length; i++) {
+        data[ptr++] = baseFormLayer[i];
     }
 
-    for(let i = 0; i < topLayer.length; i++) {
-        data[ptr++] = topLayer[i];
+    for(let i = 0; i < decoFormLayer.length; i++) {
+        data[ptr++] = decoFormLayer[i];
+    }
+
+    for(let i = 0; i < topFormLayer.length; i++) {
+        data[ptr++] = topFormLayer[i];
     }
 
     return data;

@@ -3,15 +3,15 @@ import { SparseLayer } from "../../engine/layer/sparseLayer.js";
 import { SHAPE } from "../../engine/math/constants.js";
 import { SpriteManager } from "../../engine/sprite/spriteManager.js";
 import { drawShape, shadeScreen } from "../../engine/util/drawHelper.js";
-import { TILE_HEIGHT, TILE_WIDTH } from "../../engine/engine_constants.js";
+import { MAX_TILE_SHAPES, TILE_HEIGHT, TILE_WIDTH } from "../../engine/engine_constants.js";
 import { BattalionEntity } from "../entity/battalionEntity.js";
-import { DIRECTION, LAYER_TYPE, MORALE_TYPE, PATH_FLAG, RANGE_TYPE, TILE_ID, UNIT_STATE } from "../enums.js";
+import { DIRECTION, LAYER_TYPE, MINE_FORM, MINE_TYPE, MORALE_TYPE, OTHER_FORM, PATH_FLAG, PATH_FORM, RANGE_TYPE, SPRITE_LAYER_TYPE, TILE_SHAPE, TILE_TYPE, UNIT_STATE } from "../enums.js";
 import { BattalionMap } from "../map/battalionMap.js";
 import { Mine } from "../entity/mine.js";
 import { TeamManager } from "../team/teamManager.js";
 import { ImageResource } from "../../engine/resources/texture/imageResource.js";
 import { drawEntityHealth, getHealthColor } from "./helpers.js";
-import { Autotiler } from "../../engine/tile/autotiler.js";
+import { autotile_min_4, Autotiler } from "../../engine/tile/autotiler.js";
 import { TextStyle } from "../../engine/graphics/textStyle.js";
 import { Renderer2D } from "../../engine/renderer/renderer2D.js";
 import { Display } from "../../engine/renderer/display.js";
@@ -19,7 +19,7 @@ import { WorldMap } from "../../engine/map/worldMap.js";
 import { Sprite } from "../../engine/sprite/sprite.js";
 import { Pathfinder } from "../map/pathfinder.js";
 import { UI_TEXTURE } from "../ui/constants.js";
-import { JAMMER_MAX_USED_TILES, JAMMER_TILES_WITH_NEIGHBORS, UNIT_MAX_JAMMER_RANGE, UNIT_MAX_MOVE_COST } from "../constants.js";
+import { getFormLayer, JAMMER_MAX_USED_TILES, JAMMER_TILES_WITH_NEIGHBORS, UNIT_MAX_JAMMER_RANGE, UNIT_MAX_MOVE_COST } from "../constants.js";
 import { drawTextureRegion } from "../../engine/renderer/textureHelpers.js";
 import { LAYER_DATA_TYPE } from "../../engine/layer/layerData.js";
 
@@ -81,7 +81,6 @@ BattalionRenderer2D.prototype.render = function(gameContext, camera, display) {
     tiles += this.drawTiles(gameContext, camera, display, worldMap);
     tiles += this.drawMovementNodes(gameContext, camera, display, worldMap.pathfinder);
     //buildings += this.drawBuildings(gameContext, camera, display, worldMap.buildings);
-    //tiles += this.drawMines(gameContext, camera, display, worldMap);
 
     if(this.showAllJammers) {
         tiles += this.drawJammers(camera, tileManager, display, worldMap);
@@ -91,7 +90,7 @@ BattalionRenderer2D.prototype.render = function(gameContext, camera, display) {
 
     overlays += this.drawSparseLayer(camera, tileManager, display, this.pathLayer);
     entities += this.drawEntities(gameContext, camera, display, worldMap);
-    gfx += this.drawSortedSpriteLayer(gameContext, camera, display, LAYER_TYPE.GFX);
+    gfx += this.drawSortedSpriteLayer(gameContext, camera, display, SPRITE_LAYER_TYPE.GFX);
     total += tiles + overlays + entities + buildings + gfx;
 
     //this.shadeScreen(camera, display, "#000000", 0.5);
@@ -130,7 +129,7 @@ BattalionRenderer2D.prototype.showEntityJammerAt = function(gameContext, jammerX
         const tileY = jammerY + tileDeltas[i + 1];
 
         if(!worldMap.isTileOutOfBounds(tileX, tileY)) {
-            this.jammerLayer.add(TILE_ID.JAMMER, tileX, tileY);
+            this.jammerLayer.add(TILE_SHAPE.OTHER, OTHER_FORM.JAMMER, tileX, tileY);
         }
     }
 }
@@ -146,7 +145,7 @@ BattalionRenderer2D.prototype.drawMovementNodes = function(gameContext, camera, 
     const { context } = display;
     const visitedNodes = pathfinder.visited;
     const generation = pathfinder.searchID;
-    const tiles = pathfinder.tile;
+    const forms = pathfinder.renderForm;
 
     //Only spectate the given generation.
     if(generation !== this.pathfinderGeneration) {
@@ -175,11 +174,11 @@ BattalionRenderer2D.prototype.drawMovementNodes = function(gameContext, camera, 
         let renderX = (startX - wTileX) * tileWidth - viewportX;
 
         for(let j = startX; j <= endX; j++) {
-            const tileID = tiles[index];
+            const formID = forms[index];
 
             //The node was visited by the latest search.
-            if(visitedNodes[index] === generation && tileID !== 0) {
-                this.drawTile(tileManager, tileID, context, renderX, renderY);
+            if(visitedNodes[index] === generation && formID !== OTHER_FORM._INVALID) {
+                this.drawTileShape(tileManager, TILE_SHAPE.OTHER, formID, context, renderX, renderY);
                 tileCount++;
             }
 
@@ -193,12 +192,12 @@ BattalionRenderer2D.prototype.drawMovementNodes = function(gameContext, camera, 
     return tileCount;
 }
 
-BattalionRenderer2D.prototype.showEntityPath = function(autotiler, path, entityX, entityY) {
+BattalionRenderer2D.prototype.showEntityPath = function(path, entityX, entityY, isAttacking) {
     let previousX = entityX;
     let previousY = entityY;
     let nextX = -2;
     let nextY = -2;
-    let tileID = 0;
+    let formID = 0;
 
     this.pathLayer.clear();
 
@@ -215,7 +214,7 @@ BattalionRenderer2D.prototype.showEntityPath = function(autotiler, path, entityX
             nextY = -2;
         }
 
-        tileID = autotiler.run(currentX, currentY, (x, y) => {
+        formID = autotile_min_4(currentX, currentY, (x, y) => {
             if(previousX === x && previousY === y) {
                 return Autotiler.RESPONSE.VALID;
             }
@@ -230,7 +229,7 @@ BattalionRenderer2D.prototype.showEntityPath = function(autotiler, path, entityX
         previousX = currentX;
         previousY = currentY;
 
-        this.pathLayer.add(tileID, currentX, currentY);
+        this.pathLayer.add(TILE_SHAPE.PATH, formID, currentX, currentY);
     }
 
     //Put the starting node.
@@ -238,19 +237,19 @@ BattalionRenderer2D.prototype.showEntityPath = function(autotiler, path, entityX
         const { deltaX, deltaY } = path[0];
 
         if(deltaX === 1) {
-            tileID = TILE_ID.PATH_RIGHT;
+            formID = PATH_FORM.RIGHT;
         } else if(deltaX === -1) {
-            tileID = TILE_ID.PATH_LEFT;
+            formID = PATH_FORM.LEFT;
         } else if(deltaY === 1) {
-            tileID = TILE_ID.PATH_DOWN;
+            formID = PATH_FORM.DOWN;
         } else if(deltaY === -1) {
-            tileID = TILE_ID.PATH_UP;
+            formID = PATH_FORM.UP;
         }
     } else {
-        tileID = TILE_ID.PATH_CENTER;
+        formID = PATH_FORM.CENTER;
     }
 
-    this.pathLayer.add(tileID, entityX, entityY);
+    this.pathLayer.add(TILE_SHAPE.PATH, formID, entityX, entityY);
 }
 
 /**
@@ -271,7 +270,7 @@ BattalionRenderer2D.prototype.drawEntity = function(gameContext, camera, display
     const screenY = camera.getScreenY(tileY) + offsetY;
 
     let alpha = opacity;
-    let marker = TILE_ID.NONE;
+    let marker = OTHER_FORM._INVALID;
 
     if(this.usePerspectives) {
         //Is the entity visible to the viewer but below the alpha threshold.
@@ -282,10 +281,10 @@ BattalionRenderer2D.prototype.drawEntity = function(gameContext, camera, display
         if(this.isCurrentActor && (renderFlags & BattalionEntity.RENDER_FLAG.MARKABLE)) {
             if(teamID === this.teamID) {
                 if(!(renderFlags & BattalionEntity.RENDER_FLAG.ACTED)) {
-                    marker = TILE_ID.MARKER;
+                    marker = OTHER_FORM.MARKER;
                 }
             } else {
-                marker = TILE_ID.MARKER_WEAK;
+                marker = OTHER_FORM.MARKER_WEAK;
             }
         }
     } else {
@@ -326,14 +325,14 @@ BattalionRenderer2D.prototype.drawEntity = function(gameContext, camera, display
             drawEntityHealth(display, screenX, screenY, vitality);
         }
 
-        if(marker !== TILE_ID.NONE) {
+        if(marker !== OTHER_FORM._INVALID) {
             display.setAlpha(1);
 
-            this.drawTile(tileManager, marker, context, screenX, screenY);
+            this.drawTileShape(tileManager, TILE_SHAPE.OTHER, marker, context, screenX, screenY);
         }
 
         if(renderFlags & BattalionEntity.RENDER_FLAG.PROTECTED) {
-            this.drawTile(tileManager, TILE_ID.MARKER_PROTECTED, context, screenX, screenY);
+            this.drawTileShape(tileManager, TILE_SHAPE.OTHER, OTHER_FORM.MARKER_PROTECTED, context, screenX, screenY);
         }
     } else {
         if(Renderer2D.DEBUG.SPRITES) {
@@ -449,7 +448,7 @@ BattalionRenderer2D.prototype.drawEntities = function(gameContext, camera, displ
         if(cash !== 0) {
             const { context } = display;
 
-            this.drawTile(tileManager, TILE_ID.CASH_BOX, context, screenX, screenY);
+            this.drawTileShape(tileManager, TILE_SHAPE.OTHER, OTHER_FORM.CASH_BOX, context, screenX, screenY);
 
             context.textAlign = TextStyle.ALIGN.RIGHT;
             context.fillStyle = "#ffffff";
@@ -487,11 +486,46 @@ BattalionRenderer2D.prototype.drawJammers = function(camera, tileManager, displa
     for(const [index, field] of jammers) {
         const { tileX, tileY, blockers } = field;
 
-        this.drawTileClipped(camera, tileManager, TILE_ID.JAMMER, context, tileX, tileY);
+        this.drawTileShapeClipped(tileManager, TILE_SHAPE.OTHER, OTHER_FORM.JAMMER, camera, context, tileX, tileY);
         count++;
     }
 
     return count;
+}
+
+BattalionRenderer2D.prototype.drawTileType = function(gameContext, typeID, baseForm, decoForm, topForm, context, screenX, screenY, scaleX, scaleY) {
+    const { tileManager, typeRegistry } = gameContext;
+    const { shapes } = typeRegistry.getTileType(typeID);
+
+    for(let i = 0; i < MAX_TILE_SHAPES; i++) {
+        const { shapeID } = shapes[i];
+
+        if(shapeID !== TILE_SHAPE.NONE) {
+            let form = 0;
+
+            switch(i) {
+                case 0: form = baseForm; break;
+                case 1: form = decoForm; break;
+                case 2: form = topForm; break;
+            }
+
+            this.drawTileShapeScaled(tileManager, shapeID, form, context, screenX, screenY, scaleX, scaleY);
+        }
+    }
+}
+
+BattalionRenderer2D.prototype.drawWorldTile = function(gameContext, tileX, tileY, context, screenX, screenY, scaleX, scaleY) {
+    const { tileManager, world, typeRegistry } = gameContext;
+    const worldMap = world.getWorldMap();
+    const typeID = worldMap.getTile(LAYER_TYPE.TILE_TYPE, tileX, tileY);
+
+    if(typeID > TILE_TYPE.NONE) {
+        const baseFormID = worldMap.getTile(LAYER_TYPE.BASE_FORM, tileX, tileY);
+        const decoFormID = worldMap.getTile(LAYER_TYPE.DECO_FORM, tileX, tileY);
+        const topFormID = worldMap.getTile(LAYER_TYPE.TOP_FORM, tileX, tileY);
+
+        this.drawTileType(gameContext, typeID, baseFormID, decoFormID, topFormID, context, screenX, screenY, scaleX, scaleY);
+    }
 }
 
 /**
@@ -503,15 +537,16 @@ BattalionRenderer2D.prototype.drawJammers = function(camera, tileManager, displa
  * @returns 
  */
 BattalionRenderer2D.prototype.drawTiles = function(gameContext, camera, display, worldMap) {
-    const { tileManager, spriteManager, timer, spriteRegistry } = gameContext;
+    const { tileManager, spriteManager, timer, spriteRegistry, typeRegistry } = gameContext;
     const { realTime, deltaTime } = timer;
     const { context } = display;
 
-    const bottomLayer = worldMap.getLayer(BattalionMap.LAYER.BOTTOM).buffer;
-    const middleLayer = worldMap.getLayer(BattalionMap.LAYER.MIDDLE).buffer;
-    const topLayer = worldMap.getLayer(BattalionMap.LAYER.TOP).buffer;
-    const buildingLayer = worldMap.getLayer(BattalionMap.LAYER.BUILDING).buffer;
-    const mineLayer = worldMap.getLayer(BattalionMap.LAYER.MINE).buffer;
+    const tileLayer = worldMap.getLayer(LAYER_TYPE.TILE_TYPE).buffer;
+    const baseFormLayer = worldMap.getLayer(LAYER_TYPE.BASE_FORM).buffer;
+    const decoFormLayer = worldMap.getLayer(LAYER_TYPE.DECO_FORM).buffer;
+    const topFormLayer = worldMap.getLayer(LAYER_TYPE.TOP_FORM).buffer;
+    const buildingLayer = worldMap.getLayer(LAYER_TYPE.BUILDING).buffer;
+    const mineLayer = worldMap.getLayer(LAYER_TYPE.MINE).buffer;
 
     const wTileX = camera.tileX;
     const wTileY = camera.tileY;
@@ -539,25 +574,26 @@ BattalionRenderer2D.prototype.drawTiles = function(gameContext, camera, display,
         let renderX = (startX - wTileX) * tileWidth - viewportX;
 
         for(let j = startX; j <= endX; j++) {
-            const bottomID = bottomLayer[index];
-            const middleID = middleLayer[index];
-            const topID = topLayer[index];
+            const typeID = tileLayer[index];
             const buildingID = buildingLayer[index];
             const mineID = mineLayer[index];
+            const { shapes } = typeRegistry.getTileType(typeID);
 
-            if(bottomID !== 0) {
-                this.drawTile(tileManager, bottomID, context, renderX, renderY);
-                drawCount++;
-            }
+            for(let s = 0; s < MAX_TILE_SHAPES; s++) {
+                const { shapeID } = shapes[s];
 
-            if(middleID !== 0) {
-                this.drawTile(tileManager, middleID, context, renderX, renderY);
-                drawCount++;
-            }
+                if(shapeID !== TILE_SHAPE.NONE) {
+                    let form = 0;
 
-            if(topID !== 0) {
-                this.drawTile(tileManager, topID, context, renderX, renderY);
-                drawCount++;
+                    switch(s) {
+                        case 0: form = baseFormLayer[index]; break;
+                        case 1: form = decoFormLayer[index]; break;
+                        case 2: form = topFormLayer[index]; break;
+                    }
+
+                    this.drawTileShape(tileManager, shapeID, form, context, renderX, renderY);
+                    drawCount++;
+                }
             }
 
             if(buildingID !== -1) {
@@ -602,7 +638,18 @@ BattalionRenderer2D.prototype.drawTiles = function(gameContext, camera, display,
 
                 if(isDrawable) {
                     display.setAlpha(alpha);
-                    this.drawTileClipped(camera, tileManager, mine.config.tileAnimation, context, j, i);
+
+                    switch(mine.config.id) {
+                        case MINE_TYPE.LAND: {
+                            this.drawTileShape(tileManager, TILE_SHAPE.MINE, MINE_FORM.LAND, context, renderX, renderY);
+                            break;
+                        }
+                        case MINE_TYPE.SEA: {
+                            this.drawTileShape(tileManager, TILE_SHAPE.MINE, MINE_FORM.LAND, context, renderX, renderY);
+                            break;
+                        }
+                    }
+
                     display.setAlpha(1);
                     drawCount++;
                 }
@@ -656,44 +703,6 @@ BattalionRenderer2D.prototype.drawBuildings = function(gameContext, camera, disp
     return count;
 }
 
-BattalionRenderer2D.prototype.drawMines = function(gameContext, camera, display, worldMap) {
-    const { tileManager } = gameContext;
-    const { context } = display;
-    const { mines } = worldMap;
-    const length = mines.length;
-    let count = 0;
-
-    for(let i = 0; i < length; i++) {
-        const mine = mines[i];
-        const { tileX, tileY, flags, opacity, config } = mine;
-        const tileID = config.tileAnimation;
-        let alpha = 1;
-        let isDrawable = true;
-
-        if(this.usePerspectives) {
-            if(opacity < BattalionRenderer2D.STEALTH_THRESHOLD && mine.isVisibleTo(gameContext, this.teamID)) {
-                alpha = BattalionRenderer2D.STEALTH_THRESHOLD;
-            } else {
-                alpha = opacity;
-
-                if(alpha === 0) {
-                    isDrawable = false;
-                }
-            }
-        } else if(flags & Mine.FLAG.HIDDEN) {
-            alpha = BattalionRenderer2D.STEALTH_THRESHOLD;
-        }
-
-        if(isDrawable) {
-            display.setAlpha(alpha);
-            this.drawTileClipped(camera, tileManager, tileID, context, tileX, tileY);
-            count++;
-        }
-    }
-
-    return count;
-}
-
 BattalionRenderer2D.prototype.shadeScreen = function(camera, display, color, alpha) {
     const { width, height } = display;
     let drawWidth = width;
@@ -716,6 +725,11 @@ BattalionRenderer2D.prototype.debugMap = function(camera, display, worldMap) {
     this.drawTilesWithCallback(camera, (tileX, tileY, index, renderX, renderY) => {
         context.fillStyle = "#0000ff";
         context.fillText(`${tileX} | ${tileY}`, renderX + scaleX, renderY + tileHeight - scaleY);
+
+        if(worldMap.hasFlag(WorldMap.FLAG.FORCED_INVERSION, tileX, tileY)) {
+            context.fillStyle = "#aac515";
+            context.fillText(`INV`, renderX + scaleX, renderY - scaleY + 26);
+        }
     });
 
     this.drawMapOutlines(camera, context);

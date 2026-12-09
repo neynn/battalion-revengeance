@@ -1,7 +1,7 @@
 import { WorldMap } from "../../engine/map/worldMap.js";
 import { UNIT_MAX_MOVE_COST, UNIT_MIN_MOVE_COST } from "../constants.js";
 import { BattalionEntity } from "../entity/battalionEntity.js";
-import { ENTITY_CATEGORY, JAMMER_FLAG, MOVEMENT_TYPE, TERRAIN_TYPE, TILE_TYPE, TRAIT_CONFIG, TRAIT_TYPE } from "../enums.js";
+import { ENTITY_CATEGORY, JAMMER_FLAG, MOVEMENT_TYPE, TERRAIN_TYPE, TRAIT_CONFIG, TRAIT_TYPE } from "../enums.js";
 import { BattalionMap } from "../map/battalionMap.js";
 import { EntityType } from "../type/parsed/entityType.js";
 import { TileType } from "../type/parsed/tileType.js";
@@ -137,7 +137,7 @@ export const resolveTileCost = function(gameContext, worldMap, entity, tileType,
 
     //Trains are always blocked if an entity is on rail, no matter the type.
     //On the contrary, trains can move really fast.
-    if(movementType === MOVEMENT_TYPE.RAIL && tileType.id === TILE_TYPE.RAIL) {
+    if(movementType === MOVEMENT_TYPE.RAIL && tileType.hasTerrain(TERRAIN_TYPE.RAIL)) {
         //Always block on allied units and VISIBLE enemy units.
         //Invisible enemy units get ignored.
         if(entity.isAllyWith(gameContext, otherEntity) || !otherEntity.hasFlag(BattalionEntity.FLAG.IS_CLOAKED)) {
