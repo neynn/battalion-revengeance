@@ -228,15 +228,19 @@ MapEditorInterface.prototype.registerTileSets = function(gameContext) {
     const bridgeSet = new AssetBrowser("MAP_EDITOR_SET_NAME_TEST", BUTTON_COUNT, FALLBACK_SHAPE);
 
     for(let i = 1; i < TILE_TYPE._COUNT; i++) {
+        const { shapes, isLoaded } = typeRegistry.getTileType(i);
+        
+        //We skip unloaded tile types to make the ui more compact!
+        if(!isLoaded) {
+            continue;
+        }
+
         const item = new EditorTileShape();
 
         item.typeID = i;
 
         allSet.addItem(item);
-    }
 
-    for(let i = 1; i < TILE_TYPE._COUNT; i++) {
-        const { shapes } = typeRegistry.getTileType(i);
         let shapeIndex = 0;
 
         for(const { shapeID, allowRandom, allowUnfoldInEditor } of shapes) {

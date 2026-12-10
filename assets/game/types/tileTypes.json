@@ -66,7 +66,7 @@
         "baseShape": "GRASS_PLAINS",
         "decoShape": "SEA"
     },
-    "GRASS_BRIDGE": {
+    "GRASS_BRIDGE_H": {
         "name": "TILE_NAME_BRIDGE",
         "desc": "TILE_DESC_BRIDGE",
         "climate": "TEMPERATE",
@@ -81,7 +81,24 @@
         },
         "baseShape": "GRASS_PLAINS",
         "decoShape": "SEA",
-        "topShape": "BRIDGE"
+        "topShape": "BRIDGE_H"
+    },
+    "GRASS_BRIDGE_V": {
+        "name": "TILE_NAME_BRIDGE",
+        "desc": "TILE_DESC_BRIDGE",
+        "climate": "TEMPERATE",
+        "terrain": [],
+        "allowedMines": ["LAND"],
+        "passability": {
+            "FOOT": 1,
+            "WHEELED": 1,
+            "TRACKED": 1,
+            "FLIGHT": 1,
+            "AMPHIBIOUS": 1
+        },
+        "baseShape": "GRASS_PLAINS",
+        "decoShape": "SEA",
+        "topShape": "BRIDGE_V"
     },
     "GRASS_MOUNTAIN": {
         "name": "TILE_NAME_MOUNTAIN",
@@ -387,7 +404,7 @@
         "baseShape": "BOREAL_PLAINS",
         "decoShape": "SEA"
     },
-    "BOREAL_BRIDGE": {
+    "BOREAL_BRIDGE_H": {
         "name": "TILE_NAME_BRIDGE",
         "desc": "TILE_DESC_BRIDGE",
         "climate": "BOREAL",
@@ -402,7 +419,24 @@
         },
         "baseShape": "BOREAL_PLAINS",
         "decoShape": "SEA",
-        "topShape": "BRIDGE"
+        "topShape": "BRIDGE_H"
+    },
+    "BOREAL_BRIDGE_V": {
+        "name": "TILE_NAME_BRIDGE",
+        "desc": "TILE_DESC_BRIDGE",
+        "climate": "BOREAL",
+        "terrain": [],
+        "allowedMines": ["LAND"],
+        "passability": {
+            "FOOT": 1,
+            "WHEELED": 1,
+            "TRACKED": 1,
+            "FLIGHT": 1,
+            "AMPHIBIOUS": 1
+        },
+        "baseShape": "BOREAL_PLAINS",
+        "decoShape": "SEA",
+        "topShape": "BRIDGE_V"
     },
     "BOREAL_MOUNTAIN": {
         "name": "TILE_NAME_MOUNTAIN",
@@ -596,7 +630,7 @@
         "baseShape": "ARCTIC_PLAINS",
         "decoShape": "SEA"
     },
-    "ARCTIC_BRIDGE": {
+    "ARCTIC_BRIDGE_H": {
         "name": "TILE_NAME_BRIDGE",
         "desc": "TILE_DESC_BRIDGE",
         "climate": "ARCTIC",
@@ -611,7 +645,24 @@
         },
         "baseShape": "ARCTIC_PLAINS",
         "decoShape": "SEA",
-        "topShape": "BRIDGE"
+        "topShape": "BRIDGE_H"
+    },
+    "ARCTIC_BRIDGE_V": {
+        "name": "TILE_NAME_BRIDGE",
+        "desc": "TILE_DESC_BRIDGE",
+        "climate": "ARCTIC",
+        "terrain": [],
+        "allowedMines": ["LAND"],
+        "passability": {
+            "FOOT": 1,
+            "WHEELED": 1,
+            "TRACKED": 1,
+            "FLIGHT": 1,
+            "AMPHIBIOUS": 1
+        },
+        "baseShape": "ARCTIC_PLAINS",
+        "decoShape": "SEA",
+        "topShape": "BRIDGE_V"
     },
     "ARCTIC_MOUNTAIN": {
         "name": "TILE_NAME_MOUNTAIN",

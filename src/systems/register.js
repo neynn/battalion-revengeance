@@ -216,7 +216,8 @@ export const createTileShapes = function(gameContext) {
     registerShapesWithList(tileManager, TILE_SHAPE.ARCTIC_FOREST, "tile:arctic", ["forest_1", "forest_2", "forest_3", "forest_4"]);
     registerShapesWithList(tileManager, TILE_SHAPE.ARCTIC_MOUNTAIN, "tile:arctic", ["mountain_1", "mountain_2", "mountain_3", "mountain_4", "megamountain"]);
     registerShapesWithList(tileManager, TILE_SHAPE.ARCTIC_HILLS, "tile:arctic", ["hills_1", "hills_2", "hills_3", "hills_4"]);
-    registerShapesWithList(tileManager, TILE_SHAPE.BRIDGE, "tile:bridge", ["0", "1", "2", "3", "4", "5", "6", "7"]);
+    registerShapesWithList(tileManager, TILE_SHAPE.BRIDGE_H, "tile:bridge", ["7", "4", "6", "5"]); //FIX_TABLE applied prematurely!
+    registerShapesWithList(tileManager, TILE_SHAPE.BRIDGE_V, "tile:bridge", ["2", "0", "1", "3"]); //FIX_TABLE applied prematurely!
     registerShapesWithList(tileManager, TILE_SHAPE.HIGH_BRIDGE, "tile:bridge", ["8", "9"]);
     registerShapesWithList(tileManager, TILE_SHAPE.MINE, "tile:other", ["mine_0", "mine_1"]);
     registerShapesWithList(tileManager, TILE_SHAPE.OTHER, "tile:other", ["marker_weak", "marker", "marker_protected", "cash_box", "overlay_0", "overlay_1", "overlay_2", "overlay_3", "jammer"]);
@@ -224,7 +225,8 @@ export const createTileShapes = function(gameContext) {
     setupAutotilerForShape(TILE_SHAPE.ROAD, Autotiler.TYPE.MIN_4, TILE_TAG.ROAD, TILE_TAG.ROAD | TILE_TAG.BRIDGE);
     setupAutotilerForShape(TILE_SHAPE.RIVER, Autotiler.TYPE.MIN_8, TILE_TAG.RIVER, TILE_TAG.RIVER | TILE_TAG.SHORE | TILE_TAG.SEA_ELEMENT);
     setupAutotilerForShape(TILE_SHAPE.SEA, Autotiler.TYPE.MIN_8, TILE_TAG.SEA, TILE_TAG.SEA | TILE_TAG.SHORE | TILE_TAG.SEA_ELEMENT);
-    setupAutotilerForShape(TILE_SHAPE.BRIDGE, Autotiler.TYPE.NONE, TILE_TAG.BRIDGE, TILE_TAG.NONE);
+    setupAutotilerForShape(TILE_SHAPE.BRIDGE_H, Autotiler.TYPE.MIN_2_HORIZONTAL, TILE_TAG.BRIDGE | TILE_TAG.BRIDGE_H, TILE_TAG.BRIDGE_H);
+    setupAutotilerForShape(TILE_SHAPE.BRIDGE_V, Autotiler.TYPE.MIN_2_VERTICAL, TILE_TAG.BRIDGE | TILE_TAG.BRIDGE_V, TILE_TAG.BRIDGE_V);
     setupAutotilerForShape(TILE_SHAPE.SHORE, Autotiler.TYPE.MIN_4, TILE_TAG.SHORE, TILE_TAG.SEA | TILE_TAG.RIVER | TILE_TAG.SEA_ELEMENT | TILE_TAG.SHORE);
     setupAutotilerForShape(TILE_SHAPE.ISLAND, Autotiler.TYPE.NONE, TILE_TAG.SEA_ELEMENT, TILE_TAG.NONE);
     setupAutotilerForShape(TILE_SHAPE.SWIRL, Autotiler.TYPE.NONE, TILE_TAG.SEA_ELEMENT, TILE_TAG.NONE);
