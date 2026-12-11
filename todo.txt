@@ -101,10 +101,9 @@ Add MAMMOTH trait config!
 Add SPIDER_TANK move sounds!
 Add RAIL Terrain!
 
-remove layers!
-layer are 8 bit, tile_type, forms_base, forms_deco
 ore downgrade result!
-
 implement ore downgrade and explode again!
-allow specific selection of forms by tile type!
-Add BRIDGE_H and BRIDGE_V
+
+At tileExplodeResult: For rivers and sea specifically, count which is more next to the exploding tile!
+Maybe remove explode entirely?
+Event: Add localization, which adds a localization to a tile! This needs name, desc, x, y!

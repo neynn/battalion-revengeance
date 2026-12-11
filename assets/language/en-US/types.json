@@ -98,11 +98,11 @@
     "TILE_NAME_SHORE": "Shore",
     "TILE_DESC_SHORE": "Shores are the link between the land and sea. Order a Leviathan to pick ground troops up.",
 
-    "TILE_NAME_ISLAND": "Archipelago",
-    "TILE_DESC_ISLAND": "A cluster of small islands providing some defensive cover at the cost of mobility.",
+    "TILE_NAME_ARCHIPELAGO": "Archipelago",
+    "TILE_DESC_ARCHIPELAGO": "A cluster of small islands providing some defensive cover at the cost of mobility.",
 
-    "TILE_NAME_SWIRL": "Reef",
-    "TILE_DESC_SWIRL": "Reefs slow movement and improve defense against attacks.",
+    "TILE_NAME_REEF": "Reef",
+    "TILE_DESC_REEF": "Reefs slow movement and improve defense against attacks.",
 
     "TILE_NAME_ROCKS": "Rock Formation",
     "TILE_DESC_ROCKS": "Rocks provide heavy defensive cover but will damage units that rest on them.",

@@ -88,8 +88,8 @@ export const TILE_SHAPE = {
     ARCTIC_PLAINS: 5,
     RIVER: 6,
     SHORE: 7,
-    ISLAND: 8,
-    SWIRL: 9,
+    ARCHIPELAGO: 8,
+    REEF: 9,
     ROCKS: 10,
     PATH: 11,
     ORE: 12,
@@ -155,8 +155,8 @@ export const TILE_TYPE = {
     GRASS_HIGH_BRIDGE: 18,
 
     CANYON: 20,
-    ISLAND: 21,
-    SWIRL: 22,
+    ARCHIPELAGO: 21,
+    REEF: 22,
     ROCKS: 23,
     JUNGLE: 24,
     MANGROVE: 25,
@@ -472,7 +472,7 @@ export const MINE_CATEGORY = {
 };
 
 export const ENTITY_CATEGORY = {
-    LAND: 0,
+    GROUND: 0,
     SEA: 1,
     AIR: 2,
     _COUNT: 3

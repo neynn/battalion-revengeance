@@ -81,7 +81,8 @@
         },
         "baseShape": "GRASS_PLAINS",
         "decoShape": "SEA",
-        "topShape": "BRIDGE_H"
+        "topShape": "BRIDGE_H",
+        "explodeResult": "GRASS_SEA"
     },
     "GRASS_BRIDGE_V": {
         "name": "TILE_NAME_BRIDGE",
@@ -98,7 +99,8 @@
         },
         "baseShape": "GRASS_PLAINS",
         "decoShape": "SEA",
-        "topShape": "BRIDGE_V"
+        "topShape": "BRIDGE_V",
+        "explodeResult": "GRASS_SEA"
     },
     "GRASS_MOUNTAIN": {
         "name": "TILE_NAME_MOUNTAIN",
@@ -264,7 +266,8 @@
         "baseShape": "GRASS_PLAINS",
         "decoShape": "SEA",
         "topShape": "HIGH_BRIDGE",
-        "allowUnfoldTop": true
+        "allowUnfoldTop": true,
+        "explodeResult": "GRASS_SEA"
     },
     "CANYON": {
         "name": "TILE_NAME_CANYON",
@@ -280,28 +283,28 @@
         },
         "baseShape": "CANYON"
     },
-    "ISLAND": {
-        "name": "TILE_NAME_ISLAND",
-        "desc": "TILE_DESC_ISLAND",
+    "ARCHIPELAGO": {
+        "name": "TILE_NAME_ARCHIPELAGO",
+        "desc": "TILE_DESC_ARCHIPELAGO",
         "climate": "TEMPERATE",
         "terrain": ["__REDUCED_MOBILITY", "NAVAL_CAMOUFLAGE"],
         "passability": {
             "FLIGHT": 1,
             "RUDDER": 1
         },
-        "baseShape": "ISLAND",
+        "baseShape": "ARCHIPELAGO",
         "allowRandomBase": true
     },
-    "SWIRL": {
-        "name": "TILE_NAME_SWIRL",
-        "desc": "TILE_DESC_SWIRL",
+    "REEF": {
+        "name": "TILE_NAME_REEF",
+        "desc": "TILE_DESC_REEF",
         "climate": "TEMPERATE",
         "terrain": ["TRICKY_WATERS", "COVER"],
         "passability": {
             "FLIGHT": 1,
             "RUDDER": 1
         },
-        "baseShape": "SWIRL",
+        "baseShape": "REEF",
         "allowRandomBase": true
     },
     "ROCKS": {
@@ -320,7 +323,7 @@
         "name": "TILE_NAME_GRASS",
         "desc": "TILE_DESC_GRASS",
         "climate": "TEMPERATE",
-        "terrain": ["UNEVEN", "COVER"],
+        "terrain": ["UNEVEN", "COVER", "SHIELDED"],
         "allowedMines": ["LAND"],
         "passability": {
             "FOOT": 1,
@@ -419,7 +422,8 @@
         },
         "baseShape": "BOREAL_PLAINS",
         "decoShape": "SEA",
-        "topShape": "BRIDGE_H"
+        "topShape": "BRIDGE_H",
+        "explodeResult": "BOREAL_SEA"
     },
     "BOREAL_BRIDGE_V": {
         "name": "TILE_NAME_BRIDGE",
@@ -436,7 +440,8 @@
         },
         "baseShape": "BOREAL_PLAINS",
         "decoShape": "SEA",
-        "topShape": "BRIDGE_V"
+        "topShape": "BRIDGE_V",
+        "explodeResult": "BOREAL_SEA"
     },
     "BOREAL_MOUNTAIN": {
         "name": "TILE_NAME_MOUNTAIN",
@@ -645,7 +650,8 @@
         },
         "baseShape": "ARCTIC_PLAINS",
         "decoShape": "SEA",
-        "topShape": "BRIDGE_H"
+        "topShape": "BRIDGE_H",
+        "explodeResult": "ARCTIC_SEA"
     },
     "ARCTIC_BRIDGE_V": {
         "name": "TILE_NAME_BRIDGE",
@@ -662,7 +668,8 @@
         },
         "baseShape": "ARCTIC_PLAINS",
         "decoShape": "SEA",
-        "topShape": "BRIDGE_V"
+        "topShape": "BRIDGE_V",
+        "explodeResult": "ARCTIC_SEA"
     },
     "ARCTIC_MOUNTAIN": {
         "name": "TILE_NAME_MOUNTAIN",

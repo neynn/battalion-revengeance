@@ -8,6 +8,10 @@ export const TileShape = function(id) {
     this.reactiveAutoTags = 0;
 }
 
+TileShape.prototype.autoReactsTo = function(shape) {
+    return (this.reactiveAutoTags & shape.autoTags) !== 0;
+}
+
 TileShape.prototype.setForm = function(index, value) {
     if(index < 0 || index >= this.forms.length) {
         return;

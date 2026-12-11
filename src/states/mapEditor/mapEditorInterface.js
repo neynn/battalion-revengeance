@@ -9,7 +9,6 @@ import { AssetBrowser } from "../../../engine/map/editor/assetBrowser.js";
 import { MapEditor } from "../../../engine/map/editor/mapEditor.js";
 import { fillTileLine } from "../../../engine/math/math.js";
 import { Vec2 } from "../../../engine/math/vec2.js";
-import { Autotiler } from "../../../engine/tile/autotiler.js";
 import { TileManager } from "../../../engine/tile/tileManager.js";
 import { Container } from "../../../engine/ui/elements/container.js";
 import { parseLayout } from "../../../engine/ui/parser.js";

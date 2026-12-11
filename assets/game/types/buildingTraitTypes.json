@@ -32,7 +32,7 @@
         "desc": "BUILDING_TRAIT_DESC_GROUND_PROFICIENCY",
         "icon": "BUILDING_GROUND_PROFICIENCY",
         "costReduction": {
-            "LAND": 5
+            "GROUND": 5
         }
     },
     "SEA_PROFICIENCY": {

@@ -54,12 +54,16 @@ TileType.prototype.load = function(config, DEBUG_NAME) {
         allowUnfoldTop = false,
         baseShape = "NONE",
         decoShape = "NONE",
-        topShape = "NONE"
+        topShape = "NONE",
+        oreDowngradeResult = "NONE",
+        explodeResult = "NONE"
     } = config;
 
     this.name = name;
     this.desc = desc;
     this.climate = CLIMATE_TYPE[climate] ?? CLIMATE_TYPE.NONE;
+    this.oreDowngradeResult = TILE_TYPE[oreDowngradeResult] ?? TILE_TYPE.NONE;
+    this.explodeResult = TILE_TYPE[explodeResult] ?? TILE_TYPE.NONE;
 
     this.shapes[0].allowRandom = allowRandomBase;
     this.shapes[0].shapeID = TILE_SHAPE[baseShape] ?? TILE_SHAPE.NONE;

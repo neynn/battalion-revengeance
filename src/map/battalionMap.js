@@ -1,6 +1,7 @@
 import { MAX_TILE_SHAPES } from "../../engine/engine_constants.js";
 import { LAYER_DATA_TYPE } from "../../engine/layer/layerData.js";
 import { WorldMap } from "../../engine/map/worldMap.js";
+import { autotile_by_value, Autotiler } from "../../engine/tile/autotiler.js";
 import { getFormLayer, JAMMER_TILES_WITH_NEIGHBORS } from "../constants.js";
 import { Building } from "../entity/building.js";
 import { Mine } from "../entity/mine.js";
@@ -34,6 +35,68 @@ export const BattalionMap = function(id, width, height) {
 BattalionMap.prototype = Object.create(WorldMap.prototype);
 BattalionMap.prototype.constructor = BattalionMap;
 
+BattalionMap.prototype.doAutotiling = function(gameContext, tileX, tileY, range) {
+    const { typeRegistry, tileManager } = gameContext;
+    const startX = tileX - range;
+    const startY = tileY - range;
+    const endX = tileX + range;
+    const endY = tileY + range;
+
+    for(let autoY = startY; autoY <= endY; autoY++) {
+        for(let autoX = startX; autoX <= endX; autoX++) {
+            if(this.hasFlag(WorldMap.FLAG.TILE_PLACED_BY_HAND, autoX, autoY)) {
+                continue;
+            }
+
+            const typeID = this.getTile(LAYER_TYPE.TILE_TYPE, autoX, autoY);
+
+            if(typeID === WorldMap.OUT_OF_BOUNDS) {
+                continue;
+            }
+    
+            const { shapes } = typeRegistry.getTileType(typeID);
+
+            for(let s = 0; s < MAX_TILE_SHAPES; s++) {
+                const { shapeID } = shapes[s];
+                const shapeType = tileManager.getTileShape(shapeID);
+
+                if(shapeType.autoType === Autotiler.TYPE.NONE || this.isTileOutOfBounds(autoX, autoY)) {
+                    continue;
+                }
+
+                const layerID = getFormLayer(s);
+                const formID = autotile_by_value(shapeType.autoType, autoX, autoY, (x, y) => {
+                    const nextID = this.getTile(LAYER_TYPE.TILE_TYPE, x, y);
+
+                    if(nextID === WorldMap.OUT_OF_BOUNDS) {
+                        if(this.hasFlag(WorldMap.FLAG.FORCED_INVERSION, autoX, autoY)) {
+                            return Autotiler.RESPONSE.INVALID;
+                        } else {
+                            return Autotiler.RESPONSE.VALID;
+                        }
+                    }
+
+                    const nextType = typeRegistry.getTileType(nextID);
+
+                    for(let ns = 0; ns < MAX_TILE_SHAPES; ns++) {
+                        const nextShapeID = nextType.shapes[ns].shapeID;
+                        const nextShape = tileManager.getTileShape(nextShapeID);
+
+                        //Does the next shape posess the needed autoTags that the checker reacts to?
+                        if(shapeType.autoReactsTo(nextShape)) {
+                            return Autotiler.RESPONSE.VALID;  
+                        }
+                    }
+
+                    return Autotiler.RESPONSE.INVALID;
+                });
+
+                this.setTile(formID, layerID, autoX, autoY);
+            }
+        }
+    }    
+}
+
 BattalionMap.prototype.explodeTile = function(gameContext, tileX, tileY) {
     const { typeRegistry } = gameContext;
 
@@ -49,6 +112,7 @@ BattalionMap.prototype.explodeTile = function(gameContext, tileX, tileY) {
         this.clearTile(LAYER_TYPE.BASE_FORM, tileX, tileY);
         this.clearTile(LAYER_TYPE.DECO_FORM, tileX, tileY);
         this.clearTile(LAYER_TYPE.TOP_FORM, tileX, tileY);
+        this.doAutotiling(gameContext, tileX, tileY, 1);
     }
 }
 
