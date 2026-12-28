@@ -7,21 +7,17 @@ import { Player } from "../actors/player.js";
 import { ServerActor } from "../actors/serverActor.js";
 import { Spectator } from "../actors/spectator.js";
 
-import { PlayUI } from "../ui/contexts/playUI.js";
-
-import { createPlayCamera } from "../systems/camera.js";
-
 import { DialogueComponent } from "../event/components/dialogue.js";
 import { ExplodeTileComponent } from "../event/components/explodeTile.js";
 import { SpawnComponent } from "../event/components/spawn.js";
 import { PlaySoundComponent } from "../event/components/playSound.js";
 import { PlaySpriteComponent } from "../event/components/playSprite.js";
+import { PauseComponent } from "../event/components/pause.js";
 
 import { TeamManager } from "../team/teamManager.js";
 import { ScenarioModel } from "./scenarioModel.js";
 import { BrevEventTrigger } from "../event/brevEventTrigger.js";
 import { WorldEvent } from "../../engine/world/event/worldEvent.js";
-import { PauseComponent } from "../event/components/pause.js";
 
 /**
  * Overrides the specific color for teamID
@@ -184,30 +180,24 @@ ScenarioLoader.prototype.createActor = function(gameContext, teamID) {
     actor.setTeam(teamID);
 }
 
-ScenarioLoader.prototype.createPlayer = function(gameContext, teamID) {
+ScenarioLoader.prototype.createPlayer = function(gameContext, teamID, renderer) {
     const { world } = gameContext;
     const { actorManager } = world;
-    const context = createPlayCamera(gameContext);
     const actorID = actorManager.getNextID();
-    const playUI = new PlayUI(context);
-    const actor = new Player(actorID, context.renderer);
+    const actor = new Player(actorID, renderer);
 
-    playUI.load(gameContext);
     actorManager.addActor(actor);
     actor.setTeam(teamID);
     actor.load(gameContext);
     actor.states.setNextState(gameContext, Player.STATE.IDLE);
 }
 
-ScenarioLoader.prototype.createSpectator = function(gameContext) {
+ScenarioLoader.prototype.createSpectator = function(gameContext, renderer) {
     const { world } = gameContext;
     const { actorManager } = world;
-    const context = createPlayCamera(gameContext);
     const actorID = actorManager.getNextID();
-    const playUI = new PlayUI(context);
-    const actor = new Spectator(actorID, context.renderer);
+    const actor = new Spectator(actorID, renderer);
 
-    playUI.load(gameContext);
     actorManager.addActor(actor);
     actor.load(gameContext);
 }

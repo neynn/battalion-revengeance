@@ -1,9 +1,40 @@
+import { Cursor } from "../../../engine/client/cursor/cursor.js";
+import { MOUSE_BUTTON } from "../../../engine/client/input_constants.js";
+import { TILE_HEIGHT, TILE_WIDTH } from "../../../engine/engine_constants.js";
+import { Scroller } from "../../../engine/util/scroller.js";
 import { unpackEntitySnapshot } from "../../action/packer_constants.js";
+import { BattalionRenderer2D } from "../../camera/battalionRenderer2D.js";
 import { LOADER_RULE } from "../../enums.js";
 import { createEntitySnapshot } from "../../snapshot/entitySnapshot.js";
 import { createClientEntityObject } from "../../systems/spawn.js";
 import { TeamManager } from "../../team/teamManager.js";
+import { PlayUI } from "../../ui/contexts/playUI.js";
 import { ScenarioLoader } from "../scenarioLoader.js";
+
+const addZoom = function(gameContext, cContext) {
+    const { client } = gameContext;
+    const { cursor } = client;
+    const scaleFactors = new Scroller(1);
+
+    scaleFactors.setValues([1, 1.5, 2, 2.5, 3, 3.5, 4, 4.5, 5, 10]);
+    cursor.events.on(Cursor.EVENT.SCROLL, ({ direction }) => {
+        let scale = 1;
+
+        switch(direction) {
+            case Cursor.SCROLL.UP: {
+                scale = scaleFactors.scroll(1);
+                break;
+            }
+            case Cursor.SCROLL.DOWN: {
+                scale = scaleFactors.scroll(-1);
+                break;
+            }
+        }
+
+        //TODO: Maybe memory leak, because context is kept on heap.
+        cContext.setScale(scale);
+    });
+}
 
 export const ClientScenarioLoader = function(worldMap, scenario) {
     ScenarioLoader.call(this, worldMap, scenario);
@@ -28,12 +59,31 @@ ClientScenarioLoader.prototype.createBuildingSprites = function(gameContext) {
 }
 
 ClientScenarioLoader.prototype.createActors = function(gameContext) {
-    const { teamManager } = gameContext;
+    const { teamManager, contextManager } = gameContext;
+    const context = contextManager.createContext();
+    const battalionRenderer = new BattalionRenderer2D();
+    const playUI = new PlayUI(context);
+
+    battalionRenderer.usePerspectives = true;
+    context.renderer = battalionRenderer;
+    context.camera.bindViewport();
+    context.camera.setTileSize(TILE_WIDTH, TILE_HEIGHT);
+
+    context.setDragButton(MOUSE_BUTTON.LEFT);
+    context.enableBuffer();
+    //context.enableAutoCenter(); -> Done in PlayUI!
+    context.fixBuffer(560, 560);
+    context.setScale(1);
+    context.forceReload();
+
+    addZoom(gameContext, context);
+
+    playUI.load(gameContext);
 
     if(this.rules & LOADER_RULE.ALLOW_SPECTATOR) {
         //If no client team is found, assume they're a spectator.
         if(this.clientTeam === TeamManager.INVALID_ID) {
-            this.createSpectator(gameContext);
+            this.createSpectator(gameContext, battalionRenderer);
         }
     }
 
@@ -43,7 +93,7 @@ ClientScenarioLoader.prototype.createActors = function(gameContext) {
         if(id === this.clientTeam) {
             //Each client SHOULD have a team.
             //If not, the client camera renders with no perspective.
-            this.createPlayer(gameContext, id);
+            this.createPlayer(gameContext, id, battalionRenderer);
         } else {
             this.createActor(gameContext, id);
         }
