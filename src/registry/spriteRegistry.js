@@ -301,7 +301,48 @@ SpriteRegistry.prototype.createBuildingSprite = function(gameContext, building) 
     this.updateBuildingSprite(gameContext, building, spriteIndex);
 }
 
-SpriteRegistry.prototype.bufferBuildingSprites = function(gameContext, colors) {
+SpriteRegistry.prototype.bufferBuildingSpritesForScenarioStart = function(gameContext, buildingSnapshots) {
+    const { teamManager, typeRegistry, spriteManager, textureLoader } = gameContext;
+    const usedColors = teamManager.getUsedColors();
+    const buildingTypes = [];
+    const bufferedTextures = [];
+
+    //We try to find all unique building types!
+    for(const { type } of buildingSnapshots) {
+        if(!buildingTypes.includes(type)) {
+            buildingTypes.push(type);
+        }
+    }
+
+    for(const typeID of buildingTypes) {
+        const definitionID = this.getBuildingSpriteDefinitionID(typeID);
+        const textureID = spriteManager.getTextureID(definitionID);
+
+        //We only want to recolor valid textures and do so only once.
+        if(textureID === TextureRegistry.INVALID_ID || bufferedTextures.includes(textureID)) {
+            continue;
+        }
+
+        //Applies the unclaimed building color.
+        textureLoader.addRecolorTask(textureID, COLOR_TYPE.BUILDING, BUILDING_NEUTRAL_COLORS);
+
+        for(const colorID of usedColors) {
+            //Red is the agreed upon default color, so the recoloration is skipped!
+            if(colorID === COLOR_TYPE.RED) {
+                continue;
+            }
+
+            //Grabs the colorMap and creates a recolor task for the texture.
+            const { colorMap } = typeRegistry.getColorType(colorID);
+
+            textureLoader.addRecolorTask(textureID, colorID, colorMap);
+        }
+
+        bufferedTextures.push(textureID);
+    }
+}
+
+SpriteRegistry.prototype.bufferBuildingSpritesForEditor = function(gameContext, colors) {
     const { spriteManager, typeRegistry, textureLoader } = gameContext;
     const bufferedTextures = new Set();
 
@@ -326,7 +367,7 @@ SpriteRegistry.prototype.bufferBuildingSprites = function(gameContext, colors) {
 }
 
 SpriteRegistry.prototype.updateBuildingSprite = function(gameContext, building, spriteIndex) {
-    const { spriteManager, typeRegistry, teamManager, textureLoader } = gameContext;
+    const { spriteManager, teamManager } = gameContext;
     const { teamID, config } = building;
     const definitionID = this.getBuildingSpriteDefinitionID(config.id); 
 
@@ -334,19 +375,10 @@ SpriteRegistry.prototype.updateBuildingSprite = function(gameContext, building, 
         return;
     }
 
-    const textureID = spriteManager.getTextureID(definitionID);
-
     if(teamID === TeamManager.INVALID_ID) {
-        textureLoader.addRecolorTask(textureID, COLOR_TYPE.BUILDING, BUILDING_NEUTRAL_COLORS);
         spriteManager.updateSprite(spriteIndex, definitionID, COLOR_TYPE.BUILDING);
     } else {
         const { color } = teamManager.getTeam(teamID);
-
-        if(color !== COLOR_TYPE.RED) {
-            const { colorMap } = typeRegistry.getColorType(color);
-
-            textureLoader.addRecolorTask(textureID, color, colorMap);
-        }
 
         spriteManager.updateSprite(spriteIndex, definitionID, color);
     }

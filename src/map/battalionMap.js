@@ -121,13 +121,6 @@ BattalionMap.prototype.shuffleTiles = function(gameContext) {
     }
 }
 
-BattalionMap.prototype.postTileExplodeVisualUpdate = function(gameContext, tileX, tileY) {
-    this.clearTile(LAYER_TYPE.BASE_FORM, tileX, tileY);
-    this.clearTile(LAYER_TYPE.DECO_FORM, tileX, tileY);
-    this.clearTile(LAYER_TYPE.TOP_FORM, tileX, tileY);
-    this.doAutotiling(gameContext, tileX, tileY, 1);
-}
-
 BattalionMap.prototype.getClimateType = function(gameContext, tileX, tileY) {
     const { typeRegistry } = gameContext;
 

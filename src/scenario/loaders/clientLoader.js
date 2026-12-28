@@ -59,7 +59,7 @@ ClientScenarioLoader.prototype.createBuildingSprites = function(gameContext) {
 }
 
 ClientScenarioLoader.prototype.createActors = function(gameContext) {
-    const { teamManager, contextManager } = gameContext;
+    const { teamManager, contextManager, spriteRegistry } = gameContext;
     const context = contextManager.createContext();
     const battalionRenderer = new BattalionRenderer2D();
     const playUI = new PlayUI(context);
@@ -98,6 +98,8 @@ ClientScenarioLoader.prototype.createActors = function(gameContext) {
             this.createActor(gameContext, id);
         }
     });
+    
+    spriteRegistry.bufferBuildingSpritesForScenarioStart(gameContext, this.scenario.buildings);
 }
 
 ClientScenarioLoader.prototype.loadScenarioText = function(gameContext) {

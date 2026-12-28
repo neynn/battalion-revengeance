@@ -110,7 +110,7 @@ EditorController.prototype.loadArenaAssets = function(gameContext) {
         }
     }
 
-    spriteRegistry.bufferBuildingSprites(gameContext, colors);
+    spriteRegistry.bufferBuildingSpritesForEditor(gameContext, colors);
 }
 
 EditorController.prototype.scrollTool = function(gameContext, direction, gui) {

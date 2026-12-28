@@ -288,7 +288,7 @@ const AttackTable = {
     0x02 -> entityID
     0x04 -> targetID
     0x06 -> path length
-    0x08 -> path [deltaX, deltaY, tileX, tileY]
+    0x08 -> path [deltaX, deltaY]
 */
 const MOVE_HEADER_SIZE = 8;
 

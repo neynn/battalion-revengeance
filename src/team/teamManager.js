@@ -48,6 +48,23 @@ TeamManager.prototype.exit = function() {
     this.currentIndex = 0;
 }
 
+TeamManager.prototype.getUsedColors = function() {
+    const colors = [];
+
+    for(let i = 0; i < MAX_TEAMS; i++) {
+        const team = this.teams[i];
+
+        if(team.isReserved) {
+            if(!colors.includes(team.color)) {
+                colors.push(team.color);
+            }
+        }
+    }
+
+    return colors;
+}
+
+
 TeamManager.prototype.setAlliance = function(teamA, teamB) {
     if(teamA < 0 || teamA >= MAX_TEAMS || teamB < 0 || teamB >= MAX_TEAMS) {
         return false;

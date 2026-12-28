@@ -48,37 +48,47 @@ export const setViewValue = function(dataView, byteOffset, value, dataType) {
     switch(dataType) {
         case DATA_TYPE.UINT8: {
             dataView.setUint8(byteOffset, value);
+            byteOffset += TYPE_SIZE_BYTES[dataType];
             break;
         }
         case DATA_TYPE.UINT16: {
             dataView.setUint16(byteOffset, value, true);
+            byteOffset += TYPE_SIZE_BYTES[dataType];
             break;
         }
         case DATA_TYPE.UINT32: {
             dataView.setUint32(byteOffset, value, true);
+            byteOffset += TYPE_SIZE_BYTES[dataType];
             break;
         }
         case DATA_TYPE.INT8: {
             dataView.setInt8(byteOffset, value);
+            byteOffset += TYPE_SIZE_BYTES[dataType];
             break;
         }
         case DATA_TYPE.INT16: {
             dataView.setInt16(byteOffset, value, true);
+            byteOffset += TYPE_SIZE_BYTES[dataType];
             break;
         }
         case DATA_TYPE.INT32: {
             dataView.setInt32(byteOffset, value, true);
+            byteOffset += TYPE_SIZE_BYTES[dataType];
             break;
         }
         case DATA_TYPE.FLOAT16: {
             dataView.setFloat16(byteOffset, value, true);
+            byteOffset += TYPE_SIZE_BYTES[dataType];
             break;
         }
         case DATA_TYPE.FLOAT32: {
             dataView.setFloat32(byteOffset, value, true);
+            byteOffset += TYPE_SIZE_BYTES[dataType];
             break;
         }
     }
+
+    return byteOffset;
 }
 
 /**

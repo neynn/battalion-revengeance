@@ -89,10 +89,6 @@ ExplodeTileAction.prototype.onStart = function(gameContext, data) {
     const { world, spriteRegistry } = gameContext;
     const { entityManager } = world;
     const { entityID, tileX, tileY } = data;
-    const worldMap = world.getWorldMap();
-
-    worldMap.removeLocalization(tileX, tileY);
-    worldMap.postTileExplodeVisualUpdate(gameContext, tileX, tileY);
 
     playExplosion(gameContext, tileX, tileY);
 
@@ -101,4 +97,16 @@ ExplodeTileAction.prototype.onStart = function(gameContext, data) {
 
         spriteRegistry.destroyEntitySprite(gameContext, entity);
     }
+}
+
+ExplodeTileAction.prototype.onEnd = function(gameContext, data) {
+    const { world } = gameContext;
+    const { tileX, tileY } = data;
+    const worldMap = world.getWorldMap();
+
+    worldMap.removeLocalization(tileX, tileY);
+    worldMap.clearTile(LAYER_TYPE.BASE_FORM, tileX, tileY);
+    worldMap.clearTile(LAYER_TYPE.DECO_FORM, tileX, tileY);
+    worldMap.clearTile(LAYER_TYPE.TOP_FORM, tileX, tileY);
+    worldMap.doAutotiling(gameContext, tileX, tileY, 1);
 }

@@ -32,7 +32,7 @@ const ENTITY_SNAPSHOT_LAYOUT = [
 assertMemoryLayoutSize("EntitySnapshot", ENTITY_SNAPSHOT_LAYOUT, ENTITY_SNAPSHOT_SIZE);
 
 /**
- * [S16]
+ * 0x00 [S16]
  */
 export const ENTITY_ID_SIZE = 2;
 
@@ -70,7 +70,6 @@ export const GAME_UPDATE_HEADER_SIZE = 7;
 
 const BIT_8 = 1;
 const BIT_16 = 2;
-
 
 /**
  * 
