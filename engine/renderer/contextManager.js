@@ -1,3 +1,4 @@
+import { MouseButton } from "../client/cursor/mouseButton.js";
 import { CameraContext } from "./cameraContext.js";
 
 export const ContextManager = function(windowWidth, windowHeight) {
@@ -98,20 +99,26 @@ ContextManager.prototype.getCollidedContext = function(mouseX, mouseY, mouseRang
     return null;
 }
 
-ContextManager.prototype.onDragUpdate = function(buttonID, deltaX, deltaY) {
-    for(let i = this.contexts.length - 1; i >= 0; i--) {
-        this.contexts[i].updateDrag(buttonID, deltaX, deltaY);
-    }
-}
+ContextManager.prototype.updateDragStates = function(cursor) {
+    const { positionX, positionY, radius } = cursor;
 
-ContextManager.prototype.onDragStart = function(buttonID, buttonX, buttonY, buttonR) {
     for(let i = this.contexts.length - 1; i >= 0; i--) {
-        this.contexts[i].startDrag(buttonID, buttonX, buttonY, buttonR);
-    }
-}
+        const context = this.contexts[i];
+        const targetButton = context.dragButton;
+        const buttonFlags = cursor.getFlags(targetButton);
 
-ContextManager.prototype.onDragEnd = function(buttonID) {
-    for(let i = this.contexts.length - 1; i >= 0; i--) {
-        this.contexts[i].endDrag(buttonID);
+        if((buttonFlags & MouseButton.FLAG.DOWN) && context.isColliding(positionX, positionY, radius)) {
+            context.flags |= CameraContext.FLAG.DRAG;
+        }
+
+        if((buttonFlags & MouseButton.FLAG.UP)) {
+            context.flags &= ~CameraContext.FLAG.DRAG;
+        }
+
+        if((buttonFlags & MouseButton.FLAG.DRAG) && (context.flags & CameraContext.FLAG.DRAG)) {
+            const { deltaX, deltaY } = cursor.getDragEvent(targetButton);
+
+            context.camera.dragViewport(deltaX, deltaY);
+        }
     }
 }

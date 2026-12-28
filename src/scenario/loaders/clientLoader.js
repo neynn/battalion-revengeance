@@ -1,5 +1,5 @@
 import { Cursor } from "../../../engine/client/cursor/cursor.js";
-import { MOUSE_BUTTON } from "../../../engine/client/input_constants.js";
+import { MOUSE_BUTTON, SCROLL_DIRECTION } from "../../../engine/client/input_constants.js";
 import { TILE_HEIGHT, TILE_WIDTH } from "../../../engine/engine_constants.js";
 import { Scroller } from "../../../engine/util/scroller.js";
 import { unpackEntitySnapshot } from "../../action/packer_constants.js";
@@ -21,11 +21,11 @@ const addZoom = function(gameContext, cContext) {
         let scale = 1;
 
         switch(direction) {
-            case Cursor.SCROLL.UP: {
+            case SCROLL_DIRECTION.UP: {
                 scale = scaleFactors.scroll(1);
                 break;
             }
-            case Cursor.SCROLL.DOWN: {
+            case SCROLL_DIRECTION.DOWN: {
                 scale = scaleFactors.scroll(-1);
                 break;
             }

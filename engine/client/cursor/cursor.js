@@ -1,12 +1,19 @@
 import { EventEmitter } from "../../events/eventEmitter.js";
 import { isRectangleRectangleIntersect } from "../../math/math.js";
-import { MOUSE_BUTTON } from "../input_constants.js";
+import { MOUSE_BUTTON, SCROLL_DIRECTION } from "../input_constants.js";
 import { MouseClickEvent } from "./events/click.js";
 import { MouseDownEvent } from "./events/down.js";
 import { MouseDragEvent } from "./events/drag.js";
 import { MouseScrollEvent } from "./events/scroll.js";
 import { MouseUpEvent } from "./events/up.js";
 import { MouseButton } from "./mouseButton.js";
+
+const addEventHandler = function(type, onEvent) {
+    document.addEventListener(type, (event) => {
+        event.preventDefault();
+        onEvent(event);
+    }, { passive: false });
+}
 
 export const Cursor = function() {
     this.positionX = 0;
@@ -19,11 +26,11 @@ export const Cursor = function() {
         this.buttons[i] = new MouseButton();
     }
 
-    this.addEventHandler("mousedown", event => this.eventMouseDown(event));
-    this.addEventHandler("mouseup", event => this.eventMouseUp(event));
-    this.addEventHandler("mousemove", event => this.eventMouseMove(event)); 
-    this.addEventHandler("wheel", event => this.eventMouseScroll(event));
-    this.addEventHandler("contextmenu", event => event);
+    addEventHandler("mousedown", event => this.eventMouseDown(event));
+    addEventHandler("mouseup", event => this.eventMouseUp(event));
+    addEventHandler("mousemove", event => this.eventMouseMove(event)); 
+    addEventHandler("wheel", event => this.eventMouseScroll(event));
+    addEventHandler("contextmenu", event => event);
 
     this.events = new EventEmitter();
     this.events.register(Cursor.EVENT.BUTTON_UP);
@@ -47,13 +54,8 @@ Cursor.EVENT = {
     SCROLL: "SCROLL"
 };
 
-Cursor.SCROLL = {
-    UP: 0,
-    DOWN: 1
-};
-
 Cursor.prototype.update = function(router) {
-    for(let i = 0; i < this.buttons.length; i++) {
+    for(let i = 0; i < MOUSE_BUTTON._COUNT; i++) {
         const button = this.buttons[i];
         const clicks = button.update();
 
@@ -72,6 +74,18 @@ Cursor.prototype.update = function(router) {
             this.events.emit(Cursor.EVENT.BUTTON_CLICK, this.clickEvent);
         }
     }
+}
+
+Cursor.prototype.getDragEvent = function(buttonID) {
+    if(buttonID < 0 || buttonID >= MOUSE_BUTTON._COUNT) {
+        this.dragEvent.update(MOUSE_BUTTON._INVALID, 0, 0);
+    } else {
+        const { frameDeltaX, frameDeltaY } = this.buttons[buttonID];
+
+        this.dragEvent.update(buttonID, frameDeltaX, frameDeltaY);
+    }
+
+    return this.dragEvent;
 }
 
 Cursor.prototype.collidesRect = function(screenX, screenY, width, height) {
@@ -121,19 +135,12 @@ Cursor.prototype.getFlags = function(button) {
     return this.buttons[button].flags;
 }
 
-Cursor.prototype.addEventHandler = function(type, onEvent) {
-    document.addEventListener(type, (event) => {
-        event.preventDefault();
-        onEvent(event);
-    }, { passive: false });
-}
-
 Cursor.prototype.eventMouseMove = function(event) {
     const { pageX, pageY, movementX, movementY } = event;
     const deltaX = this.isPointerLocked ? - movementX : this.positionX - pageX;
     const deltaY = this.isPointerLocked ? - movementY : this.positionY - pageY;
 
-    for(let i = 0; i < this.buttons.length; i++) {
+    for(let i = 0; i < MOUSE_BUTTON._COUNT; i++) {
         const button = this.buttons[i];
 
         button.onMouseMove(deltaX, deltaY);
@@ -151,7 +158,7 @@ Cursor.prototype.eventMouseMove = function(event) {
 Cursor.prototype.eventMouseDown = function(event) {
     const buttonID = event.button;
 
-    if(buttonID < 0 || buttonID >= this.buttons.length) {
+    if(buttonID < 0 || buttonID >= MOUSE_BUTTON._COUNT) {
         return;
     }
 
@@ -161,7 +168,7 @@ Cursor.prototype.eventMouseDown = function(event) {
 Cursor.prototype.eventMouseUp = function(event) {
     const buttonID = event.button;
 
-    if(buttonID < 0 || buttonID >= this.buttons.length) {
+    if(buttonID < 0 || buttonID >= MOUSE_BUTTON._COUNT) {
         return;
     }
 
@@ -170,7 +177,7 @@ Cursor.prototype.eventMouseUp = function(event) {
 
 Cursor.prototype.eventMouseScroll = function(event) {
     const { deltaY } = event;
-    const direction = deltaY < 0 ? Cursor.SCROLL.UP : Cursor.SCROLL.DOWN;
+    const direction = deltaY < 0 ? SCROLL_DIRECTION.UP : SCROLL_DIRECTION.DOWN;
 
     this.scrollEvent.update(direction, deltaY);
     this.events.emit(Cursor.EVENT.SCROLL, this.scrollEvent);

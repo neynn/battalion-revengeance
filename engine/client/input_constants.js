@@ -67,6 +67,11 @@ export const MOUSE_BUTTON = {
     _COUNT: 5
 };
 
+export const SCROLL_DIRECTION = {
+    UP: 0,
+    DOWN: 1
+};
+
 export const getKeyByCode = function(code) {
     switch(code) {
         case "a":

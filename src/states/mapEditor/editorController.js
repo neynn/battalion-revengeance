@@ -1,7 +1,6 @@
 import { PrettyJSON } from "../../../engine/resources/prettyJSON.js";
 import { MapSystem } from "../../systems/map.js";
 import { clampValue } from "../../../engine/math/math.js";
-import { Cursor } from "../../../engine/client/cursor/cursor.js";
 import { BUILDING_TYPE, CLIMATE_TYPE, COLOR_TYPE, FACTION_TYPE, LAYER_TYPE, TILE_TYPE } from "../../enums.js";
 import { BuildingProxy } from "../../editor/proxies/buildingProxy.js";
 import { TextureRegistry } from "../../../engine/resources/texture/textureRegistry.js";
@@ -10,6 +9,7 @@ import { MapEditor } from "../../../engine/map/editor/mapEditor.js";
 import { EDITOR_DEFAULT_TILE_COLUMNS, EDITOR_DEFAULT_TILE_ROWS, EDITOR_MAX_TILE_COLUMNS, EDITOR_MAX_TILE_ROWS } from "../../editor/editor_constants.js";
 import { TileManager } from "../../../engine/tile/tileManager.js";
 import { BattalionMap } from "../../map/battalionMap.js";
+import { SCROLL_DIRECTION } from "../../../engine/client/input_constants.js";
 
 /**
  * 
@@ -118,11 +118,11 @@ EditorController.prototype.scrollTool = function(gameContext, direction, gui) {
     switch(this.currentTab) {
         case EditorController.TAB_TYPE.TILE: {
                 switch(direction) {
-                    case Cursor.SCROLL.UP: {
+                    case SCROLL_DIRECTION.UP: {
                         gui.updateBrushSize(gameContext, 1);
                         break;
                     }
-                    case Cursor.SCROLL.DOWN: {
+                    case SCROLL_DIRECTION.DOWN: {
                         gui.updateBrushSize(gameContext, -1);
                         break;
                     }

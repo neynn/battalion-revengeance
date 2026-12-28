@@ -1,5 +1,4 @@
 import { Client } from "./client/client.js";
-import { Cursor } from "./client/cursor/cursor.js";
 import { SpriteManager } from "./sprite/spriteManager.js";
 import { UIManager } from "./ui/uiManager.js";
 import { StateMachine } from "./state/stateMachine.js";
@@ -31,26 +30,16 @@ export const ClientGameContext = function(gTimer, gWindow) {
     this.dialogueHandler = new DialogueHandler();
     this.timer = gTimer;
     this.gameWindow = gWindow;
+}
 
-    this.client.cursor.events.on(Cursor.EVENT.BUTTON_CLICK, (event) => {
-        const { button } = event;
+ClientGameContext.prototype.updateInputs = function() {
+    const { cursor } = this.client;
 
-        if(button === MOUSE_BUTTON.LEFT) {
-            this.uiManager.onClick(event);
-        }
-    }, { permanent: true });
+    if(cursor.isButtonClicked(MOUSE_BUTTON.LEFT)) {
+        this.uiManager.onClick(cursor);
+    }
 
-    this.client.cursor.events.on(Cursor.EVENT.BUTTON_DOWN, ({ button, x, y, radius }) => {
-        this.contextManager.onDragStart(button, x, y, radius);
-    }, { permanent: true });
-
-    this.client.cursor.events.on(Cursor.EVENT.DRAG, ({ button, deltaX, deltaY }) => {
-        this.contextManager.onDragUpdate(button, deltaX, deltaY);
-    }, { permanent: true });
-
-    this.client.cursor.events.on(Cursor.EVENT.BUTTON_UP, ({ button }) => {
-        this.contextManager.onDragEnd(button);
-    }, { permanent: true });
+    this.contextManager.updateDragStates(cursor);
 }
 
 ClientGameContext.prototype.onExit = function() {}

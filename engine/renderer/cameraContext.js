@@ -153,24 +153,6 @@ CameraContext.prototype.centerCameraOnScreen = function() {
     this.setPosition(positionX, positionY);
 }
 
-CameraContext.prototype.startDrag = function(buttonID, buttonX, buttonY, buttonR) {
-    if(this.dragButton === buttonID && this.isColliding(buttonX, buttonY, buttonR)) {
-        this.flags |= CameraContext.FLAG.DRAG;
-    }
-}
-
-CameraContext.prototype.updateDrag = function(buttonID, deltaX, deltaY) {
-    if(this.dragButton === buttonID && (this.flags & CameraContext.FLAG.DRAG)) {
-        this.camera.dragViewport(deltaX, deltaY);
-    }
-}
-
-CameraContext.prototype.endDrag = function(buttonID) {
-    if(this.dragButton === buttonID) {
-        this.flags &= ~CameraContext.FLAG.DRAG;
-    }
-}
-
 CameraContext.prototype.autoScaleToScreen = function(isFractured) {
     let width = this.screenWidth;
     let height = this.screenHeight;

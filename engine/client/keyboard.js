@@ -2,7 +2,8 @@ import { KEY, getKeyByCode } from "./input_constants.js";
 
 export const Keyboard = function() {
     this.keyFlags = new Uint8Array(KEY._COUNT);
-    this.keyStates = new Uint8Array(KEY._COUNT * 2);
+    this.currentKeyStates = new Uint8Array(KEY._COUNT);
+    this.previousKeyStates = new Uint8Array(KEY._COUNT);
 
     document.addEventListener("keydown", (event) => this.onKeyDown(event));
     document.addEventListener("keyup", (event) => this.onKeyUp(event));
@@ -22,14 +23,14 @@ Keyboard.KEY_FLAG = {
 
 Keyboard.prototype.upAllKeys = function() {
     for(let i = 0; i < KEY._COUNT; i++) {
-        this.keyStates[i] = Keyboard.KEY_STATE.UP;
+        this.currentKeyStates[i] = Keyboard.KEY_STATE.UP;
     }
 }
 
 Keyboard.prototype.exit = function() {
     for(let i = 0; i < KEY._COUNT; i++) {
-        this.keyStates[i] = Keyboard.KEY_STATE.UP;
-        this.keyStates[i + KEY._COUNT] = Keyboard.KEY_STATE.UP;
+        this.currentKeyStates[i] = Keyboard.KEY_STATE.UP;
+        this.previousKeyStates[i] = Keyboard.KEY_STATE.UP;
         this.keyFlags[i] = Keyboard.KEY_FLAG.NONE;
     }
 }
@@ -39,7 +40,7 @@ Keyboard.prototype.isKeyPressed = function(keyID) {
         return false;
     }
 
-    return this.keyStates[keyID] === Keyboard.KEY_STATE.DOWN && this.keyStates[keyID + KEY._COUNT] === Keyboard.KEY_STATE.UP;
+    return this.currentKeyStates[keyID] === Keyboard.KEY_STATE.DOWN && this.previousKeyStates[keyID] === Keyboard.KEY_STATE.UP;
 }
 
 Keyboard.prototype.isKeyReleased = function(keyID) {
@@ -47,7 +48,7 @@ Keyboard.prototype.isKeyReleased = function(keyID) {
         return false;
     }
 
-    return this.keyStates[keyID] === Keyboard.KEY_STATE.UP && this.keyStates[keyID + KEY._COUNT] === Keyboard.KEY_STATE.DOWN;
+    return this.currentKeyStates[keyID] === Keyboard.KEY_STATE.UP && this.previousKeyStates[keyID] === Keyboard.KEY_STATE.DOWN;
 }
 
 Keyboard.prototype.isKeyHeld = function(keyID) {
@@ -55,13 +56,13 @@ Keyboard.prototype.isKeyHeld = function(keyID) {
         return false;
     }
 
-    return this.keyStates[keyID] === Keyboard.KEY_STATE.DOWN;
+    return this.currentKeyStates[keyID] === Keyboard.KEY_STATE.DOWN;
 }
 
 Keyboard.prototype.updateKeyStates = function() {
     //The current key state gets put as the previous one.
     for(let i = 0; i < KEY._COUNT; i++) {
-        this.keyStates[i + KEY._COUNT] = this.keyStates[i];
+        this.previousKeyStates[i] = this.currentKeyStates[i];
     }
 }
 
@@ -70,7 +71,7 @@ Keyboard.prototype.onKeyDown = function(event) {
     const keyID = getKeyByCode(keyCode);
 
     if(keyID !== KEY._INVALID) {
-        const keyState = this.keyStates[keyID];
+        const keyState = this.currentKeyStates[keyID];
         const keyFlags = this.keyFlags[keyID];
 
         if(keyFlags & Keyboard.KEY_FLAG.NO_DEFAULT) {
@@ -78,7 +79,7 @@ Keyboard.prototype.onKeyDown = function(event) {
         }
 
         if(!event.repeat) {
-            this.keyStates[keyID] = Keyboard.KEY_STATE.DOWN;
+            this.currentKeyStates[keyID] = Keyboard.KEY_STATE.DOWN;
         }
     }
 }
@@ -88,14 +89,14 @@ Keyboard.prototype.onKeyUp = function(event) {
     const keyID = getKeyByCode(keyCode);
 
     if(keyID !== KEY._INVALID) {
-        const keyState = this.keyStates[keyID];
+        const keyState = this.currentKeyStates[keyID];
         const keyFlags = this.keyFlags[keyID];
 
         if(keyFlags & Keyboard.KEY_FLAG.NO_DEFAULT) {
             event.preventDefault();
         }
 
-        this.keyStates[keyID] = Keyboard.KEY_STATE.UP;
+        this.currentKeyStates[keyID] = Keyboard.KEY_STATE.UP;
     }
 }
 

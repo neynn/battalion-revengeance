@@ -77,7 +77,7 @@ UIManager.prototype.getContextByID = function(id) {
     return null;
 }
 
-UIManager.prototype.onClick = function(event) {
+UIManager.prototype.onClick = function(cursor) {
     for(let i = this.contexts.length - 1; i >= 0; i--) {
         const { previousHot, clickCallbacks } = this.contexts[i];
 
@@ -86,7 +86,7 @@ UIManager.prototype.onClick = function(event) {
             const callback = clickCallbacks.get(elementID);
 
             if(callback) {
-                callback(event);
+                callback(cursor);
             }
 
             break;

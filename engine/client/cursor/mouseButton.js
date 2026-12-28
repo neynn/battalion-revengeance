@@ -5,6 +5,10 @@ export const MouseButton = function() {
     this.downImpulses = 0;
     this.upImpulses = 0;
     this.clicks = 0;
+    this.deltaX = 0;
+    this.deltaY = 0;
+    this.frameDeltaX = 0;
+    this.frameDeltaY = 0;
 }
 
 MouseButton.FLAG = {
@@ -62,6 +66,10 @@ MouseButton.prototype.update = function() {
     }
 
     this.clicks = clicks;
+    this.frameDeltaX = this.deltaX;
+    this.frameDeltaY = this.deltaY;
+    this.deltaX = 0;
+    this.deltaY = 0;
 
     return clicks;
 }
@@ -77,6 +85,9 @@ MouseButton.prototype.onMouseDown = function() {
 }
 
 MouseButton.prototype.onMouseMove = function(deltaX, deltaY) {
+    this.deltaX += deltaX;
+    this.deltaY += deltaY;
+
     if(this.flags & MouseButton.FLAG.DRAG) {
         return;
     }

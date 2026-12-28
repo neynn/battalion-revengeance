@@ -41,6 +41,7 @@ const gameLoop = function(timestamp) {
 
         //Input and controller reaction.
         gameContext.client.update();
+        gameContext.updateInputs();
         gameContext.uiManager.update(gameContext);
         gameContext.mapInspector.updateHover(gameContext);
         gameContext.world.update(gameContext);

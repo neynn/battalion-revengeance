@@ -4,7 +4,7 @@
         "ESCAPE": "+Escape"
     },
     "PLAY": {
-        "CLICK": "-M1",
+        "CLICK": "^M1",
         "ESCAPE": "+Escape",
         "END_TURN": "+q",
         "EXTRACT": "+e",
