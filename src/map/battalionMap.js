@@ -98,23 +98,34 @@ BattalionMap.prototype.doAutotiling = function(gameContext, tileX, tileY, range)
     }    
 }
 
-BattalionMap.prototype.explodeTile = function(gameContext, tileX, tileY) {
-    const { typeRegistry } = gameContext;
+BattalionMap.prototype.shuffleTiles = function(gameContext) {
+    const { tileManager, typeRegistry } = gameContext;
 
-    if(this.isTileOutOfBounds(tileX, tileY)) {
-        return;
+    for(let i = 0; i < this.height; i++) {
+        for(let j = 0; j < this.width; j++) {
+            const typeID = this.getTile(LAYER_TYPE.TILE_TYPE, j, i);
+            const { shapes } = typeRegistry.getTileType(typeID);
+            
+            for(let s = 0; s < MAX_TILE_SHAPES; s++) {
+                const { allowRandom, shapeID } = shapes[s];
+
+                if(allowRandom) {
+                    const layerID = getFormLayer(s);
+                    const tileShape = tileManager.getTileShape(shapeID);
+                    const form = tileShape.getRandomFormIndex();
+
+                    this.setTile(form, layerID, j, i);
+                }
+            }
+        }
     }
+}
 
-    const typeID = this.getTile(LAYER_TYPE.TILE_TYPE, tileX, tileY);
-    const { explodeResult } = typeRegistry.getTileType(typeID);
-
-    if(explodeResult !== TILE_TYPE.NONE) {
-        this.setTile(explodeResult, LAYER_TYPE.TILE_TYPE, tileX, tileY);
-        this.clearTile(LAYER_TYPE.BASE_FORM, tileX, tileY);
-        this.clearTile(LAYER_TYPE.DECO_FORM, tileX, tileY);
-        this.clearTile(LAYER_TYPE.TOP_FORM, tileX, tileY);
-        this.doAutotiling(gameContext, tileX, tileY, 1);
-    }
+BattalionMap.prototype.postTileExplodeVisualUpdate = function(gameContext, tileX, tileY) {
+    this.clearTile(LAYER_TYPE.BASE_FORM, tileX, tileY);
+    this.clearTile(LAYER_TYPE.DECO_FORM, tileX, tileY);
+    this.clearTile(LAYER_TYPE.TOP_FORM, tileX, tileY);
+    this.doAutotiling(gameContext, tileX, tileY, 1);
 }
 
 BattalionMap.prototype.getClimateType = function(gameContext, tileX, tileY) {
@@ -372,29 +383,6 @@ BattalionMap.prototype.decodeLayers = function(data) {
     this.getLayer(LAYER_TYPE.BASE_FORM).decode(data, baseFormWidth, ptr + typeWidth);
     this.getLayer(LAYER_TYPE.DECO_FORM).decode(data, decoFormWidth, ptr + typeWidth + baseFormWidth);
     this.getLayer(LAYER_TYPE.TOP_FORM).decode(data, topFormWith, ptr + typeWidth + baseFormWidth + decoFormWidth);
-}
-
-BattalionMap.prototype.shuffleTiles = function(gameContext) {
-    const { tileManager, typeRegistry } = gameContext;
-
-    for(let i = 0; i < this.height; i++) {
-        for(let j = 0; j < this.width; j++) {
-            const typeID = this.getTile(LAYER_TYPE.TILE_TYPE, j, i);
-            const { shapes } = typeRegistry.getTileType(typeID);
-            
-            for(let s = 0; s < MAX_TILE_SHAPES; s++) {
-                const { allowRandom, shapeID } = shapes[s];
-
-                if(allowRandom) {
-                    const layerID = getFormLayer(s);
-                    const tileShape = tileManager.getTileShape(shapeID);
-                    const form = tileShape.getRandomFormIndex();
-
-                    this.setTile(form, layerID, j, i);
-                }
-            }
-        }
-    }
 }
 
 BattalionMap.prototype.encodeLayers = function() {

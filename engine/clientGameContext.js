@@ -8,16 +8,13 @@ import { World } from "./world/world.js";
 import { FontHandler } from "./fontHandler.js";
 import { TextureLoader } from "../src/textureLoader.js";
 import { GameWindow } from "./gameWindow.js";
-import { PathHandler } from "./resources/pathHandler.js";
 import { TweenManager } from "./tween/tweenManager.js";
-import { DialogueHandler } from "./dialogueHandler.js";
 import { TextureRegistry } from "./resources/texture/textureRegistry.js";
 import { MOUSE_BUTTON } from "./client/input_constants.js";
 
 export const ClientGameContext = function(gTimer, gWindow) {
     this.client = new Client();
     this.world = new World();
-    this.pathHandler = PathHandler;
     this.contextManager = new ContextManager(window.innerWidth, window.innerHeight);
     this.textureRegistry = new TextureRegistry();
     this.textureLoader = new TextureLoader(this.textureRegistry);
@@ -27,7 +24,6 @@ export const ClientGameContext = function(gTimer, gWindow) {
     this.fonts = new FontHandler();
     this.states = new StateMachine(this);
     this.tweenManager = new TweenManager();
-    this.dialogueHandler = new DialogueHandler();
     this.timer = gTimer;
     this.gameWindow = gWindow;
 }
@@ -52,6 +48,5 @@ ClientGameContext.prototype.exit = function() {
     this.uiManager.exit();
     this.tweenManager.exit();
     this.textureLoader.exit();
-    this.dialogueHandler.exit();
     this.onExit();
 }

@@ -534,20 +534,23 @@ const ExtractOreTable = {
  * 0x03 [S16] -> tileY
  * 
  * 0x05 [S16] -> entityID
+ * 
+ * 0x07 [U16] -> result
  */
-const EXPLODE_TILE_HEADER_SIZE = 7;
+const EXPLODE_TILE_HEADER_SIZE = 9;
 
 const ExplodeTileTable = {
     getSize: function(data) {
         return EXPLODE_TILE_HEADER_SIZE;
     },
     write: function(data, view, beginPtr) {
-        const { entityID, tileX, tileY } = data;
+        const { entityID, tileX, tileY, result } = data;
 
         view.setUint8(beginPtr + 0, ACTION_TYPE.EXPLODE_TILE);
         view.setInt16(beginPtr + 1, tileX, true);
         view.setInt16(beginPtr + 3, tileY, true);
         view.setInt16(beginPtr + 5, entityID, true);
+        view.setUint16(beginPtr + 7, result, true);
     },
     read: function(view, beginPtr) {
         const data = ExplodeTileVTable.createData();
@@ -555,6 +558,7 @@ const ExplodeTileTable = {
         data.tileX = view.getInt16(beginPtr + 1, true);
         data.tileY = view.getInt16(beginPtr + 3, true);
         data.entityID = view.getInt16(beginPtr + 5, true);
+        data.result = view.getUint16(beginPtr + 7, true);
 
         return data;
     }

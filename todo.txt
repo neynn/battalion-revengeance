@@ -100,10 +100,7 @@ Add SCAVENGE trait config!
 Add MAMMOTH trait config!
 Add SPIDER_TANK move sounds!
 Add RAIL Terrain!
-
 ore downgrade result!
-implement ore downgrade and explode again!
 
-At tileExplodeResult: For rivers and sea specifically, count which is more next to the exploding tile!
-Maybe remove explode entirely?
-Event: Add localization, which adds a localization to a tile! This needs name, desc, x, y!
+Event: Add localization effect, which adds a localization to a tile during an event! This needs name, desc, x, y!
+Remove TileManager from ServerContext - doAutotiling and shuffleTiles need to be changed

@@ -1,5 +1,4 @@
 import { SocketServer } from "../../engine/network/server/socketServer.js";
-import { ServerPathHandler } from "../../engine/resources/serverPathHandler.js";
 import { TileManager } from "../../engine/tile/tileManager.js";
 import { ServerGameContext } from "./serverContext.js";
 import { TypeRegistry } from "../type/typeRegistry.js";
@@ -11,7 +10,6 @@ import { ScenarioRegistry } from "../scenario/scenarioRegistry.js";
 export const ServerApplication = function(io) {
     SocketServer.call(this, io);
 
-    this.pathHandler = ServerPathHandler;
     this.typeRegistry = new TypeRegistry();
     this.tileManager = new TileManager();
     this.scenarioRegistry = new ScenarioRegistry();

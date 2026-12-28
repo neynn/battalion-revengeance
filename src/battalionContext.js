@@ -16,6 +16,7 @@ import { TextRegistry } from "./registry/textRegistry.js";
 import { BrevRouter } from "./action/brevRouter.js";
 import { MapInspector } from "./map/mapInspector.js";
 import { BrevEventManager } from "./event/brevEventManager.js";
+import { DialogueHandler } from "./dialogue/dialogueHandler.js";
 
 export const BattalionContext = function(gTimer, gWindow) {
     ClientGameContext.call(this, gTimer, gWindow);
@@ -30,6 +31,7 @@ export const BattalionContext = function(gTimer, gWindow) {
     this.textRegistry = new TextRegistry();
     this.missionManager = new MissionManager();
     this.scenarioRegistry = new ScenarioRegistry();
+    this.dialogueHandler = new DialogueHandler();
     this.uiData = new UIData(this.textureRegistry);
     this.debugMode = false;
 }
@@ -89,4 +91,5 @@ BattalionContext.prototype.onExit = function() {
     this.actionRouter.toSingleplayer();
     this.textRegistry.exit();
     this.eventRegistry.exit();
+    this.dialogueHandler.exit();
 }

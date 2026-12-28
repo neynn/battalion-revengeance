@@ -2,7 +2,7 @@ import { WorldMap } from "../../engine/map/worldMap.js";
 import { WorldEvent } from "../../engine/world/event/worldEvent.js";
 import { MAX_TEAMS } from "../constants.js";
 import { BattalionEntity } from "../entity/battalionEntity.js";
-import { BUILDING_TYPE, CLIMATE_TYPE, COMMANDER_TYPE, COMPONENT_TYPE, DIRECTION, ENTITY_TYPE, EVENT_TRIGGER_TYPE, FACTION_TYPE, JAMMER_FLAG, MINE_TYPE, OBJECTIVE_TYPE, SHOP_TYPE, TRAIT_TYPE } from "../enums.js";
+import { BUILDING_TYPE, CLIMATE_TYPE, COMMANDER_TYPE, COMPONENT_TYPE, DIRECTION, ENTITY_TYPE, EVENT_TRIGGER_TYPE, FACTION_TYPE, JAMMER_FLAG, MINE_TYPE, OBJECTIVE_TYPE, SHOP_TYPE, TILE_TYPE, TRAIT_TYPE } from "../enums.js";
 import { TextRegistry } from "../registry/textRegistry.js";
 import { createBuildingSnapshot } from "../snapshot/buildingSnapshot.js";
 import { createEntitySnapshot } from "../snapshot/entitySnapshot.js";
@@ -515,11 +515,18 @@ ScenarioModelParser.prototype.parseModelFromJSON = function(gameContext, model, 
                 case COMPONENT_TYPE.EXPLODE_TILE: {
                     data = {
                         "tileX": WorldMap.OUT_OF_BOUNDS,
-                        "tileY": WorldMap.OUT_OF_BOUNDS
+                        "tileY": WorldMap.OUT_OF_BOUNDS,
+                        "result": TILE_TYPE.NONE
                     };
 
                     data.tileX = sim.x ?? WorldMap.OUT_OF_BOUNDS;
                     data.tileY = sim.y ?? WorldMap.OUT_OF_BOUNDS;
+                    data.result = TILE_TYPE[sim.result] ?? TILE_TYPE.NONE;
+
+                    if(data.result < 0 || data.result >= TILE_TYPE._COUNT) {
+                        data.result = TILE_TYPE.NONE;
+                    }
+
                     break;
                 }
                 case COMPONENT_TYPE.SPAWN_ENTITY: {

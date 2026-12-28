@@ -149,8 +149,8 @@
                     }
                 ],
                 "simulation": [
-                    { "type": "EXPLODE_TILE", "x": 2, "y": 2 },
-                    { "type": "EXPLODE_TILE", "x": 3, "y": 7 }
+                    { "type": "EXPLODE_TILE", "x": 2, "y": 2, "result": "GRASS_RIVER" },
+                    { "type": "EXPLODE_TILE", "x": 3, "y": 7, "result": "GRASS_RIVER" }
                 ]
             },
             "DESTROY_BRIDGE_DIALOGUE": {

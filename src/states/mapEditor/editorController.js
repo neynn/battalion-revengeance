@@ -7,7 +7,6 @@ import { TextureRegistry } from "../../../engine/resources/texture/textureRegist
 import { BuildingTool } from "./tools/buildingTool.js";
 import { MapEditor } from "../../../engine/map/editor/mapEditor.js";
 import { EDITOR_DEFAULT_FILL_TILE, EDITOR_DEFAULT_TILE_COLUMNS, EDITOR_DEFAULT_TILE_ROWS, EDITOR_MAX_TILE_COLUMNS, EDITOR_MAX_TILE_ROWS } from "../../constants.js";
-import { TileManager } from "../../../engine/tile/tileManager.js";
 import { BattalionMap } from "../../map/battalionMap.js";
 import { SCROLL_DIRECTION } from "../../../engine/client/input_constants.js";
 

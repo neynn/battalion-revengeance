@@ -1,4 +1,4 @@
-const DEFAULT_LETTERS_PER_SECOND = 20;
+import { DIALOGUE_DEFAULT_LETTERS_PER_SECOND } from "../constants.js";
 
 export const DialogueHandler = function() {
     this.prelogue = [];
@@ -11,7 +11,7 @@ export const DialogueHandler = function() {
     this.fullText = "";
     
     this.skipUnveiling = false;
-    this.lettersPerSecond = DEFAULT_LETTERS_PER_SECOND;
+    this.lettersPerSecond = DIALOGUE_DEFAULT_LETTERS_PER_SECOND;
     this.secondsPassed = 0;
 
     this.dialogueID = 0;
@@ -53,7 +53,7 @@ DialogueHandler.prototype.exit = function() {
     this.lastIndex = -1;
     this.fullText = "";
     
-    this.lettersPerSecond = DEFAULT_LETTERS_PER_SECOND;
+    this.lettersPerSecond = DIALOGUE_DEFAULT_LETTERS_PER_SECOND;
     this.secondsPassed = 0;
     
     this.dialogueID = 0;
