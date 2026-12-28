@@ -2,7 +2,7 @@ import { Camera2D } from "../../../engine/camera/camera2D.js";
 import { getCursorTile } from "../../../engine/camera/contextHelper.js";
 import { Cursor } from "../../../engine/client/cursor/cursor.js";
 import { MOUSE_BUTTON } from "../../../engine/client/input_constants.js";
-import { TILE_WIDTH } from "../../../engine/engine_constants.js";
+import { TILE_HEIGHT, TILE_WIDTH } from "../../../engine/engine_constants.js";
 import { getRGBAString } from "../../../engine/graphics/colorHelper.js";
 import { TextStyle } from "../../../engine/graphics/textStyle.js";
 import { AssetBrowser } from "../../../engine/map/editor/assetBrowser.js";
@@ -49,7 +49,8 @@ const FALLBACK_SHAPE = new EditorTileShape(0);
 const MAX_CURSOR_TILES_PER_FRAME = 10;
 const SLOT_START_Y = 100;
 const SLOT_BUTTON_SIZE = 50;
-const SLOT_BUTTON_SCALE = SLOT_BUTTON_SIZE / TILE_WIDTH;
+const SLOT_BUTTON_SCALE_X = SLOT_BUTTON_SIZE / TILE_WIDTH;
+const SLOT_BUTTON_SCALE_Y = SLOT_BUTTON_SIZE / TILE_HEIGHT;
 const SLOT_BUTTON_ID_REGION = 100;
 
 const LAYER_BUTTON_WIDTH = 100;
@@ -293,7 +294,7 @@ MapEditorInterface.prototype.drawTileEditor = function(gameContext, display) {
             const { typeID, forms } = assetBrowser.getItem(index);
 
             //Use 0, 0 for now!
-            this.renderer.drawTileType(gameContext, typeID, forms[0], forms[1], forms[2], context, positionX, positionY, SLOT_BUTTON_SCALE, SLOT_BUTTON_SCALE);
+            this.renderer.drawTileType(gameContext, typeID, forms[0], forms[1], forms[2], context, positionX, positionY, SLOT_BUTTON_SCALE_X, SLOT_BUTTON_SCALE_Y);
 
             if(buttonFlags & IM_FLAG.HOT) {
                 context.fillStyle = HIGHLIGHT_COLOR;

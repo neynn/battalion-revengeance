@@ -1,13 +1,11 @@
-import { UNIT_MAX_JAMMER_RANGE, UNIT_MAX_MOVE_COST, UNIT_MAX_TRAITS, UNIT_MIN_JAMMER_RANGE } from "../../constants.js";
+import { UNIT_HYBRID_ENABLED, UNIT_MAX_JAMMER_RANGE, UNIT_MAX_MOVE_COST, UNIT_MAX_TRAITS, UNIT_MIN_JAMMER_RANGE } from "../../constants.js";
 import { ARMOR_TYPE, ATTACK_TYPE, DIRECTION, JAMMER_FLAG, MINE_TYPE, MOVEMENT_TYPE, RANGE_TYPE, SHOP_TYPE, TRAIT_TYPE, TRANSPORT_TYPE, WEAPON_TYPE } from "../../enums.js";
 import { mapMovementToCategory } from "../../enumHelpers.js";
-
-const TILE_STEP = 56;
-const ENABLE_HYBRID = false;
+import { TILE_HEIGHT, TILE_WIDTH } from "../../../engine/engine_constants.js";
 
 const getRangeType = function(minRange, maxRange) {
     if(maxRange > 1) {
-        if(minRange === 1 && ENABLE_HYBRID) {
+        if(minRange === 1 && UNIT_HYBRID_ENABLED) {
             return RANGE_TYPE.HYBRID;
         }
 
@@ -34,7 +32,8 @@ export const EntityType = function(id) {
     this.movementType = MOVEMENT_TYPE.STATIONARY;
     this.armorType = ARMOR_TYPE.NONE;
     this.movementRange = 0;
-    this.movementSpeed = 4 * TILE_STEP;
+    this.speedX = 4 * TILE_WIDTH;
+    this.speedY = 4 * TILE_HEIGHT;
     this.jammerRange = 1;
     this.minRange = 1;
     this.maxRange = 1;
@@ -84,7 +83,8 @@ EntityType.prototype.load = function(config, DEBUG_NAME) {
     this.armorType = ARMOR_TYPE[armorType] ?? ARMOR_TYPE.NONE;
     this.shop = SHOP_TYPE[shop] ?? SHOP_TYPE.NONE;
     this.movementRange = movementRange;
-    this.movementSpeed = movementSpeed * TILE_STEP;
+    this.speedX = movementSpeed * TILE_WIDTH;
+    this.speedY = movementSpeed * TILE_HEIGHT;
     this.jammerRange = jammerRange;
     this.streamRange = streamRange;
     this.cost = cost;

@@ -232,18 +232,17 @@ MoveAction.prototype.onUpdate = function(gameContext, data) {
     switch(this.state) {
         case MoveAction.STATE.NONE: {
             const { deltaX, deltaY } = this.path[this.pathIndex]; 
-            const distanceMoved = this.entity.getDistanceMoved(FIXED_DELTA_TIME);
-            const directionChanged = this.entity.setDirectionByDelta(deltaX, deltaY);
-            const distanceX = deltaX * distanceMoved;
-            const distanceY = deltaY * distanceMoved;
+            const hasDirectionChanged = this.entity.setDirectionByDelta(deltaX, deltaY);
+            const distanceX = deltaX * this.entity.getDistanceMovedX(FIXED_DELTA_TIME);
+            const distanceY = deltaY *  this.entity.getDistanceMovedY(FIXED_DELTA_TIME);
 
-            if(directionChanged) {
+            if(hasDirectionChanged) {
                 spriteRegistry.updateEntitySprite(gameContext, this.entity);
             }
 
             this.entity.updateOffset(distanceX, distanceY);
 
-            //Since deltaX or deltaY must be 0, we can safely use oversteps.
+            //Since deltaX or deltaY MUST be 0, we can safely use oversteps.
             const overstepX = Math.floor(Math.abs(this.entity.offsetX) / TILE_WIDTH);
             const overstepY = Math.floor(Math.abs(this.entity.offsetY) / TILE_HEIGHT);
             let oversteps = Math.max(overstepX, overstepY);

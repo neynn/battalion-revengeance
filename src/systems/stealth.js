@@ -1,11 +1,8 @@
-import { JAMMER_TILES_NO_NEIGHBORS, JAMMER_TILES_WITH_NEIGHBORS, UNIT_MAX_JAMMER_RANGE } from "../constants.js";
 import { BattalionEntity } from "../entity/battalionEntity.js";
 import { Mine } from "../entity/mine.js";
 import { BUILDING_TRAIT, DIRECTION, JAMMER_FLAG, TRAIT_TYPE } from "../enums.js";
+import { DEFAULT_ENTITY_JAMMER_SEARCH_RANGE, DEFAULT_MINE_JAMMER_SEARCH_RANGE, JAMMER_TILES_NO_NEIGHBORS, JAMMER_TILES_WITH_NEIGHBORS } from "../jammerData.js";
 import { DIRECTION_DELTA_X, DIRECTION_DELTA_Y } from "./direction.js";
-
-const DEFAULT_MINE_SEARCH_RANGE = 0;
-const DEFAULT_ENTITY_SEARCH_RANGE = 0;
 
 export const StealthSystem = {
     /**
@@ -121,7 +118,7 @@ export const StealthSystem = {
         //Check for entities in jammer range. Jammer check only makes sense if the distance if bigger than 1 because
         //0 is self and 1 is the neighbors that always get uncloaked.
         const jammerFlags = checker.config.getJammerFlags();
-        const searchRange = jammerFlags !== JAMMER_FLAG.NONE ? checker.config.jammerRange : DEFAULT_ENTITY_SEARCH_RANGE;
+        const searchRange = jammerFlags !== JAMMER_FLAG.NONE ? checker.config.jammerRange : DEFAULT_ENTITY_JAMMER_SEARCH_RANGE;
         const searchDeltas = JAMMER_TILES_NO_NEIGHBORS[searchRange];
 
         for(let i = 0; i < searchDeltas.length; i += 3) {
@@ -162,7 +159,7 @@ export const StealthSystem = {
         const uncloakedMines = [];
 
         const jammerFlags = checker.config.getJammerFlags();
-        const searchRange = jammerFlags !== JAMMER_FLAG.NONE ? checker.config.jammerRange : DEFAULT_MINE_SEARCH_RANGE;
+        const searchRange = jammerFlags !== JAMMER_FLAG.NONE ? checker.config.jammerRange : DEFAULT_MINE_JAMMER_SEARCH_RANGE;
         const searchDeltas = JAMMER_TILES_WITH_NEIGHBORS[searchRange];
 
         //Check for all mines in scanning area.

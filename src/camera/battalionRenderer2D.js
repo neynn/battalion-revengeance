@@ -19,9 +19,10 @@ import { WorldMap } from "../../engine/map/worldMap.js";
 import { Sprite } from "../../engine/sprite/sprite.js";
 import { Pathfinder } from "../map/pathfinder.js";
 import { UI_TEXTURE } from "../ui/constants.js";
-import { getFormLayer, JAMMER_MAX_USED_TILES, JAMMER_TILES_WITH_NEIGHBORS, UNIT_MAX_JAMMER_RANGE, UNIT_MAX_MOVE_COST } from "../constants.js";
+import { UNIT_MAX_MOVE_COST } from "../constants.js";
 import { drawTextureRegion } from "../../engine/renderer/textureHelpers.js";
 import { LAYER_DATA_TYPE } from "../../engine/layer/layerData.js";
+import { JAMMER_MAX_USED_TILES, JAMMER_TILES_WITH_NEIGHBORS } from "../jammerData.js";
 
 const MAX_DEFERRED = 128;
 

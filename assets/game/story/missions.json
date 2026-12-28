@@ -39,7 +39,7 @@
 	"SOMERTIN_C7_M2": { "name": "MISSION_NAME_SOMERTIN_C7_M2", "desc": "MISSION_DESC_SOMERTIN_C7_M2", "playlist": "CRUSADE", "scenario": "" },
 	"SOMERTIN_C7_M3": { "name": "MISSION_NAME_SOMERTIN_C7_M3", "desc": "MISSION_DESC_SOMERTIN_C7_M3", "playlist": "CRUSADE", "scenario": "" },
 	"SOMERTIN_C7_M4": { "name": "MISSION_NAME_SOMERTIN_C7_M4", "desc": "MISSION_DESC_SOMERTIN_C7_M4", "playlist": "CRUSADE", "scenario": "" },
-	"SOMERTIN_C7_M5": { "name": "MISSION_NAME_SOMERTIN_C7_M5", "desc": "MISSION_DESC_SOMERTIN_C7_M5", "playlist": "CRUSADE", "scenario": "" },
+	"SOMERTIN_C7_M5": { "name": "MISSION_NAME_SOMERTIN_C7_M5", "desc": "MISSION_DESC_SOMERTIN_C7_M5", "playlist": "CRUSADE", "scenario": "MISSION_1" },
 
 	"KARGIT_C1_M1": { "name": "MISSION_NAME_KARGIT_C1_M1", "desc": "MISSION_DESC_KARGIT_C1_M1", "playlist": "PANZER", "scenario": "STORY_KARGIT_C1_M1" },
 	"KARGIT_C1_M2": { "name": "MISSION_NAME_KARGIT_C1_M2", "desc": "MISSION_DESC_KARGIT_C1_M2", "playlist": "PANZER", "scenario": "STORY_KARGIT_C1_M2" },

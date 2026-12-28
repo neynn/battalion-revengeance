@@ -762,8 +762,12 @@ BattalionEntity.prototype.getMaxRange = function(gameContext) {
     return range;
 }
 
-BattalionEntity.prototype.getDistanceMoved = function(deltaTime) {
-    return this.config.movementSpeed * deltaTime;
+BattalionEntity.prototype.getDistanceMovedX = function(deltaTime) {
+    return this.config.speedX * deltaTime;
+}
+
+BattalionEntity.prototype.getDistanceMovedY = function(deltaTime) {
+    return this.config.speedY * deltaTime;
 }
 
 BattalionEntity.prototype.isJammer = function() {

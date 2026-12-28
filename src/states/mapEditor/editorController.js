@@ -1,12 +1,12 @@
 import { PrettyJSON } from "../../../engine/resources/prettyJSON.js";
 import { MapSystem } from "../../systems/map.js";
 import { clampValue } from "../../../engine/math/math.js";
-import { BUILDING_TYPE, CLIMATE_TYPE, COLOR_TYPE, FACTION_TYPE, LAYER_TYPE, TILE_TYPE } from "../../enums.js";
+import { BUILDING_TYPE, CLIMATE_TYPE, COLOR_TYPE, FACTION_TYPE, LAYER_TYPE } from "../../enums.js";
 import { BuildingProxy } from "../../editor/proxies/buildingProxy.js";
 import { TextureRegistry } from "../../../engine/resources/texture/textureRegistry.js";
 import { BuildingTool } from "./tools/buildingTool.js";
 import { MapEditor } from "../../../engine/map/editor/mapEditor.js";
-import { EDITOR_DEFAULT_TILE_COLUMNS, EDITOR_DEFAULT_TILE_ROWS, EDITOR_MAX_TILE_COLUMNS, EDITOR_MAX_TILE_ROWS } from "../../editor/editor_constants.js";
+import { EDITOR_DEFAULT_FILL_TILE, EDITOR_DEFAULT_TILE_COLUMNS, EDITOR_DEFAULT_TILE_ROWS, EDITOR_MAX_TILE_COLUMNS, EDITOR_MAX_TILE_ROWS } from "../../constants.js";
 import { TileManager } from "../../../engine/tile/tileManager.js";
 import { BattalionMap } from "../../map/battalionMap.js";
 import { SCROLL_DIRECTION } from "../../../engine/client/input_constants.js";
@@ -164,7 +164,7 @@ EditorController.prototype.resizeCurrentMap = function() {
     const newHeight = clampValue(parsedHeight, EDITOR_MAX_TILE_ROWS, 1);
 
     worldMap.resize(newWidth, newHeight);
-    worldMap.getLayer(LAYER_TYPE.TILE_TYPE).replaceZero(TILE_TYPE.GRASS_PLAINS);
+    worldMap.getLayer(LAYER_TYPE.TILE_TYPE).replaceZero(EDITOR_DEFAULT_FILL_TILE);
 }
 
 EditorController.prototype.saveMap = function() {
@@ -199,7 +199,7 @@ EditorController.prototype.createMap = function(gameContext) {
 
         this.editor.setTargetMap(worldMap);
 
-        worldMap.getLayer(LAYER_TYPE.TILE_TYPE).replaceZero(TILE_TYPE.GRASS_PLAINS);
+        worldMap.getLayer(LAYER_TYPE.TILE_TYPE).replaceZero(EDITOR_DEFAULT_FILL_TILE);
     }
 }
 
@@ -213,7 +213,7 @@ EditorController.prototype.loadMap = async function(gameContext) {
 
         this.editor.setTargetMap(worldMap);
 
-        worldMap.getLayer(LAYER_TYPE.TILE_TYPE).replaceZero(TILE_TYPE.GRASS_PLAINS);
+        worldMap.getLayer(LAYER_TYPE.TILE_TYPE).replaceZero(EDITOR_DEFAULT_FILL_TILE);
         return;
     }
 
