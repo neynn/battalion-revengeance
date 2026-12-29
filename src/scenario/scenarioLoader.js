@@ -89,22 +89,7 @@ ScenarioLoader.prototype.createMinesFromSnapshots = function(gameContext, snapsh
 }
 
 ScenarioLoader.prototype.createDefaultMines = function(gameContext) {
-    const { typeRegistry } = gameContext;
-
-    for(const mine of this.scenario.mines) {
-        const { x, y, team, type, isVisible } = mine;
-        const { category } = typeRegistry.getMineType(type);
-
-        if(this.worldMap.isMinePlaceable(gameContext, x, y, category)) {
-            const mineObject = this.worldMap.createMine(gameContext, type, x, y);
-
-            if(isVisible) {
-                mineObject.show();
-            }
-
-            mineObject.teamID = team;
-        }
-    }
+    this.createMinesFromSnapshots(gameContext, this.scenario.mines);
 }
 
 ScenarioLoader.prototype.createDefaultBuildings = function(gameContext) {

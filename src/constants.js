@@ -1,5 +1,6 @@
 import { LAYER_TYPE, TEAM_STAT, TILE_TYPE } from "./enums.js";
 
+export const DEFAULT_SCENARIO_MUSIC = "rivers_of_steel";
 export const DIALOGUE_DEFAULT_LETTERS_PER_SECOND = 20;
 
 export const EDITOR_MAX_TILE_COLUMNS = 100;

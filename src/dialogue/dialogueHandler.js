@@ -64,17 +64,9 @@ DialogueHandler.prototype.exit = function() {
 }
 
 DialogueHandler.prototype.loadMapDialogue = function(prelogue, postlogue, defeat) {
-    if(prelogue) {
-        this.prelogue = prelogue;
-    }
-
-    if(postlogue) {
-        this.postlogue = postlogue;
-    }
-
-    if(defeat) {
-        this.defeat = defeat;
-    }
+    this.prelogue = prelogue;
+    this.postlogue = postlogue;
+    this.defeat = defeat;
 }
 
 DialogueHandler.prototype.disable = function() {

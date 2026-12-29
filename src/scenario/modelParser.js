@@ -1,11 +1,14 @@
 import { WorldMap } from "../../engine/map/worldMap.js";
 import { WorldEvent } from "../../engine/world/event/worldEvent.js";
 import { MAX_TEAMS } from "../constants.js";
+import { DialogueEntry } from "../dialogue/dialogueEntry.js";
 import { BattalionEntity } from "../entity/battalionEntity.js";
+import { Mine } from "../entity/mine.js";
 import { BUILDING_TYPE, CLIMATE_TYPE, COMMANDER_TYPE, COMPONENT_TYPE, DIRECTION, ENTITY_TYPE, EVENT_TRIGGER_TYPE, FACTION_TYPE, JAMMER_FLAG, MINE_TYPE, OBJECTIVE_TYPE, SHOP_TYPE, TILE_TYPE, TRAIT_TYPE } from "../enums.js";
 import { TextRegistry } from "../registry/textRegistry.js";
 import { createBuildingSnapshot } from "../snapshot/buildingSnapshot.js";
 import { createEntitySnapshot } from "../snapshot/entitySnapshot.js";
+import { createMineSnapshot } from "../snapshot/mineSnapshot.js";
 import { Objective } from "../team/objective/objective.js";
 import { TeamManager } from "../team/teamManager.js";
 import { ScenarioModel } from "./scenarioModel.js";
@@ -79,11 +82,15 @@ ScenarioModelParser.prototype.createDialogueEntry = function(config) {
         voice = null
     } = config;
 
-    return {
-        "narrator": COMMANDER_TYPE[narrator] ?? COMMANDER_TYPE.NONE,
-        "text": this.getTextID(text),
-        "voice": voice
-    }
+    const dialogueEntry = new DialogueEntry();
+    const narratorType = COMMANDER_TYPE[narrator] ?? COMMANDER_TYPE.NONE;
+    const textID = this.getTextID(text);
+
+    dialogueEntry.narrator = narratorType;
+    dialogueEntry.text = textID;
+    dialogueEntry.voice = voice;
+
+    return dialogueEntry;
 }
 
 ScenarioModelParser.prototype.createEntitySnapshotFromJSON = function(gameContext, config) {
@@ -432,7 +439,6 @@ ScenarioModelParser.prototype.parseModelFromJSON = function(gameContext, model, 
         model.buildings.push(snapshot);
     }
 
-    //TODO(neyn): This should be a snapshot!
     for(let i = 0; i < mines.length; i++) {
         const {
             x = -1,
@@ -442,13 +448,18 @@ ScenarioModelParser.prototype.parseModelFromJSON = function(gameContext, model, 
             visible = false
         } = mines[i];
 
-        model.mines.push({
-            "x": x,
-            "y": y,
-            "team": this.getTeamID(team),
-            "type": MINE_TYPE[type] ?? MINE_TYPE.LAND,
-            "isVisible": visible
-        });
+        const snapshot = createMineSnapshot();
+
+        snapshot.tileX = x;
+        snapshot.tileY = y;
+        snapshot.teamID = this.getTeamID(team);
+        snapshot.type = MINE_TYPE[type] ?? MINE_TYPE.LAND;
+
+        if(!visible) {
+            snapshot.flags |= Mine.FLAG.HIDDEN;
+        }
+
+        model.mines.push(snapshot);
     }
 
     for(let i = 0; i < prelogue.length; i++) {
@@ -622,7 +633,7 @@ ScenarioModelParser.prototype.parseModelFromJSON = function(gameContext, model, 
             if(requiredEvent) {
                 const requiredID = requiredEvent.id ?? WorldEvent.INVALID_ID;
 
-                if(requiredID >= 0 || requiredID <= 0x7fff) {
+                if(requiredID >= 0 && requiredID <= 0x7fff) {
                     resolvedTriggers.push({
                         "type": EVENT_TRIGGER_TYPE.EVENT_COMPLETED,
                         "value": requiredID
