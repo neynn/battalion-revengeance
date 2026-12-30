@@ -1,4 +1,3 @@
-import { getCursorTile } from "../../engine/camera/contextHelper.js";
 import { MapEditor } from "../../engine/map/editor/mapEditor.js";
 import { Renderer2D } from "../../engine/renderer/renderer2D.js";
 import { TileManager } from "../../engine/tile/tileManager.js";
@@ -77,7 +76,7 @@ EditRenderer2D.prototype.drawHoverTile = function(gameContext, camera, display) 
     }
 
     const { tileManager } = gameContext;
-    const { x, y } = getCursorTile(gameContext);
+    const { x, y } = gameContext.getTileAtCursor();
     const previousAlpha = context.globalAlpha;
 
     context.globalAlpha = this.overlayAlpha;

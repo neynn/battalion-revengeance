@@ -1,5 +1,4 @@
 import { SocketServer } from "../../engine/network/server/socketServer.js";
-import { TileManager } from "../../engine/tile/tileManager.js";
 import { ServerGameContext } from "./serverContext.js";
 import { TypeRegistry } from "../type/typeRegistry.js";
 import { registerActionVTables } from "../systems/register.js";
@@ -11,7 +10,6 @@ export const ServerApplication = function(io) {
     SocketServer.call(this, io);
 
     this.typeRegistry = new TypeRegistry();
-    this.tileManager = new TileManager();
     this.scenarioRegistry = new ScenarioRegistry();
 }
 

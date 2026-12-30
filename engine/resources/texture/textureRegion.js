@@ -15,3 +15,7 @@ TextureRegion.prototype.copy = function(region) {
     this.offsetX = region.offsetX;
     this.offsetY = region.offsetY;
 }
+
+TextureRegion.prototype.isEmpty = function() {
+    return this.x === 0 && this.y === 0 && this.w === 0 && this.h === 0;
+}

@@ -116,10 +116,8 @@ SpriteManager.prototype.forEachSprite = function(onCall) {
     }
 }
 
-SpriteManager.prototype.update = function(gameContext) {
-    const { timer } = gameContext;
-
-    this.timestamp = timer.realTime;
+SpriteManager.prototype.update = function(realTime) {
+    this.timestamp = realTime;
 
     if(this.timestamp >= this.nextCleanup) {
         const removedSprites = [];

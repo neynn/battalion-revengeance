@@ -1,4 +1,3 @@
-import { getCursorTile } from "../../engine/camera/contextHelper.js";
 import { StateMachine } from "../../engine/state/stateMachine.js";
 import { BattalionActor } from "./battalionActor.js";
 import { IdleState } from "./player/idle.js";
@@ -139,14 +138,14 @@ Player.prototype.load = function(gameContext) {
     const { client, mapInspector } = gameContext;
     const { router } = client;
 
-    router.useConfig(gameContext, "PLAY", INPUT_TRIGGER);
+    router.useConfig("PLAY", INPUT_TRIGGER);
 
     router.on(INPUT_TRIGGER.CLICK, () => {
         const { world } = gameContext;
         const worldMap = world.getWorldMap();
 
         if(worldMap) {
-            const { x, y } = getCursorTile(gameContext);
+            const { x, y } = gameContext.getTileAtCursor();
 
             this.onClick(gameContext, x, y);
         }

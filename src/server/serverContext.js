@@ -31,12 +31,10 @@ export const ServerGameContext = function(serverApplication, id) {
 
     const { 
         typeRegistry,
-        tileManager,
         scenarioRegistry
     } = serverApplication;
 
     this.typeRegistry = typeRegistry;
-    this.tileManager = tileManager;
     this.scenarioRegistry = scenarioRegistry;
 
     this.world = new World();

@@ -1,5 +1,4 @@
 import { Camera2D } from "../../../engine/camera/camera2D.js";
-import { getCursorTile } from "../../../engine/camera/contextHelper.js";
 import { Cursor } from "../../../engine/client/cursor/cursor.js";
 import { MOUSE_BUTTON } from "../../../engine/client/input_constants.js";
 import { TILE_HEIGHT, TILE_WIDTH } from "../../../engine/engine_constants.js";
@@ -11,12 +10,12 @@ import { fillTileLine } from "../../../engine/math/math.js";
 import { Vec2 } from "../../../engine/math/vec2.js";
 import { TileManager } from "../../../engine/tile/tileManager.js";
 import { Container } from "../../../engine/ui/elements/container.js";
-import { parseLayout } from "../../../engine/ui/parser.js";
 import { IM_FLAG, UIContext } from "../../../engine/ui/uiContext.js";
 import { Scroller } from "../../../engine/util/scroller.js";
 import { EditRenderer2D } from "../../camera/editRenderer2D.js";
 import { INPUT_TRIGGER, LAYER_TYPE, TILE_SHAPE, TILE_TYPE } from "../../enums.js";
 import { BattalionMap } from "../../map/battalionMap.js";
+import { parseLayout } from "../../ui/helpers.js";
 import { EditorController } from "./editorController.js";
 
 export const BUTTON_ROWS = 7;
@@ -191,7 +190,7 @@ MapEditorInterface.prototype.enableTileTool = function(gameContext) {
     const { client } = gameContext;
     const { router, cursor } = client;
 
-    router.useConfig(gameContext, "EDIT", INPUT_TRIGGER);
+    router.useConfig("EDIT", INPUT_TRIGGER);
 
     this.addClickByName("BUTTON_TILESET_LEFT", (e) => {
         this.tileSets.loop(-1);
@@ -274,7 +273,7 @@ MapEditorInterface.prototype.registerBrushSizes = function() {
 }
 
 MapEditorInterface.prototype.drawTileEditor = function(gameContext, display) {
-    const { tileManager, gameWindow, typeRegistry } = gameContext;
+    const { tileManager, gameWindow, typeRegistry, client } = gameContext;
     const { context } = display;
     const container = this.getElement("CONTAINER_TILES");
     const assetBrowser = this.tileSets.getValue();
@@ -290,7 +289,7 @@ MapEditorInterface.prototype.drawTileEditor = function(gameContext, display) {
 
     for(let i = 0; i < BUTTON_ROWS; i++) {
         for(let j = 0; j < BUTTON_COLUMNS; j++) {
-            const buttonFlags = this.doButton(gameContext, buttonID, positionX, positionY, SLOT_BUTTON_SIZE, SLOT_BUTTON_SIZE);
+            const buttonFlags = this.doButton(client, buttonID, positionX, positionY, SLOT_BUTTON_SIZE, SLOT_BUTTON_SIZE);
             const { typeID, forms } = assetBrowser.getItem(index);
 
             //Use 0, 0 for now!
@@ -329,7 +328,7 @@ MapEditorInterface.prototype.drawTileEditor = function(gameContext, display) {
 
     const allX = layerX;
     const allID = toolButtonID++;
-    const allFlags = this.doButton(gameContext, allID, allX, layerY, LAYER_BUTTON_WIDTH, LAYER_BUTTON_HEIGHT);
+    const allFlags = this.doButton(client, allID, allX, layerY, LAYER_BUTTON_WIDTH, LAYER_BUTTON_HEIGHT);
 
     if(allFlags & IM_FLAG.CLICKED) {
         this.editor.resetLayerStates();
@@ -343,23 +342,23 @@ MapEditorInterface.prototype.drawTileEditor = function(gameContext, display) {
 
     const autoX = toolsX;
     const autoID = toolButtonID++;
-    const autoFlags = this.doButton(gameContext, autoID, autoX, toolsY, LAYER_BUTTON_WIDTH, LAYER_BUTTON_HEIGHT);
+    const autoFlags = this.doButton(client, autoID, autoX, toolsY, LAYER_BUTTON_WIDTH, LAYER_BUTTON_HEIGHT);
 
     const invertX = toolsX + LAYER_BUTTON_WIDTH;
     const invertID = toolButtonID++;
-    const invertFlags = this.doButton(gameContext, invertID, invertX, toolsY, LAYER_BUTTON_WIDTH, LAYER_BUTTON_HEIGHT);
+    const invertFlags = this.doButton(client, invertID, invertX, toolsY, LAYER_BUTTON_WIDTH, LAYER_BUTTON_HEIGHT);
     
     const eraserX = invertX + LAYER_BUTTON_WIDTH;
     const eraserID = toolButtonID++;
-    const eraserFlags = this.doButton(gameContext, eraserID, eraserX, toolsY, LAYER_BUTTON_WIDTH, LAYER_BUTTON_HEIGHT);
+    const eraserFlags = this.doButton(client, eraserID, eraserX, toolsY, LAYER_BUTTON_WIDTH, LAYER_BUTTON_HEIGHT);
 
     const randomX = eraserX + LAYER_BUTTON_WIDTH;
     const randomID = toolButtonID++;
-    const randomFlags = this.doButton(gameContext, randomID, randomX, toolsY, LAYER_BUTTON_WIDTH, LAYER_BUTTON_HEIGHT);
+    const randomFlags = this.doButton(client, randomID, randomX, toolsY, LAYER_BUTTON_WIDTH, LAYER_BUTTON_HEIGHT);
 
     const jumpX = randomX + LAYER_BUTTON_WIDTH;
     const jumpID = toolButtonID++;
-    const jumpFlags = this.doButton(gameContext, jumpID, jumpX, toolsY, LAYER_BUTTON_WIDTH, LAYER_BUTTON_HEIGHT);
+    const jumpFlags = this.doButton(client, jumpID, jumpX, toolsY, LAYER_BUTTON_WIDTH, LAYER_BUTTON_HEIGHT);
     
     if(autoFlags & IM_FLAG.CLICKED) {
         this.editor.toggleAutotiling();
@@ -414,7 +413,7 @@ MapEditorInterface.prototype.onImmediate = function(gameContext, display) {
     }
 
     if(cursor.isButtonHeld(MOUSE_BUTTON.RIGHT)) {
-        const { x, y } = getCursorTile(gameContext);
+        const { x, y } = gameContext.getTileAtCursor();
 
         if(this.lastUseX !== -1 && this.lastUseY !== -1) {
             const tileCount = fillTileLine(this.lastUseX, this.lastUseY, x, y, MAX_CURSOR_TILES_PER_FRAME, this.cursorTilesPerFrame);

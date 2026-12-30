@@ -1,7 +1,6 @@
 import { Display } from "./display.js";
 import { isRectangleRectangleIntersect } from "../math/math.js";
 import { Camera2D } from "../camera/camera2D.js";
-import { Renderer2D } from "./renderer2D.js";
 import { MOUSE_BUTTON } from "../client/input_constants.js";
 
 export const CameraContext = function(id) {

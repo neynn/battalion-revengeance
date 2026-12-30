@@ -1,3 +1,5 @@
+import { createLayout } from "../../engine/ui/parser.js";
+
 export const mRegenerateLines = function(lines, context, text, maxWidth) {
     const words = text.split(' ');
     let line = '';
@@ -32,4 +34,15 @@ export const getFrameIndex = function(timestamp, frames, frameTime) {
 
 export const isDrawTime = function(timestamp, between, frameTime) {
     return getFrameIndex(timestamp, between, frameTime) === 0;
+}
+
+export const parseLayout = function(gameContext, uiContext, layoutID) {
+    const { uiManager, textureRegistry, gameWindow } = gameContext;
+    const layout = uiManager.getLayout(layoutID);
+
+    if(layout) {
+        createLayout(textureRegistry, gameWindow, uiContext, layout);
+    }
+
+    uiManager.addContext(uiContext);
 }

@@ -6,16 +6,16 @@ import { InputRouter } from "./inputRouter.js";
 import { MusicPlayer } from "./music/musicPlayer.js";
 
 export const Client = function() {
-    this.router = new InputRouter();
     this.keyboard = new Keyboard();
     this.cursor = new Cursor();
+    this.router = new InputRouter(this.keyboard, this.cursor);
     this.socket = new Socket();
     this.musicPlayer = new MusicPlayer();
     this.soundPlayer = new SoundPlayer();
 }
 
-Client.prototype.exit = function(gameContext) {
-    this.router.clear(gameContext);
+Client.prototype.exit = function() {
+    this.router.clear();
     this.keyboard.exit();
     this.cursor.events.muteAll();
     this.socket.events.muteAll();
@@ -26,7 +26,7 @@ Client.prototype.exit = function(gameContext) {
 Client.prototype.update = function() {
     this.musicPlayer.update();
     this.cursor.update();
-    this.router.updateTriggers(this.keyboard, this.cursor);
+    this.router.updateTriggers();
 }
 
 Client.prototype.updateLate = function() {

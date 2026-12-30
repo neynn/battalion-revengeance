@@ -1,6 +1,7 @@
 import { DEFAULT_IMAGE_TYPE } from "../../engine_constants.js";
 import { EventEmitter } from "../../events/eventEmitter.js";
 import { PathHandler } from "../pathHandler.js";
+import { requestBitmap } from "./bitmap.js";
 import { ImageResource } from "./imageResource.js";
 import { Texture } from "./texture.js";
 
@@ -20,20 +21,6 @@ TextureRegistry.EVENT = {
 
 TextureRegistry.INVALID_ID = -1;
 TextureRegistry.EMPTY_TEXTURE = new Texture(TextureRegistry.INVALID_ID, "EMPTY_TEXTURE", "");
-
-TextureRegistry.prototype.requestBitmap = function(path) {
-    return fetch(path)
-    .then((response) => {
-        if(response.ok) {
-            return response.blob();
-        }
-
-        return Promise.reject("File could not be fetched!");
-    })
-    .then((blob) => createImageBitmap(blob))
-    .then((bitmap) => Promise.resolve(bitmap))
-    .catch((error) => Promise.reject(error));
-}
 
 TextureRegistry.prototype.getKBUsed = function() {
     return Math.ceil(this.getBytesUsed() / 1024);
@@ -76,7 +63,7 @@ TextureRegistry.prototype.loadTexture = function(textureID) {
 
     image.state = ImageResource.STATE.LOADING;
 
-    this.requestBitmap(texture.path)
+    requestBitmap(texture.path)
     .then((bitmap) => {
         const { width, height } = bitmap;
 

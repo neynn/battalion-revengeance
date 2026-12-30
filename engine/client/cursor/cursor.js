@@ -54,7 +54,7 @@ Cursor.EVENT = {
     SCROLL: "SCROLL"
 };
 
-Cursor.prototype.update = function(router) {
+Cursor.prototype.update = function() {
     for(let i = 0; i < MOUSE_BUTTON._COUNT; i++) {
         const button = this.buttons[i];
         const clicks = button.update();

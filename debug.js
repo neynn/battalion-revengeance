@@ -1,4 +1,3 @@
-import { getCursorTile } from "./engine/camera/contextHelper.js";
 import { Renderer2D } from "./engine/renderer/renderer2D.js";
 import { INPUT_TRIGGER } from "./src/enums.js";
 
@@ -6,7 +5,7 @@ export const drawWindowDebug = function(gContext, gTimer, gWindow) {
     const { textureRegistry, textureLoader, uiManager, contextManager } = gContext;
     const { context } = gWindow.display;
     const { smoothFPS, targetFPS } = gTimer;
-    const { x, y } = getCursorTile(gContext);
+    const { x, y } = gContext.getTileAtCursor();
     const fps = Math.round(smoothFPS);
     const delta = targetFPS - fps;
 
@@ -41,7 +40,7 @@ export const addDebugKeybinds = function(gContext, gWindow) {
     const { client, uiManager, contextManager } = gContext;
     const { router } = client;
 
-    router.useConfig(gContext, "DEBUG", INPUT_TRIGGER);
+    router.useConfig("DEBUG", INPUT_TRIGGER);
     router.on(INPUT_TRIGGER.DEBUG_MAP, () => Renderer2D.DEBUG.WORLD = !Renderer2D.DEBUG.WORLD);
     router.on(INPUT_TRIGGER.DEBUG_CONTEXT, () => contextManager.debug = !contextManager.debug);
     router.on(INPUT_TRIGGER.DEBUG_INTERFACE, () => uiManager.debug = !uiManager.debug);

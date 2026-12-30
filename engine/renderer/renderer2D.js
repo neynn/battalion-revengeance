@@ -220,8 +220,7 @@ Renderer2D.prototype.drawTileBuffer = function(camera, tileManager, context, buf
     return count;
 }
 
-Renderer2D.prototype.drawSpriteLayer = function(gameContext, camera, display, layerID) {
-    const { timer, spriteManager } = gameContext;
+Renderer2D.prototype.drawSpriteLayer = function(spriteManager, timer, camera, display, layerID) {
     const { realTime, deltaTime } = timer;
     const viewportLeftEdge = camera.getWorldX();
     const viewportTopEdge = camera.getWorldY();
@@ -250,8 +249,7 @@ Renderer2D.prototype.drawSpriteLayer = function(gameContext, camera, display, la
     return count;
 }
 
-Renderer2D.prototype.drawSortedSpriteLayer = function(gameContext, camera, display, layerID) {
-    const { timer, spriteManager } = gameContext;
+Renderer2D.prototype.drawSortedSpriteLayer = function(spriteManager, timer, camera, display, layerID) {
     const { realTime, deltaTime } = timer;
     const viewportLeftEdge = camera.getWorldX();
     const viewportTopEdge = camera.getWorldY();

@@ -99,7 +99,7 @@ ContextManager.prototype.getCollidedContext = function(mouseX, mouseY, mouseRang
     return null;
 }
 
-ContextManager.prototype.updateDragStates = function(cursor) {
+ContextManager.prototype.updateCursorInput = function(cursor) {
     const { positionX, positionY, radius } = cursor;
 
     for(let i = this.contexts.length - 1; i >= 0; i--) {

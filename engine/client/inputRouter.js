@@ -1,7 +1,7 @@
+import { KEY, getButtonByCode, getKeyByCode, MOUSE_BUTTON } from "./input_constants.js";
 import { Cursor } from "./cursor/cursor.js";
-import { getKeyByCode, MOUSE_BUTTON } from "./input_constants.js";
+import { Keyboard } from "./keyboard.js";
 import { InputBind } from "./inputBind.js";
-import { KEY, getButtonByCode } from "./input_constants.js";
 
 const charToCondition = function(key) {
     switch(key) {
@@ -17,12 +17,20 @@ const NOT_TRIGGERED = 0;
 const TRIGGERED = 1;
 const MAX_COMMANDS = 100;
 
-export const InputRouter = function() {
+/**
+ * 
+ * @param {Keyboard} keyboard 
+ * @param {Cursor} cursor 
+ */
+export const InputRouter = function(keyboard, cursor) {
     this.keybinds = {};
     this.binds = [];
     this.commands = new Uint8Array(MAX_COMMANDS);
     this.commandCallbacks = new Map();
     this.usedKeys = new Set();
+
+    this.keyboard = keyboard;
+    this.cursor = cursor;
 }
 
 InputRouter.prototype.triggerCommand = function(commandID) {
@@ -39,7 +47,7 @@ InputRouter.prototype.triggerCommand = function(commandID) {
     }
 }
 
-InputRouter.prototype.updateTriggers = function(keyboard, cursor) {
+InputRouter.prototype.updateTriggers = function() {
     for(let i = 0; i < MAX_COMMANDS; i++) {
         this.commands[i] = NOT_TRIGGERED;
     } 
@@ -51,13 +59,13 @@ InputRouter.prototype.updateTriggers = function(keyboard, cursor) {
             case InputBind.CONDITION.DOWN: {
                 switch(type) {
                     case InputBind.TYPE.KEY: {
-                        if(keyboard.isKeyPressed(keyID)) {
+                        if(this.keyboard.isKeyPressed(keyID)) {
                             this.triggerCommand(commandID);
                         }
                         break;
                     }
                     case InputBind.TYPE.BUTTON: {
-                        if(cursor.isButtonPressed(keyID)) {
+                        if(this.cursor.isButtonPressed(keyID)) {
                             this.triggerCommand(commandID);
                         }
                         break;
@@ -68,13 +76,13 @@ InputRouter.prototype.updateTriggers = function(keyboard, cursor) {
             case InputBind.CONDITION.UP: {
                 switch(type) {
                     case InputBind.TYPE.KEY: {
-                        if(keyboard.isKeyReleased(keyID)) {
+                        if(this.keyboard.isKeyReleased(keyID)) {
                             this.triggerCommand(commandID);
                         }
                         break;
                     }
                     case InputBind.TYPE.BUTTON: {
-                        if(cursor.isButtonReleased(keyID)) {
+                        if(this.cursor.isButtonReleased(keyID)) {
                             this.triggerCommand(commandID);
                         }
                         break;
@@ -85,13 +93,13 @@ InputRouter.prototype.updateTriggers = function(keyboard, cursor) {
             case InputBind.CONDITION.HOLD: {
                 switch(type) {
                     case InputBind.TYPE.KEY: {
-                        if(keyboard.isKeyHeld(keyID)) {
+                        if(this.keyboard.isKeyHeld(keyID)) {
                             this.triggerCommand(commandID);
                         }
                         break;
                     }
                     case InputBind.TYPE.BUTTON: {
-                        if(cursor.isButtonHeld(keyID)) {
+                        if(this.cursor.isButtonHeld(keyID)) {
                             this.triggerCommand(commandID);
                         }
                         break;
@@ -102,7 +110,7 @@ InputRouter.prototype.updateTriggers = function(keyboard, cursor) {
             case InputBind.CONDITION.M_CLICK: {
                 switch(type) {
                     case InputBind.TYPE.BUTTON: {
-                        if(cursor.isButtonClicked(keyID)) {
+                        if(this.cursor.isButtonClicked(keyID)) {
                             this.triggerCommand(commandID);
                         }
                         break;
@@ -121,12 +129,9 @@ InputRouter.prototype.isTriggered = function(commandID) {
     return this.commands[commandID] === TRIGGERED;
 }
 
-InputRouter.prototype.clear = function(gameContext) {
-    const { client } = gameContext;
-    const { keyboard } = client;
-
+InputRouter.prototype.clear = function() {
     for(const key of this.usedKeys) {
-        keyboard.free(key);
+        this.keyboard.free(key);
     }
 
     this.binds.length = 0;
@@ -135,9 +140,7 @@ InputRouter.prototype.clear = function(gameContext) {
     this.usedKeys.clear();
 }
 
-InputRouter.prototype.useConfig = function(gameContext, tableID, commandTable) {
-    const { client } = gameContext;
-    const { keyboard } = client;
+InputRouter.prototype.useConfig = function(tableID, commandTable) {
     const keybinds = this.keybinds[tableID];
 
     if(!keybinds) {
@@ -166,7 +169,7 @@ InputRouter.prototype.useConfig = function(gameContext, tableID, commandTable) {
     }
 
     for(const key of this.usedKeys) {
-        keyboard.reserve(key);
+        this.keyboard.reserve(key);
     }
 } 
 

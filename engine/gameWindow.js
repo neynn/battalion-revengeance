@@ -1,4 +1,6 @@
+import { ContextManager } from "./renderer/contextManager.js";
 import { Display } from "./renderer/display.js";
+import { UIManager } from "./ui/uiManager.js";
 
 export const GameWindow = function() {
     this.isResizeQueued = false;
@@ -12,10 +14,13 @@ export const GameWindow = function() {
     this.display.toDocument();
 }
 
-GameWindow.prototype.update = function(gameContext) {
+/**
+ * 
+ * @param {UIManager} uiManager 
+ * @param {ContextManager} contextManager 
+ */
+GameWindow.prototype.update = function(uiManager, contextManager) {
     if(window.innerWidth !== this.width || window.innerHeight !== this.height) {
-        const { uiManager, contextManager } = gameContext;
-
         this.width = window.innerWidth;
         this.height = window.innerHeight;
 

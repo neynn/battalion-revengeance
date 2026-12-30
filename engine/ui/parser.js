@@ -1,3 +1,4 @@
+import { GameWindow } from "../gameWindow.js";
 import { TextStyle } from "../graphics/textStyle.js";
 import { SHAPE } from "../math/constants.js";
 import { TextureRegistry } from "../resources/texture/textureRegistry.js";
@@ -7,6 +8,7 @@ import { Container } from "./elements/container.js";
 import { Icon } from "./elements/icon.js";
 import { Scrollbar } from "./elements/scrollbar.js";
 import { TextElement } from "./elements/textElement.js";
+import { UIContext } from "./uiContext.js";
 import { UIElement } from "./uiElement.js";
 
 const ELEMENT_TYPE = {
@@ -143,8 +145,14 @@ const createElement = function(textureRegistry, config, DEBUG_NAME) {
     }
 }
 
-const createLayout = function(gameContext, uiContext, layout) {
-    const { textureRegistry, gameWindow } = gameContext;
+/**
+ * 
+ * @param {TextureRegistry} textureRegistry 
+ * @param {GameWindow} gameWindow 
+ * @param {UIContext} uiContext 
+ * @param {object} layout 
+ */
+export const createLayout = function(textureRegistry, gameWindow, uiContext, layout) {
     const windowWidth = gameWindow.width;
     const windowHeight = gameWindow.height;
 
@@ -182,15 +190,4 @@ const createLayout = function(gameContext, uiContext, layout) {
 
     uiContext.refreshRoots();
     uiContext.onWindowResize(windowWidth, windowHeight);
-}
-
-export const parseLayout = function(gameContext, uiContext, layoutID) {
-    const { uiManager } = gameContext;
-    const layout = uiManager.getLayout(layoutID);
-
-    if(layout) {
-        createLayout(gameContext, uiContext, layout);
-    }
-
-    uiManager.addContext(uiContext);
 }

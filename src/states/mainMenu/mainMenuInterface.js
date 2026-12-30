@@ -1,6 +1,6 @@
-import { parseLayout } from "../../../engine/ui/parser.js";
 import { UIContext } from "../../../engine/ui/uiContext.js";
 import { BattalionContext } from "../../battalionContext.js";
+import { parseLayout } from "../../ui/helpers.js";
 
 export const MainMenuInterface = function() {
     UIContext.call(this);

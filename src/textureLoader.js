@@ -1,8 +1,7 @@
 import { TextureRegistry } from "../engine/resources/texture/textureRegistry.js";
 import { ImageResource } from "../engine/resources/texture/imageResource.js";
-import { RecolorRegionTask } from "../engine/resources/textureTask/recolorRegionTask.js";
-import { ShadeTask } from "../engine/resources/textureTask/shadeTask.js";
-import { TextureTask } from "../engine/resources/textureTask/textureTask.js";
+import { RecolorRegionTask } from "../engine/resources/texture/task/recolorRegionTask.js";
+import { ShadeTask } from "../engine/resources/texture/task/shadeTask.js";
 
 /**
  * 
@@ -41,7 +40,7 @@ TextureLoader.prototype.update = function() {
     }
 }
 
-TextureLoader.prototype.addShadeTask = function(textureID, rect, target) {
+TextureLoader.prototype.addShadeTask = function(textureID, textureRegion, target) {
     const texture = this.textureRegistry.getTexture(textureID);
 
     if(!texture) {
@@ -60,7 +59,11 @@ TextureLoader.prototype.addShadeTask = function(textureID, rect, target) {
 
     target.state = ImageResource.STATE.LOADING;
 
-    this.tasks.push(new ShadeTask(source, target, rect));
+    const task = new ShadeTask(source, target);
+
+    task.copyRegion(textureRegion);
+
+    this.tasks.push(task);
     this.totalTasks++;
 }
 
@@ -79,8 +82,9 @@ TextureLoader.prototype.addRecolorTask = function(textureID, colorID, colorMap) 
             this.textureRegistry.loadTexture(textureID);
         }
 
-        const task = new RecolorRegionTask(source, target, texture.regions);
+        const task = new RecolorRegionTask(source, target);
 
+        task.texture = texture;
         task.colorID = colorID;
         task.colorMap = colorMap;
 

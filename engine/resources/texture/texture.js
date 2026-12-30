@@ -70,7 +70,7 @@ Texture.prototype.getImageVariant = function(index) {
         return this.resources[0];
     }
 
-    return this.resources[this.resourceTable[index]]
+    return this.resources[this.resourceTable[index]];
 }
 
 Texture.prototype.getOrCreateImageVariant = function(index) {
@@ -79,7 +79,7 @@ Texture.prototype.getOrCreateImageVariant = function(index) {
     }
 
     if(this.resourceTable[index] !== 0) {
-        return this.getImageVariant(index);
+        return this.resources[this.resourceTable[index]];
     }
 
     const image = new ImageResource();

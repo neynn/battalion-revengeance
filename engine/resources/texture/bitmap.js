@@ -1,5 +1,3 @@
-import { ImageResource } from "../texture/imageResource.js";
-
 export const recolorRect = function(buffer, bufferWidth, colorMap, frameX, frameY, frameW, frameH) {
     let rowStart = frameY * bufferWidth + frameX;
     let index = 0;
@@ -59,36 +57,16 @@ export const createEmptyImageData = function(width, height, bitmap, copyX, copyY
     return imageData;
 }
 
-/**
- * 
- * @param {ImageResource} source 
- * @param {ImageResource} target 
- */
-export const TextureTask = function(source, target) {
-    this.source = source;
-    this.target = target;
-    this.state = TextureTask.STATE.NOT_STARTED;
-}
-
-TextureTask.STATE = {
-    NOT_STARTED: 0,
-    RUNNING: 1,
-    FINISHED: 2
-};
-
-TextureTask.prototype.onExecute = function() {
-    this.state = TextureTask.STATE.FINISHED;
-}
-
-TextureTask.prototype.run = function() {
-    if(this.state === TextureTask.STATE.NOT_STARTED) {
-        if(this.source.state === ImageResource.STATE.LOADED) {
-            this.state = TextureTask.STATE.RUNNING;
-            this.onExecute();
+export const requestBitmap = function(path) {
+    return fetch(path)
+    .then((response) => {
+        if(response.ok) {
+            return response.blob();
         }
-    }
-}
 
-TextureTask.prototype.isFinished = function() {
-    return this.state === TextureTask.STATE.FINISHED || this.target.state === ImageResource.STATE.LOADED;
+        return Promise.reject("File could not be fetched!");
+    })
+    .then((blob) => createImageBitmap(blob))
+    .then((bitmap) => Promise.resolve(bitmap))
+    .catch((error) => Promise.reject(error));
 }

@@ -62,7 +62,7 @@ StoryUI.prototype.load = function(gameContext) {
 }
 
 StoryUI.prototype.onImmediate = function(gameContext, display) {
-    const { uiData, gameWindow, missionManager, typeRegistry, textRegistry, scenarioRegistry } = gameContext;
+    const { uiData, gameWindow, missionManager, typeRegistry, textRegistry, scenarioRegistry, client } = gameContext;
     const { currentChapter, currentMission, currentCampaign } = missionManager;
     const { width, height } = gameWindow;
     const { context } = display;
@@ -112,7 +112,7 @@ StoryUI.prototype.onImmediate = function(gameContext, display) {
                 drawTexture(chapterPlaque, display, plaqueX, drawY);
                 
                 if(this.doButton(
-                    gameContext,
+                    client,
                     CHAPTER_ID_REGION + i,
                     plaqueX,
                     drawY,
@@ -188,7 +188,7 @@ StoryUI.prototype.onImmediate = function(gameContext, display) {
                 const startTextX = startX + START_BUTTON_STYLE.halfWidth;
                 const startTextY = startY + START_BUTTON_STYLE.halfHeight;
                 const startFlags = this.doButton(
-                    gameContext,
+                    client,
                     2,
                     startX,
                     startY,
@@ -247,7 +247,7 @@ StoryUI.prototype.onImmediate = function(gameContext, display) {
                     drawTextureRegion(emblemTexture, emblem, display, drawX, emblemY);
 
                     if(this.doButton(
-                        gameContext,
+                        client,
                         MISSION_ID_REGION + i,
                         drawX,
                         emblemY,
@@ -280,7 +280,7 @@ StoryUI.prototype.onImmediate = function(gameContext, display) {
 }
 
 StoryUI.prototype.drawDifficulty = function(gameContext, display, screenX, screenY) {
-    const { uiData, textRegistry } = gameContext;
+    const { uiData, textRegistry, client } = gameContext;
     const { context } = display;
     const panelTexture = uiData.getTexture(UI_TEXTURE.STORY_PANELS);
 
@@ -309,7 +309,7 @@ StoryUI.prototype.drawDifficulty = function(gameContext, display, screenX, scree
     const hardID = DIFFICULTY_ID_REGION + 2;
 
     if(this.doButton(
-        gameContext,
+        client,
         easyID, 
         screenX,
         easyY,
@@ -320,7 +320,7 @@ StoryUI.prototype.drawDifficulty = function(gameContext, display, screenX, scree
     }
 
     if(this.doButton(
-        gameContext,
+        client,
         mediumID,
         screenX,
         mediumY,
@@ -331,7 +331,7 @@ StoryUI.prototype.drawDifficulty = function(gameContext, display, screenX, scree
     }
 
     if(this.doButton(
-        gameContext,
+        client,
         hardID,
         screenX,
         hardY,

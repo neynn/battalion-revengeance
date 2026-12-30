@@ -1,23 +1,29 @@
-import { ImageResource } from "../texture/imageResource.js";
-import { createEmptyImageData, TextureTask } from "./textureTask.js";
+import { createEmptyImageData } from "../bitmap.js";
+import { ImageResource } from "../imageResource.js";
+import { TextureRegion } from "../textureRegion.js";
+import { TextureTask } from "./textureTask.js";
 
 /**
  * 
  * @param {ImageResource} source 
  * @param {ImageResource} target 
- * @param {*} rect 
  */
-export const ShadeTask = function(source, target, rect) {
+export const ShadeTask = function(source, target) {
     TextureTask.call(this, source, target);
 
-    this.rect = rect;
+    this.targetRegion = new TextureRegion(0, 0, 0, 0);
 }
 
 ShadeTask.prototype = Object.create(TextureTask.prototype);
 ShadeTask.prototype.constructor = ShadeTask;
 
 ShadeTask.prototype.onExecute = function() {
-    const { x, y, w, h } = this.rect; 
+    if(this.targetRegion.isEmpty()) {
+        this.state = TextureTask.STATE.FINISHED;
+        return;
+    }
+
+    const { x, y, w, h } = this.targetRegion; 
     const imageData = createEmptyImageData(w, h, this.source.bitmap, x, y);
     const buffer = imageData.data;
 
@@ -47,4 +53,8 @@ ShadeTask.prototype.onExecute = function() {
         this.target.clear();
         this.state = TextureTask.STATE.FINISHED;
     });
+}
+
+ShadeTask.prototype.copyRegion = function(textureRegion) {
+    this.targetRegion.copy(textureRegion);
 }

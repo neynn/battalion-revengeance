@@ -1,3 +1,4 @@
+import { Client } from "../client/client.js";
 import { MouseButton } from "../client/cursor/mouseButton.js";
 import { MOUSE_BUTTON } from "../client/input_constants.js";
 import { Graph } from "../graphics/graph.js";
@@ -32,8 +33,17 @@ UIContext.prototype.constructor = UIContext;
 
 UIContext.prototype.onImmediate = function(gameContext, display) {}
 
-UIContext.prototype.doIcon = function(gameContext, widgetID, x, y, w, h) {
-    const { client } = gameContext;
+/**
+ * 
+ * @param {Client} client 
+ * @param {*} widgetID 
+ * @param {*} x 
+ * @param {*} y 
+ * @param {*} w 
+ * @param {*} h 
+ * @returns 
+ */
+UIContext.prototype.doIcon = function(client, widgetID, x, y, w, h) {
     const { cursor } = client;
     const isHovered = cursor.collidesRect(x, y, w, h);
     let flags = IM_FLAG.NONE;
@@ -47,8 +57,17 @@ UIContext.prototype.doIcon = function(gameContext, widgetID, x, y, w, h) {
     return flags;
 }
 
-UIContext.prototype.doButton = function(gameContext, widgetID, x, y, w, h) {
-    const { client } = gameContext;
+/**
+ * 
+ * @param {Client} client 
+ * @param {*} widgetID 
+ * @param {*} x 
+ * @param {*} y 
+ * @param {*} w 
+ * @param {*} h 
+ * @returns 
+ */
+UIContext.prototype.doButton = function(client, widgetID, x, y, w, h) {
     const { cursor } = client;
     const lmbFlags = cursor.getFlags(MOUSE_BUTTON.LEFT);
     const isHovered = cursor.collidesRect(x, y, w, h);

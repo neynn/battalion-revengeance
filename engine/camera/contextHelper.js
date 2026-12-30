@@ -1,17 +1,15 @@
+import { Cursor } from "../client/cursor/cursor.js";
 import { transformWorldToTile } from "../math/transform2D.js";
+import { ContextManager } from "../renderer/contextManager.js";
 
-const getContextAtMouse = function(gameContext) {
-    const { contextManager, client } = gameContext;
-    const { cursor } = client;
+/**
+ * 
+ * @param {Cursor} cursor 
+ * @param {ContextManager} contextManager 
+ * @returns 
+ */
+export const getCursorPosition = function(cursor, contextManager) {
     const context = contextManager.getCollidedContext(cursor.positionX, cursor.positionY, cursor.radius);
-
-    return context;
-}
-
-export const getCursorPosition = function(gameContext) {
-    const { client } = gameContext;
-    const { cursor } = client;
-    const context = getContextAtMouse(gameContext);
 
     if(!context) {
         return {
@@ -30,8 +28,14 @@ export const getCursorPosition = function(gameContext) {
     };
 }
 
-export const getCursorTile = function(gameContext) {
-    const context = getContextAtMouse(gameContext);
+/**
+ * 
+ * @param {Cursor} cursor 
+ * @param {ContextManager} contextManager 
+ * @returns 
+ */
+export const getCursorTile = function(cursor, contextManager) {
+    const context = contextManager.getCollidedContext(cursor.positionX, cursor.positionY, cursor.radius);
 
     if(!context) {
         return {
@@ -40,8 +44,6 @@ export const getCursorTile = function(gameContext) {
         }
     }
 
-    const { client } = gameContext;
-    const { cursor } = client;
     const { x, y } = context.getWorldPosition(cursor.positionX, cursor.positionY);
     const mouseTile = transformWorldToTile(x, y);
 

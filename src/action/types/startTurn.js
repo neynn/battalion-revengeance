@@ -1,6 +1,6 @@
 import { Action } from "../../../engine/action/action.js";
 import { ActionIntent } from "../../../engine/action/actionIntent.js";
-import { ACTION_TYPE, TRAIT_CONFIG, TRAIT_TYPE } from "../../enums.js";
+import { ACTION_TYPE, TRAIT_TYPE } from "../../enums.js";
 import { TeamManager } from "../../team/teamManager.js";
 import { ResolutionSystem } from "../../systems/combat.js";
 import { DeathActionVTable } from "./death.js";

@@ -130,7 +130,6 @@ DialogueHandler.prototype.hasDialogueChanged = function() {
     return hasChanged;
 }
 
-
 DialogueHandler.prototype.getCurrentEntry = function() {
     if(this.currentIndex < 0 || this.currentIndex >= this.currentDialogue.length) {
         return null;
@@ -173,16 +172,11 @@ DialogueHandler.prototype.showNextEntry = function(gameContext) {
         return;
     }
 
-    const { text, voice } = this.currentDialogue[this.currentIndex];
-    const { client, textRegistry } = gameContext;
-    const { soundPlayer } = client;
+    const { textRegistry } = gameContext;
+    const { text } = this.currentDialogue[this.currentIndex];
     const translation = textRegistry.getScenarioTranslation(text);
 
     this.fullText = translation;
-
-    if(voice) {
-        soundPlayer.play(voice);
-    }
 }
 
 DialogueHandler.prototype.reset = function() {

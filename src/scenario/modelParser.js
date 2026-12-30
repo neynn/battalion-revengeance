@@ -78,8 +78,7 @@ ScenarioModelParser.prototype.reset = function() {
 ScenarioModelParser.prototype.createDialogueEntry = function(config) {
     const {
         narrator = null,
-        text = null,
-        voice = null
+        text = null
     } = config;
 
     const dialogueEntry = new DialogueEntry();
@@ -88,7 +87,6 @@ ScenarioModelParser.prototype.createDialogueEntry = function(config) {
 
     dialogueEntry.narrator = narratorType;
     dialogueEntry.text = textID;
-    dialogueEntry.voice = voice;
 
     return dialogueEntry;
 }

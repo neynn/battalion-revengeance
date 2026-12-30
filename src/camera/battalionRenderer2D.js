@@ -51,7 +51,7 @@ BattalionRenderer2D.prototype = Object.create(Renderer2D.prototype);
 BattalionRenderer2D.prototype.constructor = BattalionRenderer2D;
 
 BattalionRenderer2D.prototype.render = function(gameContext, camera, display) {
-    const { client, world, tileManager, teamManager } = gameContext;
+    const { client, world, tileManager, teamManager, timer, spriteManager } = gameContext;
     const { round, turn, clientTeam } = teamManager;
     const { context } = display;
     const worldMap = world.getWorldMap();
@@ -91,7 +91,7 @@ BattalionRenderer2D.prototype.render = function(gameContext, camera, display) {
 
     overlays += this.drawSparseLayer(camera, tileManager, display, this.pathLayer);
     entities += this.drawEntities(gameContext, camera, display, worldMap);
-    gfx += this.drawSortedSpriteLayer(gameContext, camera, display, SPRITE_LAYER_TYPE.GFX);
+    gfx += this.drawSortedSpriteLayer(spriteManager, timer, camera, display, SPRITE_LAYER_TYPE.GFX);
     total += tiles + overlays + entities + buildings + gfx;
 
     //this.shadeScreen(camera, display, "#000000", 0.5);

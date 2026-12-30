@@ -1,4 +1,3 @@
-import { getCursorTile } from "../../engine/camera/contextHelper.js";
 import { BattalionActor } from "./battalionActor.js";
 import { INPUT_TRIGGER } from "../enums.js";
 
@@ -21,14 +20,14 @@ Spectator.prototype.load = function(gameContext) {
     const { client } = gameContext;
     const { router } = client;
     
-    router.useConfig(gameContext, "SPECTATOR", INPUT_TRIGGER);
+    router.useConfig("SPECTATOR", INPUT_TRIGGER);
 
     router.on(INPUT_TRIGGER.CLICK, () => {
         const { world } = gameContext;
         const worldMap = world.getWorldMap();
 
         if(worldMap) {
-            const { x, y } = getCursorTile(gameContext);
+            const { x, y } = gameContext.getTileAtCursor();
 
             this.onClick(gameContext, x, y);
         }

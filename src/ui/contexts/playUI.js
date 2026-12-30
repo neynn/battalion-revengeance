@@ -187,9 +187,9 @@ PlayUI.prototype.drawWorldTile = function(gameContext, display, tileX, tileY, sc
 }
 
 PlayUI.prototype.drawIcon = function(gameContext, iconID, display, screenX, screenY) {
-    const { uiData } = gameContext;
+    const { uiData, client } = gameContext;
     const iconTick = this.iconTick++;
-    const flags = this.doIcon(gameContext, ICON_ID_REGION + iconTick, screenX, screenY, ICON_WIDTH, ICON_HEIGHT);
+    const flags = this.doIcon(client, ICON_ID_REGION + iconTick, screenX, screenY, ICON_WIDTH, ICON_HEIGHT);
     let isCollided = false;
 
     drawTextureRegion(uiData.getTexture(UI_TEXTURE.ICONS), iconID, display, screenX, screenY);
@@ -227,9 +227,9 @@ PlayUI.prototype.drawMainHud = function(gameContext, display, screenX, screenY) 
     const menuID = MENU_ID_REGION + 1;
     const quitID = MENU_ID_REGION + 2;
     const endTurnID = MENU_ID_REGION + 3;
-    const undoFlags = this.doButton(gameContext, undoID, buttonX, buttonY,  HUD_BUTTON_STYLE.width, HUD_BUTTON_STYLE.height);
-    const menuFlags = this.doButton(gameContext, menuID, buttonX + 38, buttonY, HUD_BUTTON_STYLE.width, HUD_BUTTON_STYLE.height);
-    const quitFlags = this.doButton(gameContext, quitID, buttonX + 76, buttonY, HUD_BUTTON_STYLE.width, HUD_BUTTON_STYLE.height);
+    const undoFlags = this.doButton(client, undoID, buttonX, buttonY,  HUD_BUTTON_STYLE.width, HUD_BUTTON_STYLE.height);
+    const menuFlags = this.doButton(client, menuID, buttonX + 38, buttonY, HUD_BUTTON_STYLE.width, HUD_BUTTON_STYLE.height);
+    const quitFlags = this.doButton(client, quitID, buttonX + 76, buttonY, HUD_BUTTON_STYLE.width, HUD_BUTTON_STYLE.height);
 
     let undoButton = HUD_BUTTON.UNDO_ENABLED;
     let menuButton = HUD_BUTTON.MENU_ENABLED;
@@ -314,7 +314,7 @@ PlayUI.prototype.drawMainHud = function(gameContext, display, screenX, screenY) 
     let button = GENERIC_BUTTON_STYLE.disabled;
 
     const endTurnFlags = this.doButton(
-        gameContext,
+        client,
         endTurnID,
         endTurnX,
         endTurnY,
@@ -349,7 +349,7 @@ PlayUI.prototype.drawMainHud = function(gameContext, display, screenX, screenY) 
 }
 
 PlayUI.prototype.drawDialogueHud = function(gameContext, display, screenX, screenY) {
-    const { timer, uiData, dialogueHandler, typeRegistry, textRegistry, mapInspector } = gameContext;
+    const { timer, uiData, dialogueHandler, typeRegistry, textRegistry, mapInspector, client } = gameContext;
     const { letterIndex } = dialogueHandler;
     const dialogue = dialogueHandler.getCurrentEntry();
 
@@ -432,7 +432,7 @@ PlayUI.prototype.drawDialogueHud = function(gameContext, display, screenX, scree
     const nextID = DIALOGUE_ID_REGION + 1;
     
     if(this.doButton(
-        gameContext,
+        client,
         nextID,
         nextX,
         nextY,
@@ -443,7 +443,7 @@ PlayUI.prototype.drawDialogueHud = function(gameContext, display, screenX, scree
     }
 
     if(this.doButton(
-        gameContext,
+        client,
         skipID,
         skipX,
         skipY,

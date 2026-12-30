@@ -1,4 +1,3 @@
-import { getCursorTile } from "../../engine/camera/contextHelper.js";
 import { WorldMap } from "../../engine/map/worldMap.js";
 
 const tryInspectTile = function(gameContext, actor, tileX, tileY) {
@@ -233,7 +232,7 @@ MapInspector.prototype.inspect = function(gameContext, actor, tileX, tileY) {
 }
 
 MapInspector.prototype.updateHover = function(gameContext) {
-    const { x, y } = getCursorTile(gameContext);
+    const { x, y } = gameContext.getTileAtCursor();
 
     this.hasEntityBeenRemoved = false;
     this.hasTileChanged = false;

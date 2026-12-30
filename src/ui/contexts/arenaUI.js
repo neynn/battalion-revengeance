@@ -37,32 +37,32 @@ ArenaUI.prototype.onImmediate = function(gameContext, display) {
     const backX = 0;
     const backY = 0;
     const backID = BUTTON_ID_REGION;
-    const backFlags = this.doButton(gameContext, backID, backX, backY, GENERIC_BUTTON_STYLE.width, GENERIC_BUTTON_STYLE.height);
+    const backFlags = this.doButton(client, backID, backX, backY, GENERIC_BUTTON_STYLE.width, GENERIC_BUTTON_STYLE.height);
     
     const connectX = 0;
     const connectY = GENERIC_BUTTON_STYLE.height;
     const connectID = BUTTON_ID_REGION + 1;
-    const connectFlags = this.doButton(gameContext, connectID, connectX, connectY, GENERIC_BUTTON_STYLE.width, GENERIC_BUTTON_STYLE.height);
+    const connectFlags = this.doButton(client, connectID, connectX, connectY, GENERIC_BUTTON_STYLE.width, GENERIC_BUTTON_STYLE.height);
   
     const joinX = 0;
     const joinY = GENERIC_BUTTON_STYLE.height * 2;
     const joinID = BUTTON_ID_REGION + 2;
-    const joinFlags = this.doButton(gameContext, joinID, joinX, joinY, GENERIC_BUTTON_STYLE.width, GENERIC_BUTTON_STYLE.height);
+    const joinFlags = this.doButton(client, joinID, joinX, joinY, GENERIC_BUTTON_STYLE.width, GENERIC_BUTTON_STYLE.height);
   
     const createX = 0;
     const createY = GENERIC_BUTTON_STYLE.height * 3;
     const createID = BUTTON_ID_REGION + 3;
-    const createFlags = this.doButton(gameContext, createID, createX, createY, GENERIC_BUTTON_STYLE.width, GENERIC_BUTTON_STYLE.height);
+    const createFlags = this.doButton(client, createID, createX, createY, GENERIC_BUTTON_STYLE.width, GENERIC_BUTTON_STYLE.height);
   
     const leaveX = 0;
     const leaveY = GENERIC_BUTTON_STYLE.height * 4;
     const leaveID = BUTTON_ID_REGION + 4;
-    const leaveFlags = this.doButton(gameContext, leaveID, leaveX, leaveY, GENERIC_BUTTON_STYLE.width, GENERIC_BUTTON_STYLE.height);
+    const leaveFlags = this.doButton(client, leaveID, leaveX, leaveY, GENERIC_BUTTON_STYLE.width, GENERIC_BUTTON_STYLE.height);
   
     const startX = 0;
     const startY = GENERIC_BUTTON_STYLE.height * 5;
     const startID = BUTTON_ID_REGION + 5;
-    const startFlags = this.doButton(gameContext, startID, startX, startY, GENERIC_BUTTON_STYLE.width, GENERIC_BUTTON_STYLE.height);
+    const startFlags = this.doButton(client, startID, startX, startY, GENERIC_BUTTON_STYLE.width, GENERIC_BUTTON_STYLE.height);
   
     let backButton = GENERIC_BUTTON_STYLE.enabled;
     let connectButton = GENERIC_BUTTON_STYLE.enabled;

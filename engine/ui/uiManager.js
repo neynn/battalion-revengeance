@@ -1,3 +1,5 @@
+import { MOUSE_BUTTON } from "../client/input_constants.js";
+
 export const UIManager = function() {
     this.layouts = {};
     this.contexts = [];
@@ -10,9 +12,7 @@ UIManager.prototype.load = function(layouts) {
     }
 }
 
-UIManager.prototype.update = function(gameContext) {
-    const { client, timer } = gameContext;
-    const { cursor } = client;
+UIManager.prototype.update = function(cursor, timer) {
     const { positionX, positionY, radius } = cursor;
     const { deltaTime, realTime } = timer;
     let isCollided = false;
@@ -77,7 +77,11 @@ UIManager.prototype.getContextByID = function(id) {
     return null;
 }
 
-UIManager.prototype.onClick = function(cursor) {
+UIManager.prototype.updateCursorInput = function(cursor) {
+    if(!cursor.isButtonClicked(MOUSE_BUTTON.LEFT)) {
+        return;
+    }
+
     for(let i = this.contexts.length - 1; i >= 0; i--) {
         const { previousHot, clickCallbacks } = this.contexts[i];
 

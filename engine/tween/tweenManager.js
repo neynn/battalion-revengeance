@@ -4,9 +4,7 @@ export const TweenManager = function() {
     this.tweens = [];
 }
 
-TweenManager.prototype.update = function(gameContext) {
-    const { timer } = gameContext;
-    const { deltaTime } = timer;
+TweenManager.prototype.update = function(gameContext, deltaTime) {
     let isTweened = false;
 
     for(let i = 0; i < this.tweens.length; i++) {

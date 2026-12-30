@@ -1,6 +1,6 @@
-import { ImageResource } from "../texture/imageResource.js";
-import { createImageData, recolorRect, TextureTask } from "./textureTask.js";
-
+import { ImageResource } from "../imageResource.js";
+import { TextureTask } from "./textureTask.js";
+import { createImageData, recolorRect } from "../bitmap.js";
 /**
  * 
  * @param {ImageResource} source 
@@ -9,8 +9,8 @@ import { createImageData, recolorRect, TextureTask } from "./textureTask.js";
 export const RecolorWholeTask = function(source, target) {
     TextureTask.call(this, source, target);
 
-    this.colorID = null;
-    this.colorMap = null;
+    this.colorID = 0;
+    this.colorMap = {};
 }
 
 RecolorWholeTask.prototype = Object.create(TextureTask.prototype);

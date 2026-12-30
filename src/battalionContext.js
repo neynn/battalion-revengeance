@@ -1,4 +1,3 @@
-import { ClientGameContext } from "../engine/clientGameContext.js";
 import { LANGUAGE, LAYER_TYPE, SPRITE_LAYER_TYPE } from "./enums.js";
 import { MainMenuState } from "./states/mainMenu/mainMenu.js";
 import { MapEditorState } from "./states/mapEditor/mapEditorState.js";
@@ -17,9 +16,33 @@ import { BrevRouter } from "./action/brevRouter.js";
 import { MapInspector } from "./map/mapInspector.js";
 import { BrevEventManager } from "./event/brevEventManager.js";
 import { DialogueHandler } from "./dialogue/dialogueHandler.js";
+import { TextureLoader } from "./textureLoader.js";
+import { Client } from "../engine/client/client.js";
+import { World } from "../engine/world/world.js";
+import { ContextManager } from "../engine/renderer/contextManager.js";
+import { TextureRegistry } from "../engine/resources/texture/textureRegistry.js";
+import { SpriteManager } from "../engine/sprite/spriteManager.js";
+import { TileManager } from "../engine/tile/tileManager.js";
+import { UIManager } from "../engine/ui/uiManager.js";
+import { FontHandler } from "../engine/resources/font/fontHandler.js";
+import { StateMachine } from "../engine/state/stateMachine.js";
+import { TweenManager } from "../engine/tween/tweenManager.js";
+import { getCursorTile } from "../engine/camera/contextHelper.js";
 
 export const BattalionContext = function(gTimer, gWindow) {
-    ClientGameContext.call(this, gTimer, gWindow);
+    this.timer = gTimer;
+    this.gameWindow = gWindow;
+
+    this.client = new Client();
+    this.world = new World();
+    this.contextManager = new ContextManager(window.innerWidth, window.innerHeight);
+    this.textureRegistry = new TextureRegistry();
+    this.spriteManager = new SpriteManager(this.textureRegistry);
+    this.tileManager = new TileManager();
+    this.uiManager = new UIManager();
+    this.fonts = new FontHandler();
+    this.states = new StateMachine(this);
+    this.tweenManager = new TweenManager();
 
     this.eventRegistry = new BrevEventManager();
     this.mapInspector = new MapInspector();
@@ -33,6 +56,7 @@ export const BattalionContext = function(gTimer, gWindow) {
     this.scenarioRegistry = new ScenarioRegistry();
     this.dialogueHandler = new DialogueHandler();
     this.uiData = new UIData(this.textureRegistry);
+    this.textureLoader = new TextureLoader(this.textureRegistry);
     this.debugMode = false;
 }
 
@@ -42,9 +66,6 @@ BattalionContext.STATE = {
     MAIN_MENU: "MAIN_MENU",
     MAP_EDITOR: "MAP_EDITOR"
 };
-
-BattalionContext.prototype = Object.create(ClientGameContext.prototype);
-BattalionContext.prototype.constructor = BattalionContext;
 
 BattalionContext.prototype.init = function(resources) {
     this.textureRegistry.createTextures(resources.spriteTextures);
@@ -83,7 +104,13 @@ BattalionContext.prototype.init = function(resources) {
     this.states.setNextState(this, BattalionContext.STATE.MAIN_MENU);
 }
 
-BattalionContext.prototype.onExit = function() {
+BattalionContext.prototype.exit = function() {
+    this.client.exit();
+    this.world.exit();
+    this.contextManager.exit();
+    this.spriteManager.exit();
+    this.uiManager.exit();
+    this.tweenManager.exit();
     this.teamManager.exit();
     this.spriteRegistry.exit(this);
     this.missionManager.exit();
@@ -92,4 +119,9 @@ BattalionContext.prototype.onExit = function() {
     this.textRegistry.exit();
     this.eventRegistry.exit();
     this.dialogueHandler.exit();
+    this.textureLoader.exit();
+}
+
+BattalionContext.prototype.getTileAtCursor = function() {
+    return getCursorTile(this.client.cursor, this.contextManager);
 }

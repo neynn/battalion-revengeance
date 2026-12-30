@@ -21,7 +21,7 @@ const gameLoop = function(timestamp) {
     gameTimer.beginFrame(timestamp);
 
     //Work
-    gameWindow.update(gameContext);
+    gameWindow.update(gameContext.uiManager, gameContext.contextManager);
     gameContext.textureLoader.update();
 
     if(!gameContext.debugMode) {
@@ -41,16 +41,17 @@ const gameLoop = function(timestamp) {
 
         //Input and controller reaction.
         gameContext.client.update();
-        gameContext.updateInputs();
-        gameContext.uiManager.update(gameContext);
+        gameContext.uiManager.updateCursorInput(gameContext.client.cursor);
+        gameContext.contextManager.updateCursorInput(gameContext.client.cursor);
+        gameContext.uiManager.update(gameContext.client.cursor, gameTimer);
         gameContext.mapInspector.updateHover(gameContext);
         gameContext.world.update(gameContext);
 
         //Render
         gameContext.dialogueHandler.update(gameContext);
-        gameContext.tweenManager.update(gameContext);
-        gameContext.spriteManager.update(gameContext);
-        gameContext.tileManager.update(gameContext);
+        gameContext.tweenManager.update(gameContext, gameTimer.deltaTime);
+        gameContext.spriteManager.update(gameTimer.realTime);
+        gameContext.tileManager.update(gameTimer.realTime);
         
         gameWindow.display.clear();
         gameWindow.display.save();
