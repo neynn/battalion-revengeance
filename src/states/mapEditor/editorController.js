@@ -134,12 +134,7 @@ EditorController.prototype.scrollTool = function(gameContext, direction, gui) {
 EditorController.prototype.useTool = function(gameContext, tileX, tileY) {
     switch(this.currentTab) {
         case EditorController.TAB_TYPE.TILE: {
-            if(this.editor.isErasing()) {
-                this.editor.erase(gameContext, tileX, tileY);
-            } else {
-                this.editor.paint(gameContext, tileX, tileY);
-            }
-
+            this.editor.useBrush(gameContext, tileX, tileY);
             break;
         }
         default: {

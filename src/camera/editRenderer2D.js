@@ -1,6 +1,7 @@
+import { Brush } from "../../engine/map/editor/brush.js";
 import { MapEditor } from "../../engine/map/editor/mapEditor.js";
+import { WorldMap } from "../../engine/map/worldMap.js";
 import { Renderer2D } from "../../engine/renderer/renderer2D.js";
-import { TileManager } from "../../engine/tile/tileManager.js";
 import { LAYER_TYPE, OTHER_FORM, TILE_SHAPE } from "../enums.js";
 import { EditorController } from "../states/mapEditor/editorController.js";
 import { BattalionRenderer2D } from "./battalionRenderer2D.js";
@@ -69,9 +70,9 @@ EditRenderer2D.prototype.render = function(gameContext, camera, display) {
 
 EditRenderer2D.prototype.drawHoverTile = function(gameContext, camera, display) {
     const { context } = display;
-    const { id, name, width, height, forms } = this.controller.editor.brush;
+    const { id, name, width, height, forms, mode } = this.controller.editor.brush;
 
-    if(id === TileManager.TILE_ID.INVALID) {
+    if(mode === Brush.MODE.NONE) {
         return;
     }
 
@@ -93,7 +94,13 @@ EditRenderer2D.prototype.drawHoverTile = function(gameContext, camera, display) 
             const screenX = camera.getScreenX(j);
             const screenY = camera.getScreenY(i);
 
-            this.drawTileType(gameContext, id, forms[0], forms[1], forms[2], context, screenX, screenY, 1, 1);
+            //Depending on the mode, either the empty tile or the correct tile is drawn!
+            if(mode === Brush.MODE.ERASE) {
+                this.drawTileShapeScaled(tileManager, TILE_SHAPE.NONE, 0, context, screenX, screenY, 1, 1);
+            } else {
+                this.drawTileType(gameContext, id, forms[0], forms[1], forms[2], context, screenX, screenY, 1, 1);
+            }
+            
             this.drawTileShape(tileManager, TILE_SHAPE.OTHER, OTHER_FORM.JAMMER, context, screenX, screenY);
 
             context.fillText(name, screenX + this.halfTileWidth, screenY);

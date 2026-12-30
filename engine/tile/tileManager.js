@@ -13,11 +13,6 @@ export const TileManager = function() {
     this.tileShapes = [];
 }
 
-TileManager.TILE_ID = {
-    EMPTY: 0,
-    INVALID: -1
-};
-
 TileManager.prototype.update = function(realTime) {
     for(let i = 0; i < this.activeAnimations.length; i++) {
         this.activeAnimations[i].update(realTime);

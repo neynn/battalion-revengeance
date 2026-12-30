@@ -1,15 +1,23 @@
 import { MAX_TILE_SHAPES } from "../../engine_constants.js";
-import { TileManager } from "../../tile/tileManager.js";
+import { WorldMap } from "../worldMap.js";
 
 export const Brush = function() {
-    this.id = TileManager.TILE_ID.INVALID;
+    this.id = WorldMap.EMPTY_TILE_ID;
     this.forms = new Uint8Array(MAX_TILE_SHAPES);
     this.name = "";
-    this.previousID = TileManager.TILE_ID.INVALID;
+    this.previousID = WorldMap.EMPTY_TILE_ID;
     this.previousName = "";
+    this.previousMode = Brush.MODE.NONE;
     this.width = 0;
     this.height = 0;
+    this.mode = Brush.MODE.NONE;
 }
+
+Brush.MODE = {
+    NONE: 0,
+    PAINT: 1,
+    ERASE: 2
+};
 
 Brush.prototype.setSize = function(width, height) {
     this.width = width;
@@ -22,52 +30,48 @@ Brush.prototype.copyForms = function(forms) {
     }
 }
 
-Brush.prototype.setBrush = function(id, name) {
-    switch(id) {
-        case TileManager.TILE_ID.INVALID: {
-            this.reset();
-            break;
-        }
-        case TileManager.TILE_ID.EMPTY: {
-            this.enableEraser();
-            break;
-        }
-        default: {
-            this.id = id;
-            this.name = name;
-            break;
-        }
-    }
-}
-
 Brush.prototype.recordPrevious = function() {
     this.previousID = this.id;
     this.previousName = this.name;
+    this.previousMode = this.mode;
 }
 
 Brush.prototype.applyPrevious = function() {
     this.id = this.previousID;
     this.name = this.previousName;
+    this.mode = this.previousMode;
 }
 
 Brush.prototype.toggleEraser = function() {
-    if(this.id === TileManager.TILE_ID.EMPTY) {
-        this.applyPrevious();
-    } else {
-        this.recordPrevious();
-        this.enableEraser();
+    switch(this.mode) {
+        case Brush.MODE.NONE: 
+        case Brush.MODE.PAINT: {
+            this.recordPrevious();
+            this.enableEraser();
+            break;  
+        }
+        case Brush.MODE.ERASE: {
+            this.applyPrevious();
+            break;
+        }
     }
 
-    return this.id === TileManager.TILE_ID.EMPTY;
+    return this.mode === Brush.MODE.ERASE;
 }
 
 Brush.prototype.enableEraser = function() {
     this.name = "ERASER";
-    this.id = TileManager.TILE_ID.EMPTY;
+    this.id = WorldMap.EMPTY_TILE_ID;
+    this.mode = Brush.MODE.ERASE;
 }
 
-Brush.prototype.reset = function() {
-    this.name = "";
-    this.id = TileManager.TILE_ID.INVALID;
+Brush.prototype.disable = function() {
     this.forms.fill(0);
+    this.mode = Brush.MODE.NONE;
+}
+
+Brush.prototype.enablePaintMode = function(id, name) {
+    this.id = id;
+    this.name = name;
+    this.mode = Brush.MODE.PAINT;
 }

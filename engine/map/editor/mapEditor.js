@@ -1,29 +1,13 @@
 import { getFormLayer } from "../../../src/constants.js";
 import { LAYER_TYPE, TILE_TYPE } from "../../../src/enums.js";
 import { MAX_TILE_SHAPES } from "../../engine_constants.js";
-import { TileManager } from "../../tile/tileManager.js";
 import { WorldMap } from "../worldMap.js";
 import { Brush } from "./brush.js";
-
-export const createFill = function() {
-    return {
-        "layerID": WorldMap.INVALID_LAYER_ID,
-        "value": TileManager.TILE_ID.INVALID
-    }
-}
-
-export const createBrushAction = function() {
-    return {
-        "layerID": WorldMap.INVALID_LAYER_ID,
-        "tileX": WorldMap.OUT_OF_BOUNDS,
-        "tileY": WorldMap.OUT_OF_BOUNDS,
-        "oldID": TileManager.TILE_ID.INVALID
-    }
-}
+import { EditorActivityStack } from "./editorActivity.js";
 
 export const MapEditor = function() {
     this.brush = new Brush();
-    this.activityStack = [];
+    this.activityStack = new EditorActivityStack();
 
     this.targetLayer = WorldMap.INVALID_LAYER_ID;
     this.layerCount = 0;
@@ -42,13 +26,26 @@ MapEditor.LAYER_STATE = {
     EDIT: 2
 };
 
+MapEditor.prototype.useBrush = function(gameContext, tileX, tileY) {
+    switch(this.brush.mode) {
+        case Brush.MODE.ERASE: {
+            this.erase(gameContext, tileX, tileY);
+            break;
+        }
+        case Brush.MODE.PAINT: {
+            this.paint(gameContext, tileX, tileY);
+            break;
+        }
+    }
+}
+
 MapEditor.prototype.erase = function(gameContext, tileX, tileY) {
     if(!this.targetMap || this.targetLayer === WorldMap.INVALID_LAYER_ID) {
         return;
     }
 
     const { tileManager } = gameContext;
-    const { id, width, height } = this.brush;
+    const { width, height } = this.brush;
     const startX = tileX - width;
     const startY = tileY - height;
     const endX = tileX + width;
@@ -60,8 +57,8 @@ MapEditor.prototype.erase = function(gameContext, tileX, tileY) {
                 continue;
             }
 
-            if(this.targetMap.getTile(this.targetLayer, j, i) !== TileManager.TILE_ID.EMPTY) {
-                this.targetMap.setTile(TileManager.TILE_ID.EMPTY, this.targetLayer, j, i);
+            if(this.targetMap.getTile(this.targetLayer, j, i) !== WorldMap.EMPTY_TILE_ID) {
+                this.targetMap.setTile(WorldMap.EMPTY_TILE_ID, this.targetLayer, j, i);
                 this.targetMap.removeFlag(WorldMap.FLAG.TILE_PLACED_BY_HAND, j, i);
                 this.targetMap.removeFlag(WorldMap.FLAG.FORCED_INVERSION, j, i);
 
@@ -127,14 +124,14 @@ MapEditor.prototype.paint = function(gameContext, tileX, tileY) {
 }
 
 MapEditor.prototype.undo = function(gameContext) {
-    if(this.activityStack.length === 0 || !this.targetMap) {
+    if(!this.targetMap) {
         return;
     }
 
-    const { actions } = this.activityStack.pop();
+    const { actions } = this.activityStack.popLastActivity();
 
-    for(const { layerID, tileX, tileY, oldID } of actions) {
-        this.targetMap.setTile(oldID, layerID, tileX, tileY);
+    for(const { layerID, tileX, tileY, previousID } of actions) {
+        this.targetMap.setTile(previousID, layerID, tileX, tileY);
     }
 }
 
@@ -253,25 +250,30 @@ MapEditor.prototype.toggleAutotiling = function() {
 }
 
 MapEditor.prototype.isErasing = function() {
-    return this.brush.id === TileManager.TILE_ID.EMPTY;
+    return this.brush.mode === Brush.MODE.ERASE;
 }
 
 MapEditor.prototype.toggleEraser = function() {
+    this.targetLayer = LAYER_TYPE.TILE_TYPE;
+
     return this.brush.toggleEraser();
 }
 
-MapEditor.prototype.setBrush = function(id, name) {
-    this.brush.setBrush(id, name);
+MapEditor.prototype.setBrush = function(id, name, forms) {
+    this.targetLayer = LAYER_TYPE.TILE_TYPE;
+    this.brush.copyForms(forms);
+    this.brush.enablePaintMode(id, name);
 }
 
 MapEditor.prototype.resetBrush = function() {
-    this.brush.reset();
+    this.targetLayer = WorldMap.INVALID_LAYER_ID;
+    this.brush.disable();
 }
 
 MapEditor.prototype.setTargetMap = function(worldMap) {
     const { layers } = worldMap;
 
-    this.activityStack.length = 0;
+    this.activityStack.clear();
     this.layerStates.length = 0;
     this.layerAlpha.length = 0;
     this.layerCount = layers.length;

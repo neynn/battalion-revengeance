@@ -24,6 +24,7 @@ WorldMap.FLAG = {
 WorldMap.EMPTY_LAYER = new DenseLayer(LAYER_DATA_TYPE.U0, 0);
 WorldMap.OUT_OF_BOUNDS = -1;
 WorldMap.INVALID_LAYER_ID = -1;
+WorldMap.EMPTY_TILE_ID = 0;
 
 WorldMap.prototype.getID = function() {
     return this.id;

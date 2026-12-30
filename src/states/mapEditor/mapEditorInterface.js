@@ -1,14 +1,13 @@
 import { Camera2D } from "../../../engine/camera/camera2D.js";
 import { Cursor } from "../../../engine/client/cursor/cursor.js";
 import { MOUSE_BUTTON } from "../../../engine/client/input_constants.js";
-import { TILE_HEIGHT, TILE_WIDTH } from "../../../engine/engine_constants.js";
+import { MAX_TILE_SHAPES, TILE_HEIGHT, TILE_WIDTH } from "../../../engine/engine_constants.js";
 import { getRGBAString } from "../../../engine/graphics/colorHelper.js";
 import { TextStyle } from "../../../engine/graphics/textStyle.js";
 import { AssetBrowser } from "../../../engine/map/editor/assetBrowser.js";
 import { MapEditor } from "../../../engine/map/editor/mapEditor.js";
 import { fillTileLine } from "../../../engine/math/math.js";
 import { Vec2 } from "../../../engine/math/vec2.js";
-import { TileManager } from "../../../engine/tile/tileManager.js";
 import { Container } from "../../../engine/ui/elements/container.js";
 import { IM_FLAG, UIContext } from "../../../engine/ui/uiContext.js";
 import { Scroller } from "../../../engine/util/scroller.js";
@@ -22,10 +21,25 @@ export const BUTTON_ROWS = 7;
 export const BUTTON_COLUMNS = 7;
 export const BUTTON_COUNT = BUTTON_ROWS * BUTTON_COLUMNS;
 
-//TODO(neyn): Unhack this mess!
-const EditorTileShape = function() {
+const TileAssetBrowserItem = function() {
     this.typeID = TILE_TYPE.NONE;
-    this.forms = [0, 0, 0];
+    this.shapeForms = new Uint8Array(MAX_TILE_SHAPES);
+}
+
+TileAssetBrowserItem.prototype.setShapeForm = function(shapeID, formID) {
+    if(shapeID < 0 || shapeID >= MAX_TILE_SHAPES) {
+        return;
+    }
+
+    this.shapeForms[shapeID] = formID;
+}
+
+TileAssetBrowserItem.prototype.getShapeForm = function(shapeID) {
+    if(shapeID < 0 || shapeID >= MAX_TILE_SHAPES) {
+        return 0;
+    }
+
+    return this.shapeForms[shapeID];
 }
 
 const createBrushSize = function() {
@@ -44,7 +58,7 @@ const fillBrushSize = function(width, height) {
     return size;
 }
 
-const FALLBACK_SHAPE = new EditorTileShape(0);
+const FALLBACK_TILE_ITEM = new TileAssetBrowserItem();
 const MAX_CURSOR_TILES_PER_FRAME = 10;
 const SLOT_START_Y = 100;
 const SLOT_BUTTON_SIZE = 50;
@@ -85,7 +99,7 @@ export const MapEditorInterface = function(controller, editor, renderer, camera)
     this.textColorHide = [207, 55, 35, 255];
 
     this.brushSizes = new AssetBrowser("BRUSH_SIZES", 1, createBrushSize());
-    this.tileSets = new Scroller(new AssetBrowser("INVALID", BUTTON_COUNT, TileManager.TILE_ID.INVALID));
+    this.tileSets = new Scroller(new AssetBrowser("INVALID", BUTTON_COUNT, FALLBACK_TILE_ITEM));
 
     this.lastToolX = -1;
     this.lastToolY = -1;
@@ -223,8 +237,8 @@ MapEditorInterface.prototype.enableTileTool = function(gameContext) {
 MapEditorInterface.prototype.registerTileSets = function(gameContext) {
     const { typeRegistry, tileManager } = gameContext;
 
-    const allSet = new AssetBrowser("MAP_EDITOR_SET_NAME_ALL", BUTTON_COUNT, FALLBACK_SHAPE);
-    const bridgeSet = new AssetBrowser("MAP_EDITOR_SET_NAME_TEST", BUTTON_COUNT, FALLBACK_SHAPE);
+    const allSet = new AssetBrowser("MAP_EDITOR_SET_NAME_ALL", BUTTON_COUNT, FALLBACK_TILE_ITEM);
+    const bridgeSet = new AssetBrowser("MAP_EDITOR_SET_NAME_TEST", BUTTON_COUNT, FALLBACK_TILE_ITEM);
 
     for(let i = 1; i < TILE_TYPE._COUNT; i++) {
         const { shapes, isLoaded } = typeRegistry.getTileType(i);
@@ -234,7 +248,7 @@ MapEditorInterface.prototype.registerTileSets = function(gameContext) {
             continue;
         }
 
-        const item = new EditorTileShape();
+        const item = new TileAssetBrowserItem();
 
         item.typeID = i;
 
@@ -247,10 +261,10 @@ MapEditorInterface.prototype.registerTileSets = function(gameContext) {
                 const tileShape = tileManager.getTileShape(shapeID);
 
                 for(let f = 0; f < tileShape.forms.length; f++) {
-                    const testItem = new EditorTileShape();
+                    const testItem = new TileAssetBrowserItem();
 
                     testItem.typeID = i;
-                    testItem.forms[shapeIndex] = f;
+                    testItem.setShapeForm(shapeIndex, f);
 
                     bridgeSet.addItem(testItem);  
                 }
@@ -290,10 +304,10 @@ MapEditorInterface.prototype.drawTileEditor = function(gameContext, display) {
     for(let i = 0; i < BUTTON_ROWS; i++) {
         for(let j = 0; j < BUTTON_COLUMNS; j++) {
             const buttonFlags = this.doButton(client, buttonID, positionX, positionY, SLOT_BUTTON_SIZE, SLOT_BUTTON_SIZE);
-            const { typeID, forms } = assetBrowser.getItem(index);
+            const { typeID, shapeForms } = assetBrowser.getItem(index);
 
             //Use 0, 0 for now!
-            this.renderer.drawTileType(gameContext, typeID, forms[0], forms[1], forms[2], context, positionX, positionY, SLOT_BUTTON_SCALE_X, SLOT_BUTTON_SCALE_Y);
+            this.renderer.drawTileType(gameContext, typeID, shapeForms[0], shapeForms[1], shapeForms[2], context, positionX, positionY, SLOT_BUTTON_SCALE_X, SLOT_BUTTON_SCALE_Y);
 
             if(buttonFlags & IM_FLAG.HOT) {
                 context.fillStyle = HIGHLIGHT_COLOR;
@@ -302,13 +316,12 @@ MapEditorInterface.prototype.drawTileEditor = function(gameContext, display) {
 
             context.strokeRect(positionX, positionY, SLOT_BUTTON_SIZE, SLOT_BUTTON_SIZE);
 
+            //Clicking on an empty tile in the asset browser disables the brush!
             if(buttonFlags & IM_FLAG.CLICKED) {
                 if(typeID !== TILE_TYPE.NONE) {
-                    this.editor.resetBrush();
-                    //HACKY!
-                    this.editor.setBrush(typeID, `${typeID}`);
-                    this.editor.brush.copyForms(forms);
-                    this.editor.setTargetLayer(LAYER_TYPE.TILE_TYPE);
+                    const { name } = typeRegistry.getTileType(typeID);
+
+                    this.editor.setBrush(typeID, name, shapeForms);
                 } else {
                     this.editor.resetBrush();
                 }
