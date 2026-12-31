@@ -1,4 +1,4 @@
-import { LANGUAGE, LAYER_TYPE, SPRITE_LAYER_TYPE } from "./enums.js";
+import { LANGUAGE, LAYER_TYPE, SPRITE_LAYER_TYPE, TILE_TYPE } from "./enums.js";
 import { MainMenuState } from "./states/mainMenu/mainMenu.js";
 import { MapEditorState } from "./states/mapEditor/mapEditorState.js";
 import { StoryState } from "./states/story/story.js";
@@ -38,7 +38,7 @@ export const BattalionContext = function(gTimer, gWindow) {
     this.contextManager = new ContextManager(window.innerWidth, window.innerHeight);
     this.textureRegistry = new TextureRegistry();
     this.spriteManager = new SpriteManager(this.textureRegistry);
-    this.tileManager = new TileManager();
+    this.tileManager = new TileManager(TILE_TYPE._COUNT);
     this.uiManager = new UIManager();
     this.fonts = new FontHandler();
     this.states = new StateMachine(this);

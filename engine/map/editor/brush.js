@@ -1,9 +1,9 @@
-import { MAX_TILE_SHAPES } from "../../engine_constants.js";
+import { MAX_SHAPES_PER_TILE } from "../../engine_constants.js";
 import { WorldMap } from "../worldMap.js";
 
 export const Brush = function() {
     this.id = WorldMap.EMPTY_TILE_ID;
-    this.forms = new Uint8Array(MAX_TILE_SHAPES);
+    this.forms = new Uint8Array(MAX_SHAPES_PER_TILE);
     this.name = "";
     this.previousID = WorldMap.EMPTY_TILE_ID;
     this.previousName = "";
@@ -25,7 +25,7 @@ Brush.prototype.setSize = function(width, height) {
 }
 
 Brush.prototype.copyForms = function(forms) {
-    for(let i = 0; i < MAX_TILE_SHAPES; i++) {
+    for(let i = 0; i < MAX_SHAPES_PER_TILE; i++) {
         this.forms[i] = forms[i];
     }
 }

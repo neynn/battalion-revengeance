@@ -96,12 +96,12 @@ EditRenderer2D.prototype.drawHoverTile = function(gameContext, camera, display) 
 
             //Depending on the mode, either the empty tile or the correct tile is drawn!
             if(mode === Brush.MODE.ERASE) {
-                this.drawTileShapeScaled(tileManager, TILE_SHAPE.NONE, 0, context, screenX, screenY, 1, 1);
+                this.drawTileAnimationScaled(tileManager.getAnimation(TILE_SHAPE.NONE, 0), context, screenX, screenY, 1, 1);
             } else {
                 this.drawTileType(gameContext, id, forms[0], forms[1], forms[2], context, screenX, screenY, 1, 1);
             }
             
-            this.drawTileShape(tileManager, TILE_SHAPE.OTHER, OTHER_FORM.JAMMER, context, screenX, screenY);
+            this.drawTileAnimation(tileManager.getAnimation(TILE_SHAPE.OTHER, OTHER_FORM.JAMMER), context, screenX, screenY);
 
             context.fillText(name, screenX + this.halfTileWidth, screenY);
         }

@@ -1,3 +1,4 @@
+import { MAX_FORMS_PER_SHAPE } from "../engine_constants.js";
 import { Autotiler } from "./autotiler.js";
 
 export const TileShape = function(id) {
@@ -33,5 +34,10 @@ TileShape.prototype.getForm = function(formID) {
 }
 
 TileShape.prototype.addForm = function(animationID) {
+    if(this.forms.length >= MAX_FORMS_PER_SHAPE) {
+        console.warn("TileShape has too many forms!");
+        return;
+    }
+
     this.forms.push(animationID);
 }

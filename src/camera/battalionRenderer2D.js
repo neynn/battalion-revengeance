@@ -3,7 +3,7 @@ import { SparseLayer } from "../../engine/layer/sparseLayer.js";
 import { SHAPE } from "../../engine/math/constants.js";
 import { SpriteManager } from "../../engine/sprite/spriteManager.js";
 import { drawShape, shadeScreen } from "../../engine/util/drawHelper.js";
-import { MAX_TILE_SHAPES, TILE_HEIGHT, TILE_WIDTH } from "../../engine/engine_constants.js";
+import { MAX_SHAPES_PER_TILE, TILE_HEIGHT, TILE_WIDTH } from "../../engine/engine_constants.js";
 import { BattalionEntity } from "../entity/battalionEntity.js";
 import { DIRECTION, LAYER_TYPE, MINE_FORM, MINE_TYPE, MORALE_TYPE, OTHER_FORM, PATH_FLAG, PATH_FORM, RANGE_TYPE, SPRITE_LAYER_TYPE, TILE_SHAPE, TILE_TYPE, UNIT_STATE } from "../enums.js";
 import { BattalionMap } from "../map/battalionMap.js";
@@ -179,7 +179,7 @@ BattalionRenderer2D.prototype.drawMovementNodes = function(gameContext, camera, 
 
             //The node was visited by the latest search.
             if(visitedNodes[index] === generation && formID !== OTHER_FORM._INVALID) {
-                this.drawTileShape(tileManager, TILE_SHAPE.OTHER, formID, context, renderX, renderY);
+                this.drawTileAnimation(tileManager.getAnimation(TILE_SHAPE.OTHER, formID), context, renderX, renderY);
                 tileCount++;
             }
 
@@ -329,11 +329,11 @@ BattalionRenderer2D.prototype.drawEntity = function(gameContext, camera, display
         if(marker !== OTHER_FORM._INVALID) {
             display.setAlpha(1);
 
-            this.drawTileShape(tileManager, TILE_SHAPE.OTHER, marker, context, screenX, screenY);
+            this.drawTileAnimation(tileManager.getAnimation(TILE_SHAPE.OTHER, marker), context, screenX, screenY);
         }
 
         if(renderFlags & BattalionEntity.RENDER_FLAG.PROTECTED) {
-            this.drawTileShape(tileManager, TILE_SHAPE.OTHER, OTHER_FORM.MARKER_PROTECTED, context, screenX, screenY);
+            this.drawTileAnimation(tileManager.getAnimation(TILE_SHAPE.OTHER, OTHER_FORM.MARKER_PROTECTED), context, screenX, screenY);
         }
     } else {
         if(Renderer2D.DEBUG.SPRITES) {
@@ -449,7 +449,7 @@ BattalionRenderer2D.prototype.drawEntities = function(gameContext, camera, displ
         if(cash !== 0) {
             const { context } = display;
 
-            this.drawTileShape(tileManager, TILE_SHAPE.OTHER, OTHER_FORM.CASH_BOX, context, screenX, screenY);
+            this.drawTileAnimation(tileManager.getAnimation(TILE_SHAPE.OTHER, OTHER_FORM.CASH_BOX), context, screenX, screenY);
 
             context.textAlign = TextStyle.ALIGN.RIGHT;
             context.fillStyle = "#ffffff";
@@ -482,12 +482,13 @@ BattalionRenderer2D.prototype.addDeferred = function(index) {
 BattalionRenderer2D.prototype.drawJammers = function(camera, tileManager, display, worldMap) {
     const { jammers } = worldMap;
     const { context } = display;
+    const tileAnimation = tileManager.getAnimation(TILE_SHAPE.OTHER, OTHER_FORM.JAMMER);
     let count = 0;
 
     for(const [index, field] of jammers) {
         const { tileX, tileY, blockers } = field;
 
-        this.drawTileShapeClipped(tileManager, TILE_SHAPE.OTHER, OTHER_FORM.JAMMER, camera, context, tileX, tileY);
+        this.drawTileAnimationClipped(tileAnimation, camera, context, tileX, tileY);
         count++;
     }
 
@@ -498,7 +499,7 @@ BattalionRenderer2D.prototype.drawTileType = function(gameContext, typeID, baseF
     const { tileManager, typeRegistry } = gameContext;
     const { shapes } = typeRegistry.getTileType(typeID);
 
-    for(let i = 0; i < MAX_TILE_SHAPES; i++) {
+    for(let i = 0; i < MAX_SHAPES_PER_TILE; i++) {
         const { shapeID } = shapes[i];
 
         if(shapeID !== TILE_SHAPE.NONE) {
@@ -510,7 +511,7 @@ BattalionRenderer2D.prototype.drawTileType = function(gameContext, typeID, baseF
                 case 2: form = topForm; break;
             }
 
-            this.drawTileShapeScaled(tileManager, shapeID, form, context, screenX, screenY, scaleX, scaleY);
+            this.drawTileAnimationScaled(tileManager.getAnimation(shapeID, form), context, screenX, screenY, scaleX, scaleY);
         }
     }
 }
@@ -580,7 +581,7 @@ BattalionRenderer2D.prototype.drawTiles = function(gameContext, camera, display,
             const mineID = mineLayer[index];
             const { shapes } = typeRegistry.getTileType(typeID);
 
-            for(let s = 0; s < MAX_TILE_SHAPES; s++) {
+            for(let s = 0; s < MAX_SHAPES_PER_TILE; s++) {
                 const { shapeID } = shapes[s];
 
                 if(shapeID !== TILE_SHAPE.NONE) {
@@ -592,7 +593,7 @@ BattalionRenderer2D.prototype.drawTiles = function(gameContext, camera, display,
                         case 2: form = topFormLayer[index]; break;
                     }
 
-                    this.drawTileShape(tileManager, shapeID, form, context, renderX, renderY);
+                    this.drawTileAnimation(tileManager.getAnimation(shapeID, form), context, renderX, renderY);
                     drawCount++;
                 }
             }
@@ -642,11 +643,11 @@ BattalionRenderer2D.prototype.drawTiles = function(gameContext, camera, display,
 
                     switch(mine.config.id) {
                         case MINE_TYPE.LAND: {
-                            this.drawTileShape(tileManager, TILE_SHAPE.MINE, MINE_FORM.LAND, context, renderX, renderY);
+                            this.drawTileAnimation(tileManager.getAnimation(TILE_SHAPE.MINE, MINE_FORM.LAND), context, renderX, renderY);
                             break;
                         }
                         case MINE_TYPE.SEA: {
-                            this.drawTileShape(tileManager, TILE_SHAPE.MINE, MINE_FORM.LAND, context, renderX, renderY);
+                            this.drawTileAnimation(tileManager.getAnimation(TILE_SHAPE.MINE, MINE_FORM.LAND), context, renderX, renderY);
                             break;
                         }
                     }

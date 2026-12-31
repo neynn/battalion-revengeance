@@ -174,10 +174,6 @@ const registerShapesWithList = function(tileManager, shapeID, texture, list) {
 export const createTileShapes = function(gameContext) {
     const { tileManager } = gameContext;
 
-    for(let i = 0; i < TILE_SHAPE._COUNT; i++) {
-        tileManager.createShape();
-    }
-
     const setupAutotilerForShape = (shapeID, autotilerType, tags, reactiveAutoTags) => {
         const shape = tileManager.getTileShape(shapeID);
 
@@ -235,6 +231,8 @@ export const createTileShapes = function(gameContext) {
     setupAutotilerForShape(TILE_SHAPE.CANYON, Autotiler.TYPE.MIN_8, TILE_TAG.CANYON, TILE_TAG.CANYON);
     setupAutotilerForShape(TILE_SHAPE.MANGROVE, Autotiler.TYPE.NONE, TILE_TAG.SEA_ELEMENT, TILE_TAG.NONE);
     setupAutotilerForShape(TILE_SHAPE.HIGH_BRIDGE, Autotiler.TYPE.NONE, TILE_TAG.BRIDGE, TILE_TAG.NONE);
+
+    tileManager.updateAnimationLookupTable();
 }
 
 export const registerActionVTables = function(gameContext) {

@@ -34,16 +34,7 @@ Renderer2D.prototype.drawSpriteFrame = function(context, definition, frame, colo
     }
 }
 
-Renderer2D.prototype.drawEmptyTile = function(context, screenX, screenY) {
-    context.fillStyle = "#000000";
-    context.fillRect(screenX, screenY, this.halfTileWidth, this.halfTileHeight);
-    context.fillRect(screenX + this.halfTileWidth, screenY + this.halfTileHeight, this.halfTileWidth, this.halfTileHeight);
-    context.fillStyle = "#701867";
-    context.fillRect(screenX + this.halfTileWidth, screenY, this.halfTileWidth, this.halfTileHeight);
-    context.fillRect(screenX, screenY + this.halfTileHeight, this.halfTileWidth, this.halfTileHeight);
-}
-
-Renderer2D.prototype.drawEmptyTileScaled = function(context, screenX, screenY, scaleX, scaleY) {
+Renderer2D.prototype.drawEmptyTile = function(context, screenX, screenY, scaleX, scaleY) {
     const width = Math.floor(this.halfTileWidth * scaleX);
     const height = Math.floor(this.halfTileHeight * scaleY);
 
@@ -112,27 +103,11 @@ Renderer2D.prototype.drawTileAnimation = function(animation, context, screenX, s
             frame_ptr += TILE_FRAME_SIZE;
         }
     } else {
-        this.drawEmptyTile(context, screenX, screenY);
+        this.drawEmptyTile(context, screenX, screenY, 1, 1);
     } 
 }
 
-Renderer2D.prototype.drawTileShape = function(tileManager, shapeID, formID, context, screenX, screenY) {
-    const tileShape = tileManager.getTileShape(shapeID);
-    const animationID = tileShape.getForm(formID);
-    const tileAnimation = tileManager.getTileAnimation(animationID);
-
-    this.drawTileAnimation(tileAnimation, context, screenX, screenY);
-}
-
-Renderer2D.prototype.drawTileShapeScaled = function(tileManager, shapeID, formID, context, screenX, screenY, scaleX, scaleY) {
-    const tileShape = tileManager.getTileShape(shapeID);
-    const animationID = tileShape.getForm(formID);
-    const tileAnimation = tileManager.getTileAnimation(animationID);
-
-    this.drawTileAnimationScaled(tileAnimation, context, screenX, screenY, scaleX, scaleY);
-}
-
-Renderer2D.prototype.drawTileShapeClipped = function(tileManager, shapeID, formID, camera, context, tileX, tileY) {
+Renderer2D.prototype.drawTileAnimationClipped = function(tileAnimation, camera, context, tileX, tileY) {
     const { startX, endX, startY, endY } = camera;
 
     //TODO(neyn): startX/startY no longer tell visibility!
@@ -141,7 +116,7 @@ Renderer2D.prototype.drawTileShapeClipped = function(tileManager, shapeID, formI
         const screenX = camera.getScreenX(tileX);
         const screenY = camera.getScreenY(tileY);
 
-        this.drawTileShape(tileManager, shapeID, formID, context, screenX, screenY);
+        this.drawTileAnimation(tileAnimation, context, screenX, screenY);
     }
 }
 
@@ -172,7 +147,7 @@ Renderer2D.prototype.drawSparseLayer = function(camera, tileManager, display, la
             const screenX = (tileX - wTileX) * tileWidth - offsetX;
             const screenY = (tileY - wTileY) * tileHeight - offsetY;
 
-            this.drawTileShape(tileManager, shapeID, formID, context, screenX, screenY);
+            this.drawTileAnimation(tileManager.getAnimation(shapeID, formID), context, screenX, screenY);
             drawCount++;
         }
 

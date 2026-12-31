@@ -1,6 +1,6 @@
 import { getFormLayer } from "../../../src/constants.js";
 import { LAYER_TYPE, TILE_TYPE } from "../../../src/enums.js";
-import { MAX_TILE_SHAPES } from "../../engine_constants.js";
+import { MAX_SHAPES_PER_TILE } from "../../engine_constants.js";
 import { WorldMap } from "../worldMap.js";
 import { Brush } from "./brush.js";
 import { EditorActivityStack } from "./editorActivity.js";
@@ -105,7 +105,7 @@ MapEditor.prototype.paint = function(gameContext, tileX, tileY) {
 
             const { shapes } = typeRegistry.getTileType(id);
 
-            for(let s = 0; s < MAX_TILE_SHAPES; s++) {
+            for(let s = 0; s < MAX_SHAPES_PER_TILE; s++) {
                 const { allowRandom, shapeID } = shapes[s];
                 const layerID = getFormLayer(s);
 

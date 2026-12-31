@@ -1,7 +1,7 @@
 import { Camera2D } from "../../../engine/camera/camera2D.js";
 import { Cursor } from "../../../engine/client/cursor/cursor.js";
 import { MOUSE_BUTTON } from "../../../engine/client/input_constants.js";
-import { MAX_TILE_SHAPES, TILE_HEIGHT, TILE_WIDTH } from "../../../engine/engine_constants.js";
+import { MAX_SHAPES_PER_TILE, TILE_HEIGHT, TILE_WIDTH } from "../../../engine/engine_constants.js";
 import { getRGBAString } from "../../../engine/graphics/colorHelper.js";
 import { TextStyle } from "../../../engine/graphics/textStyle.js";
 import { AssetBrowser } from "../../../engine/map/editor/assetBrowser.js";
@@ -23,11 +23,11 @@ export const BUTTON_COUNT = BUTTON_ROWS * BUTTON_COLUMNS;
 
 const TileAssetBrowserItem = function() {
     this.typeID = TILE_TYPE.NONE;
-    this.shapeForms = new Uint8Array(MAX_TILE_SHAPES);
+    this.shapeForms = new Uint8Array(MAX_SHAPES_PER_TILE);
 }
 
 TileAssetBrowserItem.prototype.setShapeForm = function(shapeID, formID) {
-    if(shapeID < 0 || shapeID >= MAX_TILE_SHAPES) {
+    if(shapeID < 0 || shapeID >= MAX_SHAPES_PER_TILE) {
         return;
     }
 
@@ -35,7 +35,7 @@ TileAssetBrowserItem.prototype.setShapeForm = function(shapeID, formID) {
 }
 
 TileAssetBrowserItem.prototype.getShapeForm = function(shapeID) {
-    if(shapeID < 0 || shapeID >= MAX_TILE_SHAPES) {
+    if(shapeID < 0 || shapeID >= MAX_SHAPES_PER_TILE) {
         return 0;
     }
 

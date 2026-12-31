@@ -1,4 +1,4 @@
-import { MAX_TILE_SHAPES } from "../../engine/engine_constants.js";
+import { MAX_SHAPES_PER_TILE } from "../../engine/engine_constants.js";
 import { LAYER_DATA_TYPE } from "../../engine/layer/layerData.js";
 import { WorldMap } from "../../engine/map/worldMap.js";
 import { autotile_by_value, Autotiler } from "../../engine/tile/autotiler.js";
@@ -57,7 +57,7 @@ BattalionMap.prototype.doAutotiling = function(gameContext, tileX, tileY, range)
     
             const { shapes } = typeRegistry.getTileType(typeID);
 
-            for(let s = 0; s < MAX_TILE_SHAPES; s++) {
+            for(let s = 0; s < MAX_SHAPES_PER_TILE; s++) {
                 const { shapeID } = shapes[s];
                 const shapeType = tileManager.getTileShape(shapeID);
 
@@ -79,7 +79,7 @@ BattalionMap.prototype.doAutotiling = function(gameContext, tileX, tileY, range)
 
                     const nextType = typeRegistry.getTileType(nextID);
 
-                    for(let ns = 0; ns < MAX_TILE_SHAPES; ns++) {
+                    for(let ns = 0; ns < MAX_SHAPES_PER_TILE; ns++) {
                         const nextShapeID = nextType.shapes[ns].shapeID;
                         const nextShape = tileManager.getTileShape(nextShapeID);
 
@@ -106,7 +106,7 @@ BattalionMap.prototype.shuffleTiles = function(gameContext) {
             const typeID = this.getTile(LAYER_TYPE.TILE_TYPE, j, i);
             const { shapes } = typeRegistry.getTileType(typeID);
             
-            for(let s = 0; s < MAX_TILE_SHAPES; s++) {
+            for(let s = 0; s < MAX_SHAPES_PER_TILE; s++) {
                 const { allowRandom, shapeID } = shapes[s];
 
                 if(allowRandom) {

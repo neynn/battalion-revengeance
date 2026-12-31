@@ -1,21 +1,56 @@
 import { TileAnimation } from "./tileAnimation.js";
 import { TextureRegistry } from "../resources/texture/textureRegistry.js";
 import { TileShape } from "./tileShape.js";
+import { MAX_FORMS_PER_SHAPE, MAX_SHAPES_PER_TILE } from "../engine_constants.js";
 
 const VISUAL_IDENTIFIER = "::";
 const EMPTY_SHAPE = new TileShape(-1);
 
-export const TileManager = function() {
+export const TileManager = function(shapeCount) {
     this.animationCount = 1;
     this.animations = [new TileAnimation(0)];
     this.activeAnimations = [];
     this.animationMap = new Map();
     this.tileShapes = [];
+
+    this.shapeCount = shapeCount;
+    this.tileForms = new Uint16Array(shapeCount * MAX_FORMS_PER_SHAPE);
+
+    for(let i = 0; i < this.shapeCount; i++) {
+        this.tileShapes[i] = new TileShape(i);
+    }
 }
 
 TileManager.prototype.update = function(realTime) {
     for(let i = 0; i < this.activeAnimations.length; i++) {
         this.activeAnimations[i].update(realTime);
+    }
+}
+
+TileManager.prototype.getAnimation = function(shapeID, formID) {
+    if(shapeID < 0 || shapeID >= this.shapeCount) {
+        return this.animations[0];
+    }
+
+    if(formID < 0 || formID >= MAX_FORMS_PER_SHAPE) {
+        return this.animations[0];
+    }
+
+    return this.animations[this.tileForms[shapeID * MAX_FORMS_PER_SHAPE + formID]];
+}
+
+TileManager.prototype.updateAnimationLookupTable = function() {
+    for(let i = 0; i < this.shapeCount; i++) {
+        const { forms } = this.tileShapes[i];
+        const index = i * MAX_FORMS_PER_SHAPE;
+
+        for(let j = 0; j < forms.length; j++) {
+            const animationID = forms[j];
+
+            if(animationID >= 0 && animationID < this.animationCount) {
+                this.tileForms[index + j] =  animationID;
+            }
+        }
     }
 }
 
@@ -157,27 +192,10 @@ TileManager.prototype.disableAllAnimations = function() {
     this.activeAnimations.length = 0;
 }
 
-TileManager.prototype.createShape = function() {
-    const shapeID = this.tileShapes.length;
-    const shape = new TileShape(shapeID);
-
-    this.tileShapes.push(shape);
-
-    return shape;
-}
-
 TileManager.prototype.getTileShape = function(shapeID) {
     if(shapeID < 0 || shapeID >= this.tileShapes.length) {
         return EMPTY_SHAPE;
     }
 
     return this.tileShapes[shapeID];
-}
-
-TileManager.prototype.getTileAnimation = function(visualID) {
-    if(visualID < 0 || visualID >= this.animations.length) {
-        return this.animations[0];
-    }
-
-    return this.animations[visualID];
 }

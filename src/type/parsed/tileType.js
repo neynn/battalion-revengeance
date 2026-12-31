@@ -1,4 +1,4 @@
-import { MAX_TILE_SHAPES } from "../../../engine/engine_constants.js";
+import { MAX_SHAPES_PER_TILE } from "../../../engine/engine_constants.js";
 import { CLIMATE_TYPE, MINE_CATEGORY, MOVEMENT_TYPE, TERRAIN_TYPE, TILE_SHAPE, TILE_TYPE } from "../../enums.js";
 
 const ShapeConfig = function() {
@@ -25,7 +25,7 @@ export const TileType = function(id) {
         this.passability[i] = -1;
     }
 
-    for(let i = 0; i < MAX_TILE_SHAPES; i++) {
+    for(let i = 0; i < MAX_SHAPES_PER_TILE; i++) {
         this.shapes[i] = new ShapeConfig();
     }
 }
