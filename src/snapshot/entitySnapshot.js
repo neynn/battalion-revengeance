@@ -27,8 +27,8 @@ export const createEntitySnapshot = function() {
         "tileY": -1, //INT16
         "tileZ": -1, //INT16
         "transport": ENTITY_TYPE._INVALID, //INT16
-        "id": ScenarioModel.INVALID_CUSTOM_ID, //INT16
-        "name": TextRegistry.INVALID_ID, //INT16
-        "desc": TextRegistry.INVALID_ID, //INT16
+        "id": ScenarioModel.NO_CUSTOM_ID, //INT16
+        "name": TextRegistry.NO_ENTRY, //INT16
+        "desc": TextRegistry.NO_ENTRY, //INT16
     };
 }

@@ -15,9 +15,9 @@ export const Building = function(index, config) {
     this.tileX = -1;
     this.tileY = -1;
     this.teamID = TeamManager.INVALID_ID;
-    this.customID = ScenarioModel.INVALID_CUSTOM_ID;
-    this.customName = TextRegistry.INVALID_ID;
-    this.customDesc = TextRegistry.INVALID_ID;
+    this.customID = ScenarioModel.NO_CUSTOM_ID;
+    this.customName = TextRegistry.NO_ENTRY;
+    this.customDesc = TextRegistry.NO_ENTRY;
     this.totalGeneratedCash = 0;
     this.shop = SHOP_TYPE.NONE;
     this.dirty = false;
@@ -40,12 +40,14 @@ Building.prototype.save = function() {
 }
 
 Building.prototype.load = function(data) {
+    this.teamID = data.teamID;
+    this.tileX = data.tileX;
+    this.tileY = data.tileY;
     this.customID = data.id;
     this.customName = data.name;
     this.customDesc = data.desc;
     this.totalGeneratedCash = data.totalGeneratedCash;
     this.shop = data.shop;
-    this.teamID = data.teamID;
 }
 
 Building.prototype.setTeam = function(teamID) {
@@ -108,7 +110,7 @@ Building.prototype.generateCash = function(gameContext) {
 Building.prototype.getDescription = function(gameContext) {
     const { textRegistry } = gameContext;
     
-    if(this.customDesc !== TextRegistry.INVALID_ID) {
+    if(this.customDesc !== TextRegistry.NO_ENTRY) {
         return textRegistry.getScenarioTranslation(this.customDesc);
     }
 
@@ -118,7 +120,7 @@ Building.prototype.getDescription = function(gameContext) {
 Building.prototype.getName = function(gameContext) {
     const { textRegistry } = gameContext;
     
-    if(this.customName !== TextRegistry.INVALID_ID) {
+    if(this.customName !== TextRegistry.NO_ENTRY) {
         return textRegistry.getScenarioTranslation(this.customName);
     }
 

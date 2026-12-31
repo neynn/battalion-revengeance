@@ -102,7 +102,9 @@
             { "x": 7, "y": 5, "type": "C_JAMMER_TRUCK", "team": "DRAGOON", "direction": "WEST" },
             { "x": 8, "y": 5, "stealth": true, "type": "C_STEALTH_TANK", "team": "DRAGOON" },
             { "x": 8, "y": 6, "type": "DEPOT", "team": "SOMERTIN" },
-            { "x": 9, "y": 6, "type": "BLOCKADE", "team": "SOMERTIN" }
+            { "x": 9, "y": 6, "type": "BLOCKADE", "team": "SOMERTIN" },
+
+            { "x": 4, "y": 2, "type": "BLOCKADE", "team": "TRANSKAL" }
         ],
         "mines": [
             { "x": 6, "y": 3, "type": "LAND", "team": "TRANSKAL", "visible": true }

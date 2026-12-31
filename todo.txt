@@ -107,3 +107,4 @@ Event: Add localization effect, which adds a localization to a tile during an ev
 SpriteManager should not care about loading textures! SpriteRegistry does!
 ShadeTask could proably be rewritten.
 Remove GameContext destructuration from /engine (MapEditor)
+Update CommanderType to account for custom commanders! Add custom part by part render for portraits but keep the baked portrait render!

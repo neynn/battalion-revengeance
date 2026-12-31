@@ -20,13 +20,11 @@ export const TextRegistry = function() {
     }
 }
 
-TextRegistry.INVALID_ID = -1;
+TextRegistry.NO_ENTRY = -1;
 
 TextRegistry.EVENT = {
     LANGUAGE_CHANGE: "LANGUAGE_CHANGE"
 };
-
-
 
 TextRegistry.prototype.load = function(languages) {
     for(const languageName in languages) {
@@ -54,7 +52,7 @@ TextRegistry.prototype.registerScenarioText = function(text) {
         for(const languageName in translations) {
             const languageID = getLanguageID(languageName);
 
-            if(languageID !== TextRegistry.INVALID_ID) {
+            if(languageID !== TextRegistry.NO_ENTRY) {
                 textTranslations[languageID] = translations[languageName];
             }
         }

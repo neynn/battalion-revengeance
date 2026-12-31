@@ -107,7 +107,9 @@ export const StealthSystem = {
                         uncloakedEntities.push(entity);
                     }
 
-                    //Always uncloak next to an enemy that is not selectable!
+                    //When moving next to NOT_SELECTABLE entities, then the unit should NOT uncloak!
+                    //This allows a bit more tactical gameplay.
+                    //If a structure has jamming properties, the entity will still be forced to uncloak though!
                     if(!entity.hasTrait(TRAIT_TYPE.NOT_SELECTABLE)) {
                         shouldSelfUncloak = true;
                     }

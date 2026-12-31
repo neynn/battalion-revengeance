@@ -20,7 +20,6 @@ export const MAX_FORMS_PER_SHAPE = 64;
  * 0x06 -> offsetY
  */
 export const TILE_FRAME_SIZE = 7;
-
 export const TILE_MAX_FRAMES = 8;
 export const TILE_WRITE_PTR_MAX = TILE_FRAME_SIZE * TILE_MAX_FRAMES - TILE_FRAME_SIZE;
 

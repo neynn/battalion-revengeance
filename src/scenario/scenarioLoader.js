@@ -1,4 +1,4 @@
-import { COMMANDER_TYPE, COMPONENT_TYPE, FACTION_TYPE, LOADER_RULE, OBJECTIVE_TYPE, COLOR_TYPE, SHOP_TYPE } from "../enums.js";
+import { COMPONENT_TYPE, LOADER_RULE, COLOR_TYPE } from "../enums.js";
 import { BattalionMap } from "../map/battalionMap.js";
 
 import { StoryActor } from "../actors/storyActor.js";

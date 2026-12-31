@@ -36,7 +36,7 @@ ScenarioModelParser.prototype.getCustomID = function(name) {
     const customID = this.idCache.get(name);
     
     if(customID === undefined) {
-        return ScenarioModel.INVALID_CUSTOM_ID;
+        return ScenarioModel.NO_CUSTOM_ID;
     }
 
     return customID;
@@ -55,7 +55,7 @@ ScenarioModelParser.prototype.getTeamID = function(name) {
 }
 
 ScenarioModelParser.prototype.getTextID = function(name) {
-    let textID = TextRegistry.INVALID_ID;
+    let textID = TextRegistry.NO_ENTRY;
 
     if(name !== null) {
         if(this.textCache.has(name)) {
@@ -85,8 +85,8 @@ ScenarioModelParser.prototype.createDialogueEntry = function(config) {
     const narratorType = COMMANDER_TYPE[narrator] ?? COMMANDER_TYPE.NONE;
     const textID = this.getTextID(text);
 
-    dialogueEntry.narrator = narratorType;
-    dialogueEntry.text = textID;
+    dialogueEntry.narratorID = narratorType;
+    dialogueEntry.entryID = textID;
 
     return dialogueEntry;
 }
@@ -242,7 +242,7 @@ ScenarioModelParser.prototype.parseModelFromJSON = function(gameContext, model, 
             case OBJECTIVE_TYPE.DEFEAT: {
                 const customID = this.getCustomID(config.target);
 
-                if(customID !== ScenarioModel.INVALID_CUSTOM_ID) {
+                if(customID !== ScenarioModel.NO_CUSTOM_ID) {
                     data = {
                         "targetID": customID
                     };
@@ -258,7 +258,7 @@ ScenarioModelParser.prototype.parseModelFromJSON = function(gameContext, model, 
                 for(const targetName of config.targets) {
                     const customID = this.getCustomID(targetName);
 
-                    if(customID !== ScenarioModel.INVALID_CUSTOM_ID) {
+                    if(customID !== ScenarioModel.NO_CUSTOM_ID) {
                         data.targets.push(customID);
                     }
                 }

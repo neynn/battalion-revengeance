@@ -16,9 +16,14 @@ export const JammerTile = function(tileX, tileY) {
     this.blockers = [];
 }
 
-JammerTile.prototype.isJammed = function(gameContext, teamID, flags) {
-    const { teamManager } = gameContext;
-
+/**
+ * 
+ * @param {TeamManager} teamManager 
+ * @param {number} teamID 
+ * @param {number} flags 
+ * @returns 
+ */
+JammerTile.prototype.isJammed = function(teamManager, teamID, flags) {
     for(let i = 0; i < this.blockers.length; i++) {
         const blocker = this.blockers[i];
 

@@ -34,6 +34,8 @@ Mine.prototype.save = function() {
 }
 
 Mine.prototype.load = function(data) {
+    this.tileX = data.tileX;
+    this.tileY = data.tileY;
     this.teamID = data.teamID;
     this.flags = data.flags;
 

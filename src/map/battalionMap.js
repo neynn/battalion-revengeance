@@ -2,7 +2,7 @@ import { MAX_SHAPES_PER_TILE } from "../../engine/engine_constants.js";
 import { LAYER_DATA_TYPE } from "../../engine/layer/layerData.js";
 import { WorldMap } from "../../engine/map/worldMap.js";
 import { autotile_by_value, Autotiler } from "../../engine/tile/autotiler.js";
-import { getFormLayer } from "../constants.js";
+import { getFormLayer, UNIT_MAX_JAMMER_RANGE } from "../constants.js";
 import { Building } from "../entity/building.js";
 import { Mine } from "../entity/mine.js";
 import { CLIMATE_TYPE, LAYER_TYPE, TILE_TYPE } from "../enums.js";
@@ -22,7 +22,6 @@ export const BattalionMap = function(id, width, height) {
     this.jammers = new Map();
     this.localization = new Map();
     this.pathfinder = new Pathfinder(width, height);
-    this.nextMineID = 1;
     this.useGlobalClimate = false;
 
     this.createLayer(LAYER_DATA_TYPE.U8); //TileType
@@ -136,13 +135,11 @@ BattalionMap.prototype.getClimateType = function(gameContext, tileX, tileY) {
     const typeID = this.getTile(LAYER_TYPE.TILE_TYPE, tileX, tileY);
     const { climate } = typeRegistry.getTileType(typeID);
 
-    //A climate type of NONE means falling through. This allows roads to be climate agnostic.
-    //By default, every TileType has a climate of NONE.
     if(climate !== CLIMATE_TYPE.NONE) {
         return typeRegistry.getClimateType(climate);
-    } else {
-        return typeRegistry.getClimateType(this.climate);
     }
+
+    return typeRegistry.getClimateType(this.climate);
 }
 
 BattalionMap.prototype.downgradeOreTile = function(gameContext, tileX, tileY) {
@@ -172,7 +169,7 @@ BattalionMap.prototype.getTileName = function(gameContext, tileX, tileY) {
     const index = this.getIndex(tileX, tileY);
     const localization = this.localization.get(index);
 
-    if(localization && localization.name !== TextRegistry.INVALID_ID) {
+    if(localization && localization.name !== TextRegistry.NO_ENTRY) {
         return textRegistry.getScenarioTranslation(localization.name);
     }
 
@@ -186,7 +183,7 @@ BattalionMap.prototype.getTileDesc = function(gameContext, tileX, tileY) {
     const index = this.getIndex(tileX, tileY);
     const localization = this.localization.get(index);
 
-    if(localization && localization.desc !== TextRegistry.INVALID_ID) {
+    if(localization && localization.desc !== TextRegistry.NO_ENTRY) {
         return textRegistry.getScenarioTranslation(localization.desc);
     }
 
@@ -228,9 +225,6 @@ BattalionMap.prototype.createMine = function(gameContext, type, tileX, tileY) {
 
     if(!this.hasMine(tileX, tileY)) {
         this.setTile(index, LAYER_TYPE.MINE, tileX, tileY);
-
-        mine.tileX = tileX;
-        mine.tileY = tileY;
     }
 
     return mine;
@@ -292,9 +286,6 @@ BattalionMap.prototype.createBuilding = function(gameContext, type, tileX, tileY
 
     if(!this.hasBuilding(tileX, tileY)) {
         this.setTile(index, LAYER_TYPE.BUILDING, tileX, tileY);
-
-        building.tileX = tileX;
-        building.tileY = tileY;
     }
 
     return building;
@@ -311,6 +302,10 @@ BattalionMap.prototype.getBuilding = function(tileX, tileY) {
 }
 
 BattalionMap.prototype.addJammer = function(entityX, entityY, entityID, teamID, jammerRange, jammerFlags) {
+    if(jammerRange < 0 || jammerRange > UNIT_MAX_JAMMER_RANGE) {
+        return;
+    }
+
     const tileDeltas = JAMMER_TILES_WITH_NEIGHBORS[jammerRange];
 
     for(let i = 0; i < tileDeltas.length; i += 3) {
@@ -335,6 +330,10 @@ BattalionMap.prototype.addJammer = function(entityX, entityY, entityID, teamID, 
 }
 
 BattalionMap.prototype.removeJammer = function(entityX, entityY, entityID, teamID, jammerRange, jammerFlags) {
+    if(jammerRange < 0 || jammerRange > UNIT_MAX_JAMMER_RANGE) {
+        return;
+    }
+
     const tileDeltas = JAMMER_TILES_WITH_NEIGHBORS[jammerRange];
     
     for(let i = 0; i < tileDeltas.length; i += 3) {
@@ -354,6 +353,7 @@ BattalionMap.prototype.removeJammer = function(entityX, entityY, entityID, teamI
 }
 
 BattalionMap.prototype.isJammed = function(gameContext, tileX, tileY, teamID, flags) {
+    const { teamManager } = gameContext;
     const index = this.getIndex(tileX, tileY);
     const jammerTile = this.jammers.get(index);
 
@@ -361,7 +361,7 @@ BattalionMap.prototype.isJammed = function(gameContext, tileX, tileY, teamID, fl
         return false;
     }
 
-    return jammerTile.isJammed(gameContext, teamID, flags);
+    return jammerTile.isJammed(teamManager, teamID, flags);
 }
 
 BattalionMap.prototype.decodeLayers = function(data) {

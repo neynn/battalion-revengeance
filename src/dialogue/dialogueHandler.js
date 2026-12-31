@@ -173,8 +173,8 @@ DialogueHandler.prototype.showNextEntry = function(gameContext) {
     }
 
     const { textRegistry } = gameContext;
-    const { text } = this.currentDialogue[this.currentIndex];
-    const translation = textRegistry.getScenarioTranslation(text);
+    const { entryID } = this.currentDialogue[this.currentIndex];
+    const translation = textRegistry.getScenarioTranslation(entryID);
 
     this.fullText = translation;
 }

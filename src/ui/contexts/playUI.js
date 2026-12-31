@@ -366,8 +366,8 @@ PlayUI.prototype.drawDialogueHud = function(gameContext, display, screenX, scree
     const portraitTexture = uiData.getTexture(UI_TEXTURE.STORY_PORTRAITS);
 
     const { context } = display;
-    const { narrator } = dialogue;
-    const { portrait, name } = typeRegistry.getCommanderType(narrator);
+    const { narratorID } = dialogue;
+    const { portrait, name } = typeRegistry.getCommanderType(narratorID);
     const commanderName = textRegistry.getSystemTranslation(name);
 
     const barWidth = 4;

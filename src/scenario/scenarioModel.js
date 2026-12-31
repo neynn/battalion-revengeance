@@ -35,7 +35,7 @@ export const ScenarioModel = function(id) {
     this.doShuffle = true;
 }
 
-ScenarioModel.INVALID_CUSTOM_ID = -1;
+ScenarioModel.NO_CUSTOM_ID = -1;
 
 ScenarioModel.prototype.createObjective = function(objectiveID) {
     for(const { id, type, data } of this.objectives) {

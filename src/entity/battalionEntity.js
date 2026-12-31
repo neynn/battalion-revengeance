@@ -26,9 +26,9 @@ export const BattalionEntity = function(id, config) {
     this.tileY = -1;
     this.tileZ = -1;
     
-    this.customID = ScenarioModel.INVALID_CUSTOM_ID;
-    this.customName = TextRegistry.INVALID_ID;
-    this.customDesc = TextRegistry.INVALID_ID;
+    this.customID = ScenarioModel.NO_CUSTOM_ID;
+    this.customName = TextRegistry.NO_ENTRY;
+    this.customDesc = TextRegistry.NO_ENTRY;
 
     this.config = config;
     this.health = 1;
@@ -771,7 +771,7 @@ BattalionEntity.prototype.getDistanceMovedY = function(deltaTime) {
 }
 
 BattalionEntity.prototype.isJammer = function() {
-    return this.config.jammerRange > 0 && this.config.getJammerFlags() !== JAMMER_FLAG.NONE;
+    return this.config.getJammerFlags() !== JAMMER_FLAG.NONE;
 }
 
 BattalionEntity.prototype.setUncloaked = function() {
@@ -911,7 +911,7 @@ BattalionEntity.prototype.canPlaceMine = function(gameContext) {
 BattalionEntity.prototype.getDescription = function(gameContext) {
     const { textRegistry } = gameContext;
     
-    if(this.customDesc !== TextRegistry.INVALID_ID) {
+    if(this.customDesc !== TextRegistry.NO_ENTRY) {
         return textRegistry.getScenarioTranslation(this.customDesc);
     }
 
@@ -921,7 +921,7 @@ BattalionEntity.prototype.getDescription = function(gameContext) {
 BattalionEntity.prototype.getName = function(gameContext) {
     const { textRegistry } = gameContext;
     
-    if(this.customName !== TextRegistry.INVALID_ID) {
+    if(this.customName !== TextRegistry.NO_ENTRY) {
         return textRegistry.getScenarioTranslation(this.customName);
     }
 

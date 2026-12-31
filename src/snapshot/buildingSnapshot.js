@@ -9,9 +9,9 @@ export const createBuildingSnapshot = function() {
         "teamID": TeamManager.INVALID_ID,
         "tileX": -1,
         "tileY": -1,
-        "id": ScenarioModel.INVALID_CUSTOM_ID,
-        "desc": TextRegistry.INVALID_ID,
-        "name": TextRegistry.INVALID_ID,
+        "id": ScenarioModel.NO_CUSTOM_ID,
+        "desc": TextRegistry.NO_ENTRY,
+        "name": TextRegistry.NO_ENTRY,
         "totalGeneratedCash": 0,
         "shop": SHOP_TYPE.NONE
     }

@@ -52,32 +52,3 @@ Timer.prototype.setTarget = function(targetFPS) {
     this.targetFPS = targetFPS;
     this.targetDelta = 1 / targetFPS;
 }
-
-/*
-Timer.prototype.nextFrame = function(timestamp) {
-    this.realTime = timestamp / 1000;
-    this.deltaTime = this.realTime - this.lastTime;
-    this.accumulatedTime += this.deltaTime;
-    //work
-
-    while(this.accumulatedTime >= FIXED_DELTA_TIME) {
-        if(++this.tick >= MAX_TICKS) {
-            this.tick = 0;
-        }
-
-        //update
-        this.accumulatedTime -= FIXED_DELTA_TIME;
-    }
-
-    if((this.realTime - this.lastDraw + 0.0001) >= this.targetDelta) {
-        this.deltaTime = this.realTime - this.lastDraw;
-        this.smoothFPS = (1 - this.smoothFactor) * this.smoothFPS + this.smoothFactor * (1 / this.deltaTime);
-        //input
-        //render
-        this.lastDraw = this.realTime;
-    }
-    
-    this.lastTime = this.realTime;
-    //queue
-}
-*/
