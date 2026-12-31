@@ -92,6 +92,10 @@ TeamManager.prototype.isAlly = function(teamA, teamB) {
     return this.alliances[teamA * MAX_TEAMS + teamB] === 1;
 }
 
+TeamManager.prototype.isClientTurn = function() {
+    return this.currentTeam !== TeamManager.INVALID_ID && this.clientTeam === this.currentTeam;
+}
+
 TeamManager.prototype.isCurrent = function(teamID) {
     return this.currentTeam !== TeamManager.INVALID_ID && this.currentTeam === teamID;
 }

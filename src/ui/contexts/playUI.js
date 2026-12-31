@@ -141,7 +141,7 @@ export const PlayUI = function(cameraContext) {
     this.lastEntityID = EntityManager.INVALID_ID;
     this.lastEntityTypeID = -1;
 
-    this.iconTick = 0;
+    this.iconIDOffset = 0;
     this.lineCache = new LineCache();
 }
 
@@ -188,8 +188,8 @@ PlayUI.prototype.drawWorldTile = function(gameContext, display, tileX, tileY, sc
 
 PlayUI.prototype.drawIcon = function(gameContext, iconID, display, screenX, screenY) {
     const { uiData, client } = gameContext;
-    const iconTick = this.iconTick++;
-    const flags = this.doIcon(client, ICON_ID_REGION + iconTick, screenX, screenY, ICON_WIDTH, ICON_HEIGHT);
+    const iconIDOffset = this.iconIDOffset++;
+    const flags = this.doIcon(client, ICON_ID_REGION + iconIDOffset, screenX, screenY, ICON_WIDTH, ICON_HEIGHT);
     let isCollided = false;
 
     drawTextureRegion(uiData.getTexture(UI_TEXTURE.ICONS), iconID, display, screenX, screenY);
@@ -527,7 +527,7 @@ PlayUI.prototype.onImmediate = function(gameContext, display) {
         this.lastEntityID = EntityManager.INVALID_ID;
     }
 
-    this.iconTick = 0;
+    this.iconIDOffset = 0;
     this.style.apply(context);
     this.drawDialogueHud(gameContext, display, mainX, reconY);
     this.style.apply(context);
@@ -568,12 +568,6 @@ PlayUI.prototype.onImmediate = function(gameContext, display) {
                 }
             }
 
-            break;
-        }
-        case MapInspector.STATE.MINE: {
-            const { config } = worldMap.getMine(tileX, tileY);
-            
-            //TODO(neyn): Mine UI!
             break;
         }
         case MapInspector.STATE.BUILDING: {
@@ -685,6 +679,8 @@ PlayUI.prototype.onImmediate = function(gameContext, display) {
 
             break;
         }
+        //TODO(neyn): Mine UI!
+        case MapInspector.STATE.MINE:
         default: {
             drawTexture(uiData.getTexture(UI_TEXTURE.RECON_NONE), display, reconX, reconY);
             break;

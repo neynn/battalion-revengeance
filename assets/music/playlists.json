@@ -1,5 +1,6 @@
 {
     "EMPTY": [],
+    "DEFAULT": ["enemy_loop", "player_loop"],
 
     "GENERIC_BATTLE": ["Generic1","Generic2","Generic3","Generic4","Generic5","Generic6","Generic7","Generic8","Generic9","Generic10"],
     "EPIC_BATTLE": ["Epic1","Epic2","Epic3","Epic4","Epic5","Epic6","Epic7","Epic8","Epic9","Epic10","Epic11","Epic12","Epic13","Epic14","Epic15"],

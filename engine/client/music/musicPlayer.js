@@ -13,6 +13,8 @@ export const MusicPlayer = function() {
     this.state = MusicPlayer.STATE.NONE;
     this.mode = MusicPlayer.MODE.SINGLE;
     this.debug = true;
+    this.shouldRestart = false;
+    this.doShuffle = false;
 }
 
 MusicPlayer.EMPTY_TRACK = new MusicTrack(0, false, "");
@@ -28,11 +30,27 @@ MusicPlayer.STATE = {
 };
 
 MusicPlayer.prototype.update = function() {
-    if(!this.currentTrack && this.previousTrack && this.mode === MusicPlayer.MODE.SINGLE) {
-        const track = this.getTrack(this.previousTrack);
+    if(!this.shouldRestart) {
+        return;
+    }
 
-        if(track.isLooping) {
-            this.play(this.previousTrack);
+    this.shouldRestart = false;
+
+    switch(this.mode) {
+        case MusicPlayer.MODE.SINGLE: {
+            if(!this.currentTrack && this.previousTrack) {
+                const track = this.getTrack(this.previousTrack);
+
+                if(track.isLooping) {
+                    this.play(this.previousTrack);
+                }
+            }
+
+            break;
+        }
+        case MusicPlayer.MODE.PLAYLIST: {
+            this.runPlaylist();
+            break;
         }
     }
 }
@@ -110,16 +128,28 @@ MusicPlayer.prototype.forceStopCurrentTrack = function() {
     this.currentTrack = null;
 }
 
-MusicPlayer.prototype.isCurrentPlaylistTrack = function(trackID) {
-    const lastIndex = this.playlistIndex - 1;
-
-    if(lastIndex < 0 || lastIndex >= this.currentPlaylist.length) {
+MusicPlayer.prototype.isPlaylistChainUpheld = function(trackID) {
+    if(this.playlistIndex < 0 || this.playlistIndex >= this.currentPlaylist.length) {
         return false;
     }
 
-    const playlistTrackID = this.currentPlaylist[lastIndex];
+    return this.currentPlaylist[this.playlistIndex] === trackID;
+}
 
-    return playlistTrackID === trackID;
+MusicPlayer.prototype.advancePlaylist = function() {
+    if(this.mode !== MusicPlayer.MODE.PLAYLIST) {
+        return;
+    }
+
+    if(this.playlistIndex >= this.currentPlaylist.length - 1) {        
+        this.playlistIndex = 0;
+
+        if(this.doShuffle) {
+            this.currentPlaylist = this.getShuffledPlaylist(this.currentPlaylist);
+        }
+    } else {
+        this.playlistIndex++;
+    }
 }
 
 MusicPlayer.prototype.runPlaylist = function() {
@@ -129,10 +159,10 @@ MusicPlayer.prototype.runPlaylist = function() {
 
     this.mode = MusicPlayer.MODE.PLAYLIST;
 
-    while(this.playlistIndex < this.currentPlaylist.length) {
+    //Stops at the first playable track in the playlist.
+    //This allows playlists to work even if a track in the middle does not play.
+    do {
         const trackID = this.currentPlaylist[this.playlistIndex];
-
-        this.playlistIndex++;
 
         if(this.tracks.has(trackID)) {
             this.play(trackID);
@@ -141,7 +171,7 @@ MusicPlayer.prototype.runPlaylist = function() {
         if(this.currentTrack === trackID) {
             break;
         }
-    }
+    } while(++this.playlistIndex < this.currentPlaylist.length);
 }
 
 MusicPlayer.prototype.onTrackFinish = function(trackID) {
@@ -151,28 +181,13 @@ MusicPlayer.prototype.onTrackFinish = function(trackID) {
 
     this.previousTrack = this.currentTrack;
     this.currentTrack = null;
+    this.shouldRestart = true;
 
-    switch(this.mode) {
-        case MusicPlayer.MODE.SINGLE: {
-            const track = this.getTrack(trackID);
-
-            if(track.isLooping) {
-                this.play(trackID);
-            }
-
-            break;
-        }
-        case MusicPlayer.MODE.PLAYLIST: {
-            if(this.isCurrentPlaylistTrack(trackID)) {
-                if(this.currentPlaylist.length !== 0 && this.playlistIndex >= this.currentPlaylist.length) {        
-                    this.playlistIndex = 0;
-                    this.currentPlaylist = this.getShuffledPlaylist(this.currentPlaylist);
-                }
-        
-                setTimeout(() => this.runPlaylist(), 0);
-            }
-
-            break;
+    if(this.mode === MusicPlayer.MODE.PLAYLIST) {
+        if(this.currentPlaylist.length !== 0 && this.isPlaylistChainUpheld(trackID)) {
+            this.advancePlaylist();
+        } else {
+            this.shouldRestart = false;
         }
     }
 }
@@ -186,6 +201,7 @@ MusicPlayer.prototype.stop = function() {
     this.playlistIndex = 0;
     this.currentPlaylist = [];
     this.forceStopCurrentTrack();
+    this.shouldRestart = false;
 }
 
 MusicPlayer.prototype.playTrack = function(musicID) {
@@ -193,19 +209,25 @@ MusicPlayer.prototype.playTrack = function(musicID) {
         this.mode = MusicPlayer.MODE.SINGLE;
         this.play(musicID);
     } else if(this.debug) {
-        console.warn(`Track ${trackID} does not exist!`);
+        console.warn(`Track ${musicID} does not exist!`);
     }
 }
 
-MusicPlayer.prototype.playPlaylist = function(playlistID) {
+MusicPlayer.prototype.playPlaylist = function(playlistID, doShuffle = false) {
     const playlist = this.playlists[playlistID];
 
     if(playlist) {
-        const shuffledPlaylist = this.getShuffledPlaylist(playlist);
-
         this.stop();
         this.playlistIndex = 0;
-        this.currentPlaylist = shuffledPlaylist;
+
+        if(doShuffle) {
+            this.doShuffle = true;
+            this.currentPlaylist = this.getShuffledPlaylist(playlist);
+        } else {
+            this.doShuffle = false;
+            this.currentPlaylist = playlist;
+        }
+
         this.runPlaylist();
     } else if(this.debug) {
         console.warn(`Playlist ${playlistID} does not exist!`);

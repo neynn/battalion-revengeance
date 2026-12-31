@@ -39,8 +39,6 @@ const addZoom = function(gameContext, cContext) {
 export const ClientScenarioLoader = function(worldMap, scenario) {
     ScenarioLoader.call(this, worldMap, scenario);
 
-    this.music = scenario.music; 
-    this.playlist = scenario.playlist;
     this.prelogue = scenario.prelogue;
     this.postlogue = scenario.postlogue;
     this.defeat = scenario.defeat;
@@ -126,13 +124,14 @@ ClientScenarioLoader.prototype.createEntities = function(gameContext) {
 }
 
 ClientScenarioLoader.prototype.loadMusic = function(gameContext) {
-    const { client } = gameContext;
-    const { musicPlayer } = client;
-
-    if(this.playlist) {
-        musicPlayer.playPlaylist(this.playlist);
-    } else {
-        musicPlayer.playTrack(this.music);
+    const { musicHandler } = gameContext;
+        
+    if(this.scenario.playlist) {
+        musicHandler.usesCustomMusic = true;
+        musicHandler.customPlaylist = this.scenario.playlist;
+    } else if(this.scenario.music) {
+        musicHandler.usesCustomMusic = true;
+        musicHandler.customPlaylist = this.scenario.music;
     }
 }
 

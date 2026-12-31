@@ -730,17 +730,16 @@ export const FACTION_TYPE = {
 
 export const COMMANDER_TYPE = {
     NONE: 0,
-    KANYE: 1,
-
-    CUSTOM_1: 30,
-    CUSTOM_2: 31,
-    CUSTOM_3: 32,
-    CUSTOM_4: 33,
-    CUSTOM_5: 34,
-    CUSTOM_6: 35,
-    CUSTOM_7: 36,
-    CUSTOM_8: 37,
-    _COUNT: 38
+    CUSTOM_1: 1,
+    CUSTOM_2: 2,
+    CUSTOM_3: 3,
+    CUSTOM_4: 4,
+    CUSTOM_5: 5,
+    CUSTOM_6: 6,
+    CUSTOM_7: 7,
+    CUSTOM_8: 8,
+    KANYE: 9,
+    _COUNT: 10
 };
 
 export const BUILDING_TYPE = {

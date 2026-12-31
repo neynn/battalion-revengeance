@@ -1,4 +1,3 @@
-import { DEFAULT_SCENARIO_MUSIC } from "../constants.js";
 import { CLIMATE_TYPE, OBJECTIVE_TYPE } from "../enums.js";
 import { CaptureObjective } from "../team/objective/types/capture.js";
 import { DefeatObjective } from "../team/objective/types/defeat.js";
@@ -10,7 +9,7 @@ import { TimeLimitObjective } from "../team/objective/types/timeLimit.js";
 export const ScenarioModel = function(id) {
     this.id = id;
     this.client = null;
-    this.music = DEFAULT_SCENARIO_MUSIC;
+    this.music = null;
     this.playlist = null;
     this.climate = CLIMATE_TYPE.TEMPERATE;
     this.teams = [];

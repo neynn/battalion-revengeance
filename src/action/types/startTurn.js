@@ -118,3 +118,9 @@ export const StartTurnAction = function() {
 
 StartTurnAction.prototype = Object.create(Action.prototype);
 StartTurnAction.prototype.constructor = StartTurnAction;
+
+StartTurnAction.prototype.onEnd = function(gameContext, data) {
+    const { musicHandler } = gameContext;
+
+    musicHandler.decideAndPlayMusic(gameContext);
+}

@@ -28,6 +28,7 @@ import { FontHandler } from "../engine/resources/font/fontHandler.js";
 import { StateMachine } from "../engine/state/stateMachine.js";
 import { TweenManager } from "../engine/tween/tweenManager.js";
 import { getCursorTile } from "../engine/camera/contextHelper.js";
+import { MusicHandler } from "./musicHandler.js";
 
 export const BattalionContext = function(gTimer, gWindow) {
     this.timer = gTimer;
@@ -44,6 +45,7 @@ export const BattalionContext = function(gTimer, gWindow) {
     this.states = new StateMachine(this);
     this.tweenManager = new TweenManager();
 
+    this.musicHandler = new MusicHandler();
     this.eventRegistry = new BrevEventManager();
     this.mapInspector = new MapInspector();
     this.typeRegistry = new TypeRegistry();
@@ -120,6 +122,7 @@ BattalionContext.prototype.exit = function() {
     this.eventRegistry.exit();
     this.dialogueHandler.exit();
     this.textureLoader.exit();
+    this.musicHandler.reset();
 }
 
 BattalionContext.prototype.getTileAtCursor = function() {
