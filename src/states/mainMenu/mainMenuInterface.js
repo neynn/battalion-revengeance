@@ -18,7 +18,7 @@ MainMenuInterface.prototype.load = function(gameContext, stateMachine) {
     this.addClickByName("BUTTON_PLAY", (e) => stateMachine.setNextState(gameContext, BattalionContext.STATE.STORY));
     this.addClickByName("BUTTON_EDIT", (e) => stateMachine.setNextState(gameContext, BattalionContext.STATE.MAP_EDITOR));
     this.addClickByName("BUTTON_VERSUS", (e) => stateMachine.setNextState(gameContext, BattalionContext.STATE.ARENA));
-    this.addClickByName("BUTTON_EXTRA", (e) => musicPlayer.playPlaylist("EPIC_NAVAL"));
+    this.addClickByName("BUTTON_EXTRA", (e) => musicPlayer.playPlaylist("EPIC_NAVAL", true));
     
     const buttonPlay = this.getElement("BUTTON_PLAY");
     const buttonVersus = this.getElement("BUTTON_VERSUS");

@@ -42,18 +42,58 @@ export const create_layer_buffer = function(type, size) {
 }
 
 export const copy_layer_buffer_2D = function(oldBuffer, newBuffer, oldWidth, oldHeight, newWidth, newHeight) {
-    const copyWidth = newWidth < oldWidth ? newWidth : oldWidth;
-    const copyHeight = newHeight < oldHeight ? newHeight : oldHeight;
+    const copyWidth = Math.min(newWidth, oldWidth);
+    const copyHeight = Math.min(newHeight, oldHeight);
 
-    for(let i = 0; i < copyHeight; ++i) {
-        const newRow = i * newWidth;
-        const oldRow = i * oldWidth;
+    for(let y = 0; y < copyHeight; ++y) {
+        let newIndex = y * newWidth;
+        let oldIndex = y * oldWidth;
 
-        for(let j = 0; j < copyWidth; ++j) {
-            const newIndex = newRow + j;
-            const oldIndex = oldRow + j;
-
+        for(let x = 0; x < copyWidth; ++x) {
             newBuffer[newIndex] = oldBuffer[oldIndex];
+            newIndex++;
+            oldIndex++;
         }
     }
+}
+
+export const copy_layer_buffer_3D_interleaved = function( oldBuffer, newBuffer, oldWidth, oldHeight, oldDepth, newWidth, newHeight, newDepth) {
+    const copyWidth = Math.min(oldWidth, newWidth);
+    const copyHeight = Math.min(oldHeight, newHeight);
+    const copyDepth = Math.min(oldDepth, newDepth);
+
+    for(let y = 0; y < copyHeight; ++y) {
+        for(let x = 0; x < copyWidth; ++x) {
+            let oldIndex = (y * oldWidth + x) * oldDepth;
+            let newIndex = (y * newWidth + x) * newDepth;
+
+            for(let z = 0; z < copyDepth; ++z) {
+                newBuffer[newIndex] = oldBuffer[oldIndex];
+                newIndex++;
+                oldIndex++;
+            }
+        }
+    }
+}
+
+export const copy_layer_buffer_3D = function(oldBuffer, newBuffer, oldWidth, oldHeight, oldDepth, newWidth, newHeight, newDepth) {
+    const copyWidth = Math.min(newWidth, oldWidth);
+    const copyHeight = Math.min(newHeight, oldHeight);
+    const copyDepth = Math.min(newDepth, oldDepth);
+
+    for(let z = 0; z < copyDepth; ++z) {
+        let newSpan = z * newWidth * newHeight;
+        let oldSpan = z * oldWidth * oldHeight;
+
+        for(let y = 0; y < copyHeight; ++y) {
+            let newIndex = newSpan + y * newWidth;
+            let oldIndex = oldSpan + y * oldWidth;
+
+            for(let x = 0; x < copyWidth; ++x) {
+                newBuffer[newIndex] = oldBuffer[oldIndex];
+                newIndex++;
+                oldIndex++;
+            }
+        } 
+    } 
 }

@@ -1,9 +1,14 @@
-import { copy_layer_buffer_2D, create_layer_buffer, LAYER_DATA_TYPE, MAX_LAYER_DATA_VALUES, MIN_LAYER_DATA_VALUES } from "./layerData.js";
+import { copy_layer_buffer_2D, copy_layer_buffer_3D, copy_layer_buffer_3D_interleaved, create_layer_buffer, LAYER_DATA_TYPE, MAX_LAYER_DATA_VALUES, MIN_LAYER_DATA_VALUES } from "./layerData.js";
 
-export const DenseLayer = function(type, size) {
+export const DenseLayer = function(type, width, height, depth) {
     this.type = type;
-    this.buffer = create_layer_buffer(type, size);
+    this.width = width;
+    this.height = height;
+    this.depth = depth;
+    this.size = width * height * depth;
+    this.buffer = create_layer_buffer(type, this.size);
     this.defaultValue = 0;
+    this.isInterleaved = false;
 }
 
 DenseLayer.prototype.clear = function() {
@@ -31,13 +36,13 @@ DenseLayer.prototype.replaceZero = function(id) {
     }
 }
 
-DenseLayer.prototype.resize = function(oldWidth, oldHeight, newWidth, newHeight) {
+DenseLayer.prototype.resize = function(width, height, depth) {
     if(this.type === LAYER_DATA_TYPE.U0) {
         return;
     }
 
     const fill = this.defaultValue;
-    const layerSize = newWidth * newHeight;
+    const layerSize = width * height * depth;
     const newBuffer = create_layer_buffer(this.type, layerSize);
 
     if(fill !== 0) {
@@ -46,8 +51,20 @@ DenseLayer.prototype.resize = function(oldWidth, oldHeight, newWidth, newHeight)
         }
     }
 
-    copy_layer_buffer_2D(this.buffer, newBuffer, oldWidth, oldHeight, newWidth, newHeight);
+    if(this.depth > 1) {
+        if(this.isInterleaved) {
+            copy_layer_buffer_3D_interleaved(this.buffer, newBuffer, this.width, this.height, this.depth, width, height, depth);
+        } else {
+            copy_layer_buffer_3D(this.buffer, newBuffer, this.width, this.height, this.depth, width, height, depth);
+        }
+    } else {
+        copy_layer_buffer_2D(this.buffer, newBuffer, this.width, this.height, width, height);
+    }
 
+    this.width = width;
+    this.height = height;
+    this.depth = depth;
+    this.size = layerSize;
     this.buffer = newBuffer;
 }
 
